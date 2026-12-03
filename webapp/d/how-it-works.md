@@ -7,11 +7,10 @@
 Task Proxy is a desktop app for Windows, Mac, and Linux. You point it at a project folder, usually the root of a git repository, and it gives that project:
 
 - **Pages** that hold your team's steps, notes, and the scripts that carry them out.
-- **A Script Manager** for running PowerShell scripts, with an input for each parameter.
+- **Files** for browsing, searching and editing every file of the project, and running PowerShell scripts with an input for each parameter.
 - **A Terminal Manager** that shows each script's output in a real terminal.
 - **Variables and secrets**, with environments such as dev, staging, and prod.
 - **A Git Controller** for reviewing changes, committing, syncing, and working with branches.
-- **A Docs Manager** for editing the project's markdown files with a live preview, and turning them into pages.
 - **Tools** at the top right, with the Terminals, Task Manager, Variables, Plugins, Theme, Accessibility, and Account tabs.
 - **Favorite scripts** at the bottom, and **Write with AI** wherever you write, once you set up a provider.
 

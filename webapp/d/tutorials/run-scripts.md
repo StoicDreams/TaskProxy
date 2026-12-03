@@ -19,7 +19,7 @@
 
 Task Proxy runs PowerShell scripts (`.ps1` files), from your project's root folder. PowerShell 7 runs on Windows, Mac, and Linux. If Task Proxy can't find it, the Terminal Manager explains how to install it, and can install it for you on some systems.
 
-Open the **Script Manager** from the scroll icon at the bottom of the left navigation.
+Open **Files** from the folder icon at the bottom of the left navigation.
 
 </webui-page-segment>
 
@@ -27,7 +27,7 @@ Open the **Script Manager** from the scroll icon at the bottom of the left navig
 
 <webui-page-segment elevation="10">
 
-The **Script** dropdown lists every `.ps1` file in your project. Choose one to load it into the editor below. You can change it there, then **Save** it, **Save As** a new file, or **Reset** it to what's on disk. **New Script** starts an empty one.
+Click any `.ps1` file in the tree to open it. You can change it there, then **Save** it, or **Revert** it to what's on disk. **New File** makes a new one in the folder that's selected.
 
 </webui-page-segment>
 
@@ -46,9 +46,9 @@ param(
 )
 ```
 
-The blue bar shows the exact command that will run, with your values in it. Turn on **Full Path** to see the script's full path rather than its path in the project. **Clear Params** empties every input.
+Below them is the exact command that will run, with your values in it. Turn on **Full path** to see the script's full path rather than its path in the project, and **Copy Command** copies it. **Clear Params** empties every input. Each script's values are kept with the project.
 
-<webui-loop-video src="/video/loops/script-manager.mp4" poster="/video/loops/script-manager.webp" alt="The Script Manager with the test script loaded, Suite set to e2e and Filter set to checkout"></webui-loop-video>
+<webui-loop-video src="/video/loops/files-script.mp4" poster="/video/loops/files-script.webp" alt="Files with the test script open, Suite set to e2e and Filter set to checkout, and the command it will run"></webui-loop-video>
 
 </webui-page-segment>
 
@@ -56,7 +56,7 @@ The blue bar shows the exact command that will run, with your values in it. Turn
 
 <webui-page-segment elevation="10">
 
-Click **Run**, then open **Tools**, the toolbox at the top right, and choose its **Terminals** tab. Scripts run from a page or a favorite open it for you, on the new run.
+Click **Run**. The **Terminals** tab of **Tools**, the toolbox at the top right, opens on the new run, as it does for scripts run from a page or a favorite. With changes not saved, the button reads **Save and Run**, and saves them first, since the saved file is what runs.
 
 Choose the script in the **Script** dropdown to see its output. Scripts run in a real terminal, so colors, progress bars, and lines that redraw look the way they do in your own terminal window. Output is kept after a script finishes, so you can come back to it later.
 

@@ -27,7 +27,7 @@ Give the terminal a name and the PowerShell to run:
 Start-TaskProxyTerminal -Name 'api' -Command "& './scripts/run-api.ps1'"
 ```
 
-Run the script from the **Script Manager** or a page, then open the **Terminal Manager** and choose **api** in the **Script** dropdown. The terminal opens in the same project as the script.
+Run the script from **Files** or a page, then open the **Terminal Manager** and choose **api** in the **Script** dropdown. The terminal opens in the same project as the script.
 
 | Parameter | What it does |
 |:---|:---|
@@ -78,7 +78,7 @@ foreach ($site in $Sites) {
 Write-Host "Started $($Sites -join ', ') in the Terminal Manager." -ForegroundColor Green
 ```
 
-Because the script has a `param()` block, the Script Manager gives you an input for **Sites** and a switch for **Watch**.
+Because the script has a `param()` block, Files gives you an input for **Sites** and a switch for **Watch**.
 
 </webui-page-segment>
 

@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="7ae19d591a">
+	<meta name="webui-prerender" content="f74cea5579">
 </head>
 
 <body>
@@ -100,7 +100,7 @@
 
 <h2>Run scripts without remembering their flags</h2>
 
-<p>Open any <code>.ps1</code> file in your project in the <strong>Script Manager</strong>. Task Proxy reads its <code>param()</code> block and gives you an input for each parameter, then shows the exact command it will run.</p>
+<p>Open any <code>.ps1</code> file in your project in <strong>Files</strong>. Task Proxy reads its <code>param()</code> block and gives you an input for each parameter, then shows the exact command it will run.</p>
 <p>Scripts run in a real terminal, so test runners, build tools, and progress bars look the same as in your own. When a script asks a question, click the terminal and type the answer. Ctrl+C stops it.</p>
 <p>A script that starts your dev servers can open each one as a terminal in Task Proxy, rather than a window of its own, with one line of PowerShell:</p>
 <pre><code class="language-pwsh">Start-TaskProxyTerminal -Name 'api' -Command "&amp; './scripts/run-api.ps1'" -Replace
@@ -116,6 +116,9 @@ Tutorial: Open terminals from your scripts
 Tutorial: Run your favorite scripts in one click</p>
 
 
+<h2>Find anything in the project</h2>
+
+<p><strong>Files</strong> shows every file of the project, and <strong>Search</strong> finds text in all of them at once, leaving out what <code>.gitignore</code> leaves out. Match case, whole words, or a regular expression, then click a match to open the file there. Open files in tabs, edit them with highlighting for your language, and, with AI set up, have any file written or changed with <strong>Write with AI</strong>, as a change you check before you save.</p>
 <h2>Find what is still running</h2>
 
 <p>A dev server that outlived its terminal can hold a port and keep every later run from starting. The <strong>Task Manager</strong> lists every process you run, wherever it started, with presets for terminal processes, orphaned ones, servers on a port, and what runs in your projects, plus filters of your own. Stop one, or force close it with everything it started, from the same place.</p>

@@ -31,7 +31,7 @@ Built in Rust using the [Tauri](https://tauri.app) framework for lightweight, cr
 <webui-page-segment elevation="10">
 - **Project Management:** Create, add, and switch between multiple isolated workspaces instantly.
 - **Git Controller:** Authenticate to commit, sync, push, pull, branch, and stash directly from the UI, featuring a built-in diff viewer.
-- **Terminal & Script Manager:** Write parameterized PowerShell scripts with auto-generated UI inputs, and execute them in live background terminals or separate OS windows.
+- **Files & Terminal Manager:** Browse, search and edit every file of your project. Open a PowerShell script to get an input for each of its parameters, and run it in a live terminal.
 </webui-page-segment>
 
 <webui-content cache src="https://cdn.myfi.ws/d/about-stoic-dreams.md"></webui-content>

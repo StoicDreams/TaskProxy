@@ -68,7 +68,7 @@ A branch is a separate copy of your work to try something out. Create one from t
 
 <webui-page-segment elevation="10">
 
-Documentation and notes in markdown? The **Docs Manager** shows the formatted result beside the text as you type.
+Documentation and notes in markdown? Open them in **Files**, and **Preview** shows the formatted result.
 
 <webui-flex gap="var(--padding)" wrap>
     <webui-link href="/tutorials/docs" icon="book-open" theme="primary">Tutorial: Edit your project's docs</webui-link>

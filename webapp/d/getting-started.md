@@ -24,7 +24,7 @@ Once your security key is saved, you can add your first project.
 <webui-page-segment elevation="10">
 With your project loaded, explore the primary management tools located in the left navigation drawer:
 
-- **Docs Manager:** Quickly edit your project's `readme.md` and standard markdown documentation with a live preview.
+- **Files:** Browse, search and edit every file of your project, with markdown shown drawn and any PowerShell script ready to run.
 - **Script & Terminal Manager:** Write `.ps1` scripts, automatically generate input parameters, and execute them in live terminal views directly from the app.
 - **Git Controller:** Use the built-in Git interface to commit your work, switch branches, sync with remote repositories, and view line-by-line diffs.
 - **Tools:** The toolbox at the top right opens a panel with a tab for each tool:

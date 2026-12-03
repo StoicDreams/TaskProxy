@@ -4,13 +4,15 @@
 
 <webui-page-segment elevation="10">
 
-The **Docs Manager** edits the markdown files already in your project, such as `README.md` or the files in a `docs` folder. Open it from the books icon at the bottom of the left navigation.
+**Files** edits every file in your project, the markdown ones such as `README.md` or the files in a `docs` folder included. Open it from the folder icon at the bottom of the left navigation.
 
-1. Choose a file from the **File** dropdown. It lists the markdown files in your project, with the README first.
-2. Edit the markdown on the right. The rendered result on the left updates as you type.
-3. Click **Save** to write the file, or **Reset** to throw away your changes and reload it.
+1. Click the file in the tree. Folders open as you click them, and **Find files by name** finds a file anywhere in the project.
+2. Edit the markdown. **Preview** shows it drawn, and **Raw** goes back to the text.
+3. Click **Save**, or press **Ctrl+S**, to write the file, or **Revert** to throw away your changes.
 
-<webui-loop-video src="/video/loops/docs-manager.mp4" poster="/video/loops/docs-manager.webp" alt="The Docs Manager with README.md open, the rendered page on the left and its markdown on the right"></webui-loop-video>
+Changes you haven't saved are kept with the project, even when you leave the page or close Task Proxy, until you save or revert them.
+
+<webui-loop-video src="/video/loops/files-markdown.mp4" poster="/video/loops/files-markdown.webp" alt="Files with README.md open, a Support section typed at its end, then shown drawn in Preview"></webui-loop-video>
 
 </webui-page-segment>
 

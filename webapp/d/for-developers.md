@@ -12,7 +12,7 @@ A typical day jumps between an editor, a few terminals, a git tool, a notes file
 
 <webui-page-segment elevation="10">
 
-Open any `.ps1` file in your project in the **Script Manager**. Task Proxy reads its `param()` block and gives you an input for each parameter, then shows the exact command it will run.
+Open any `.ps1` file in your project in **Files**. Task Proxy reads its `param()` block and gives you an input for each parameter, then shows the exact command it will run.
 
 Scripts run in a real terminal, so test runners, build tools, and progress bars look the same as in your own. When a script asks a question, click the terminal and type the answer. Ctrl+C stops it.
 
@@ -33,6 +33,16 @@ Start-TaskProxyTerminal -Name 'api' -Command "& './scripts/run-api.ps1'" -Replac
     <webui-link href="/tutorials/script-terminals" icon="layers" theme="primary">Tutorial: Open terminals from your scripts</webui-link>
     <webui-link href="/tutorials/favorites" icon="star" theme="secondary">Tutorial: Run your favorite scripts in one click</webui-link>
 </webui-flex>
+
+</webui-page-segment>
+
+## Find anything in the project
+
+<webui-page-segment elevation="10">
+
+**Files** shows every file of the project, and **Search** finds text in all of them at once, leaving out what `.gitignore` leaves out. Match case, whole words, or a regular expression, then click a match to open the file there. Open files in tabs, edit them with highlighting for your language, and, with AI set up, have any file written or changed with **Write with AI**, as a change you check before you save.
+
+<webui-loop-video src="/video/loops/files-search.mp4" poster="/video/loops/files-search.webp" alt="Files searching every file for cartTotal, with the matches listed by file, then opening cart.js at the first one"></webui-loop-video>
 
 </webui-page-segment>
 

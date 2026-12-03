@@ -49,7 +49,7 @@ Have several projects? Click **Add Multiple Projects** to add them all at once.
 
 <webui-page-segment elevation="10">
 
-- **Left navigation:** the **Project** dropdown at the top opens a grid of your projects, each with its icon and git status, to switch between them. Below it are the project's own pages, and at the bottom are four tools: **Navigation Manager**, **Docs Manager**, **Script Manager**, and **Git Controller**.
+- **Left navigation:** the **Project** dropdown at the top opens a grid of your projects, each with its icon and git status, to switch between them. Below it are the project's own pages, and at the bottom are three tools: **Navigation Manager**, **Git Controller**, and **Files**.
 - **Top right:** **Save**, **Feedback**, and **Tools**, the toolbox. Tools opens a panel on the right, beside whatever you are doing, with a tab for each tool: **Terminals**, **Task Manager**, **Variables**, **Alerts**, **Plugins**, **Icons & Emojis**, **Theme**, **Accessibility**, and **Account**. Its button counts running scripts and new alerts.
 - **Bottom:** your [favorite scripts](/tutorials/favorites), each a click away.
 - **Help:** every tool has a **Help** bubble in the corner. It opens a small window you can move and resize, and keep open while you work.
