@@ -70,7 +70,6 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
-	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/content.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
@@ -86,7 +85,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="f6d440cafe">
+	<meta name="webui-prerender" content="c6c2c7dd1f">
 </head>
 
 <body>
@@ -97,13 +96,13 @@
 <h2>Supercharge Your Developer Workflow</h2>
 
 <p>Task Proxy is a developer tool for managing documentation and scripts alongside productivity features to help organize, simplify, and automate your workflows.</p>
-<p>Built in Rust using the <a href="https://tauri.app">Tauri</a> framework for lightweight, cross-platform speed, Task Proxy integrates seamlessly into your daily routine to eliminate friction across Windows, Mac, and Linux.</p>
+<p>Built in Rust for lightweight, cross-platform speed, Task Proxy integrates seamlessly into your daily routine to eliminate friction across Windows, Mac, and Linux. It is free and open source.</p>
 
 <h2>Why Choose Task Proxy?</h2>
 
 <ul>
 <li><strong>Zero-Friction Collaboration:</strong> Configurations and custom pages are stored within a <code>.taskproxy</code> folder in your project root, so everything stays perfectly synced and easily shared via your version control system.</li>
-<li><strong>Bulletproof Security:</strong> Manage and store secrets for scripts and API connections securely by encrypting them via your OS's native credential manager, keeping them safely outside your repository.</li>
+<li><strong>Bulletproof Security:</strong> Keep secrets for scripts and API connections encrypted on your computer, with a key held by your OS's native credential manager, safely outside your repository.</li>
 <li><strong>Precision Context:</strong> Scope variables to Global, Project, or Page levels, ensuring your data and secrets are only accessible exactly where they are needed.</li>
 </ul>
 
@@ -111,8 +110,8 @@
 
 <ul>
 <li><strong>Centralized Team Hubs:</strong> Create modular Task Proxy Pages within your project to provide onboarding documentation, run health-check scripts, and show dynamic reports.</li>
-<li><strong>Automated Pipelines:</strong> Utilize the integrated Script and Terminal Managers to queue and execute command flows in a specified sequence.</li>
-<li><strong>Live Documentation Editing:</strong> Manage project <code>readme.md</code> files and custom documentation with side-by-side live rendering.</li>
+<li><strong>Automated Pipelines:</strong> Queue scripts in the Terminal Manager to run one after another, in the order you set.</li>
+<li><strong>Live Documentation Editing:</strong> Edit your project's Markdown files in Files with a preview, and Task Proxy pages with each part shown as you edit it.</li>
 </ul>
 
 <h2>Core Capabilities</h2>
@@ -122,6 +121,15 @@
 <li><strong>Git Controller:</strong> Authenticate to commit, sync, push, pull, branch, and stash directly from the UI, featuring a built-in diff viewer.</li>
 <li><strong>Files &amp; Terminal Manager:</strong> Browse, search and edit every file of your project. Open a PowerShell script to get an input for each of its parameters, and run it in a live terminal.</li>
 </ul>
+
+<h2>Open Source</h2>
+
+<p>Task Proxy is made by <a href="https://www.stoicdreams.com">Stoic Dreams</a> and published under the MIT or Apache 2.0 license, at your choice. Its source code is on <a href="https://github.com/StoicDreams/TaskProxyApp">GitHub</a>, where you can follow its development and report problems.</p>
+
+<h2>About Stoic Dreams</h2>
+
+<p>Stoic Dreams is a software studio built by developers, for developers. We make tools that take the setup, the repetitive steps, and the remembering out of a developer's day, so more of it goes to building the software that matters.</p>
+<p>Questions or ideas? See <a href="/contact">Contact</a>.</p>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
 			<webui-flex justify="center" slot="header">
