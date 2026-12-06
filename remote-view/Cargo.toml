@@ -1,0 +1,38 @@
+# Task Proxy's remote viewer: what a browser on TaskProxy.com runs to show a computer's Task Proxy screens. The
+# computer draws its own window for the browser and sends each frame as FabricUI's remote frames
+# (fabric_ui::remote); this draws them with FabricUI's renderer, on WebGPU or else WebGL 2, and sends back what's
+# done. The Remote Connections Protocol page (Api repo) is the contract with the app: a FabricUI update that changes
+# the frames' format (fabric_ui::remote::VERSION) needs the viewer built again and deployed with the app's release.
+# `trunk build --release` here writes webapp/root_files/remote/dist/ (Trunk.toml).
+#
+# Its own workspace, built for wasm32 only (.cargo/config.toml), so the site's builds never resolve it.
+[package]
+name = "taskproxy-remote-view"
+version = "0.1.66"
+description = "Stoic Dreams Task Proxy's remote viewer"
+license = "MIT OR Apache-2.0"
+repository = "https://www.github.com/StoicDreams/TaskProxy"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fabric_ui = { version = "0.1", default-features = false }
+wgpu = { version = "29.0", default-features = false, features = ["std", "wgsl", "webgpu", "webgl"] }
+wasm-bindgen = "0.2.100"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
+# The web's display handle, which wgpu wants for a canvas's surface.
+raw-window-handle = "0.6"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+# (build.rs keeps the target_features section, which wasm-bindgen reads)
+strip = true

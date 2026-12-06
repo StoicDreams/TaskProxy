@@ -1,9 +1,9 @@
 import { test, expect, appFrame, webrtcChromium, FIXED_PUBLIC_KEY, FIXED_CODE } from '../support/remote.mjs';
 
 // Remote Connections (webapp/root_files/remote/): signing in, listing the account's computers, connecting to one with
-// a signed offer and answer, being approved, and running the computer's app in a frame through the service worker.
-// The computer is the test computer in fixtures/remote/desktop.js, which follows the Remote Connections Protocol page
-// on its own, and the app it serves is fixtures/remote/app.
+// a signed offer and answer, being approved, and showing the computer's screen in a frame with the site's own remote
+// viewer (/remote/dist/, built from remote-view/). The computer is the test computer in fixtures/remote/desktop.js,
+// which follows the Remote Connections Protocol page on its own, and sends one frame of a few rectangles.
 test.use({
     serviceWorkers: 'allow',
     // Two pages in one browser connect over this computer's own addresses, which browsers hide without these.
@@ -30,12 +30,23 @@ async function connectFromList(page, site, api) {
     await computer(page).getByRole('button', { name: 'Connect' }).click();
 }
 
-/** Connects a browser the computer approves, and waits for the app to open in the frame. */
+/** The cursor the viewer in the frame shows, which is the computer's frame's once it's drawn (pointer), or ''. */
+const cursorOf = page => appFrame(page).locator('#screen').evaluate(canvas => canvas.style.cursor, null, { timeout: 1000 }).catch(() => '');
+
+/** Waits for the computer's screen to show in the frame, drawn from its frame. */
+async function screenShown(page) {
+    await expect(page.locator('#app')).toBeVisible();
+    await expect.poll(() => cursorOf(page)).toBe('pointer');
+    await expect(appFrame(page).locator('#status')).toBeHidden();
+}
+
+/** Connects a browser the computer approves, and waits for its screen to show in the frame. */
 async function connectAndOpen(page, site, api, desktop) {
     await desktop.evaluate(() => { window.desktop.approveFirst = true; });
     await connectFromList(page, site, api);
-    await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+    await screenShown(page);
 }
+const opened = desktop => desktop.evaluate(() => window.desktop.log.filter(cmd => cmd === 'remote_screen_open').length);
 
 /**
  * Waits for something the page does on a timer: asking again every few seconds while it waits for approval, or
@@ -48,7 +59,6 @@ async function inTime(pages, read, expected) {
         return read();
     }).toEqual(expected);
 }
-const projects = page => appFrame(page).locator('#projects').allTextContents();
 
 /** This browser's own key, as the page keeps it. */
 const ownKey = page => page.evaluate(async () => (await (await import('/remote/store.js')).identity()).publicKey);
@@ -235,31 +245,23 @@ test.describe('the list of computers', () => {
 });
 
 test.describe('connecting', () => {
-    test('an approved browser connects, and the app runs in the frame from the computer, never from the website', async ({ page, site, api, desktop }) => {
+    test('an approved browser connects, and the computer\'s screen shows in the frame, drawn by the site\'s own viewer', async ({ page, site, api, desktop }) => {
         await connectAndOpen(page, site, api, desktop);
-        const app = appFrame(page);
-        // The frame's address is the app's own route, so the app's paths work as they do on the computer.
-        await expect(app.locator('#route')).toHaveText('/');
-        await expect(app.locator('#remote')).toHaveText(JSON.stringify({ deviceName: 'Chrome on Linux', desktopName: 'Test Desktop' }));
-        // A command the computer refuses rejects with its reason, as Tauri's invoke does.
-        await expect(app.locator('#refused')).toHaveText('Only the desktop can do that.');
-        // The app's worker starts from the computer's script.
-        await expect(app.locator('#worker')).toHaveText('42');
-        // A message too long for one frame arrives whole, each way.
-        await expect(app.locator('#echo')).toHaveText('true');
-        // Events reach the app's listeners.
+        // The viewer is the website's: nothing the frame runs comes from the computer.
+        expect(site.requests).toContain('/remote/dist/');
+        await expect.poll(() => desktop.evaluate(() => window.desktop.log)).toEqual(expect.arrayContaining(['remote_screen_open', 'remote_screen_frame', 'remote_browsers']));
+        expect(await desktop.evaluate(() => window.desktop.log)).not.toContain('remote_app_file');
+        expect(await page.evaluate(() => window.__taskProxyViewer.remote)).toEqual({ deviceName: 'Chrome on Linux', desktopName: 'Test Desktop' });
+        // The viewer's connection: a command the computer refuses rejects with its reason, a message too long for
+        // one frame arrives whole each way, and events reach its listeners.
+        const connection = 'window.__taskProxyViewer.connection';
+        expect(await page.evaluate(`${connection}.request('desktop_only_command').catch(error => \`\${error?.message || error}\`)`)).toBe('Only the desktop can do that.');
+        expect(await page.evaluate(`${connection}.request('echo', { text: 'x'.repeat(40000) }).then(value => value.text.length)`)).toBe(40000);
+        await page.evaluate(`window.__heard = []; ${connection}.listen('run-changed', payload => window.__heard.push(payload.name))`);
         await desktop.evaluate(() => window.desktop.emit('run-changed', { name: 'deploy.ps1' }));
-        await expect(app.locator('#events li')).toHaveText(['run-changed: deploy.ps1']);
-        // Moving to another page loads its markdown from the computer.
-        await app.locator('#second').click();
-        await expect(app.locator('#route')).toHaveText('/second');
-        await expect(app.locator('#page')).toHaveText('The second page, from the desktop.');
-        // None of the app's files were asked of the website.
-        const appPaths = ['/app.min.js', '/css/app.min.css', '/worker.min.js', '/d/second.md', '/second', '/remote/app/'];
-        expect(site.requests.filter(path => appPaths.includes(path) || path.startsWith('/remote/app/'))).toEqual([]);
-        await expect.poll(() => desktop.evaluate(() => window.desktop.log)).toEqual(expect.arrayContaining(['remote_app_file', 'get_projects', 'desktop_only_command', 'remote_browsers']));
-        // The app's own service worker isn't registered: only the page's.
-        await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map(registration => new URL(registration.scope).pathname))).toEqual(['/remote/app/']);
+        await expect.poll(() => page.evaluate(() => window.__heard)).toEqual(['deploy.ps1']);
+        // No service worker is registered for it.
+        expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
     });
 
     test('the offer is the signed JSON the computer accepts, sent once, with the API\'s servers given to the connection', async ({ page, site, api, desktop }) => {
@@ -305,7 +307,7 @@ test.describe('connecting', () => {
         expect(await desktop.evaluate(() => window.desktop.waiting.length)).toBe(1);
         // Someone approves it in Task Proxy on the computer, and its next offer connects.
         expect(await desktop.evaluate(key => window.desktop.approve(key), key)).toBe(true);
-        await inTime([page], () => projects(page), ['Storefront, Docs']);
+        await inTime([page], () => cursorOf(page), 'pointer');
         await expect(page.locator('#code-line')).toBeHidden();
     });
 
@@ -318,7 +320,7 @@ test.describe('connecting', () => {
         // Approved after that, it still doesn't connect until asked to.
         await desktop.evaluate(() => { window.desktop.approve(window.desktop.waiting[0].key); });
         await computer(page).getByRole('button', { name: 'Connect' }).click();
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+        await screenShown(page);
     });
 
     test('an answer signed with another key is treated as no answer, even when it says ok', async ({ page, site, api, desktop }) => {
@@ -333,7 +335,7 @@ test.describe('connecting', () => {
         // Signed properly, Try Again connects.
         await desktop.evaluate(() => { window.desktop.signing = 'own'; });
         await page.getByRole('button', { name: 'Try Again' }).click();
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+        await screenShown(page);
     });
 
     test('an answer with no signature is treated as no answer', async ({ page, site, api, desktop }) => {
@@ -368,11 +370,11 @@ test.describe('connecting', () => {
         await expect(message(page)).toHaveText('Test Desktop\'s key has changed.');
         expect(api.callsTo('POST', 'remote/connect')).toHaveLength(asked);
         await page.getByRole('button', { name: 'Trust the New Key' }).click();
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+        await screenShown(page);
         // The new key is the remembered one from then on.
         await page.getByRole('button', { name: 'Disconnect' }).click();
         await page.getByRole('button', { name: 'Connect Again' }).click();
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+        await screenShown(page);
     });
 
     test('the remembered key is the one believed: a new key the API doesn\'t list yet is no answer', async ({ page, site, api, desktop }) => {
@@ -425,7 +427,7 @@ test.describe('connecting', () => {
     });
 
     test('a computer on another version of the protocol says to update', async ({ page, site, api, desktop }) => {
-        await desktop.evaluate(() => { window.desktop.version = 3; window.desktop.approveFirst = true; });
+        await desktop.evaluate(() => { window.desktop.version = 4; window.desktop.approveFirst = true; });
         await connectFromList(page, site, api);
         await expect(detail(page)).toHaveText('This page and Task Proxy on the computer are different versions. Update Task Proxy on the computer, or reload this page.');
         await expect(page.locator('#app')).toBeHidden();
@@ -462,7 +464,7 @@ test.describe('connected', () => {
         await expect(page.locator('#browsers-none')).toBeVisible();
         await expect(approved).toHaveCount(2);
         await expect(toggle).toHaveText('Browsers');
-        await inTime([otherPage], () => projects(otherPage), ['Storefront, Docs']);
+        await inTime([otherPage], () => cursorOf(otherPage), 'pointer');
         expect(await desktop.evaluate(() => window.desktop.log)).toEqual(expect.arrayContaining(['remote_browsers', 'remote_browser_approve']));
         // Removing it ends its connection, and leaves this one open.
         await approved.filter({ hasText: otherCode }).getByRole('button', { name: 'Remove', exact: true }).click();
@@ -471,7 +473,7 @@ test.describe('connected', () => {
         await expect(otherPage.locator('#app')).toBeHidden();
         await toggle.click();
         await expect(page.locator('#browsers')).toBeHidden();
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+        await expect(page.locator('#app')).toBeVisible();
     });
 
     test('a connected browser refuses a waiting browser, which is then told it was refused', async ({ page, otherPage, site, api, desktop }) => {
@@ -504,38 +506,19 @@ test.describe('connected', () => {
         await expect(page.locator('#browsers-approved li .code')).not.toHaveText('AAA-AAA');
     });
 
-    test('reloading the page connects again, and opens the app where it was', async ({ page, site, api, desktop }) => {
+    test('reloading the page connects again, and shows the screen again', async ({ page, site, api, desktop }) => {
         await connectAndOpen(page, site, api, desktop);
-        await appFrame(page).locator('#second').click();
-        await expect(appFrame(page).locator('#page')).toHaveText('The second page, from the desktop.');
         await page.reload();
-        await expect(appFrame(page).locator('#route')).toHaveText('/second');
-        await expect(appFrame(page).locator('#page')).toHaveText('The second page, from the desktop.');
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+        await screenShown(page);
+        expect(await opened(desktop)).toBe(2);
     });
 
-    test('reloading the frame alone opens the app again rather than the website', async ({ page, site, api, desktop }) => {
+    test('reloading the frame alone opens the screen again rather than the website', async ({ page, site, api, desktop }) => {
         await connectAndOpen(page, site, api, desktop);
-        await appFrame(page).locator('#second').click();
-        await expect(appFrame(page).locator('#page')).toHaveText('The second page, from the desktop.');
         await page.locator('#app').evaluate(frame => frame.contentWindow.location.reload());
-        await expect(appFrame(page).locator('#page')).toHaveText('The second page, from the desktop.');
+        await expect.poll(() => opened(desktop)).toBe(2);
+        await screenShown(page);
         await expect(appFrame(page).locator('#website')).toHaveCount(0);
-    });
-
-    test('an event that never arrived opens the app again from the computer', async ({ page, site, api, desktop }) => {
-        await connectAndOpen(page, site, api, desktop);
-        await desktop.evaluate(() => window.desktop.emit('run-changed', { name: 'first.ps1' }));
-        await expect(appFrame(page).locator('#events li')).toHaveText(['run-changed: first.ps1']);
-        const files = await desktop.evaluate(() => window.desktop.log.filter(cmd => cmd === 'get_projects').length);
-        // The event numbered 2 is lost, so what the app shows may be out of date.
-        await desktop.evaluate(() => window.desktop.emit('run-changed', { name: 'third.ps1' }, { skip: true }));
-        await expect.poll(() => desktop.evaluate(() => window.desktop.log.filter(cmd => cmd === 'get_projects').length)).toBe(files + 1);
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
-        // It opens once, and hears the events that follow.
-        await desktop.evaluate(() => window.desktop.emit('run-changed', { name: 'fourth.ps1' }));
-        await expect(appFrame(page).locator('#events li')).toHaveText(['run-changed: fourth.ps1']);
-        expect(await desktop.evaluate(() => window.desktop.log.filter(cmd => cmd === 'get_projects').length)).toBe(files + 1);
     });
 
     test('when the computer ends the connection, the page says so and can connect again', async ({ page, site, api, desktop }) => {
@@ -545,7 +528,7 @@ test.describe('connected', () => {
         await expect(page.locator('#connected-bar')).toBeHidden();
         await expect(message(page)).toHaveText(/closed the connection|was lost/);
         await page.getByRole('button', { name: 'Connect Again' }).click();
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+        await screenShown(page);
     });
 
     test('Disconnect closes the app and lists the computers, where Connect opens it again', async ({ page, site, api, desktop }) => {
@@ -556,20 +539,20 @@ test.describe('connected', () => {
         await page.getByRole('button', { name: 'Your Computers' }).click();
         await expect(computer(page).locator('.state')).toHaveText('Active');
         await computer(page).getByRole('button', { name: 'Connect' }).click();
-        await expect(appFrame(page).locator('#projects')).toHaveText('Storefront, Docs');
+        await screenShown(page);
     });
 
-    test('the website\'s own service worker never answers the app\'s requests', async ({ page, site, api, desktop }) => {
-        // A visitor who has been to the site has its service worker, which controls every page under /.
+    test('with the website\'s service worker, the screen still shows, and the one the app\'s frame used before is removed', async ({ page, site, api, desktop }) => {
+        // A visitor who has been to the site has its service worker, which controls every page under /, and one who
+        // used Remote Connections before the viewer has the worker that served the app's files at /remote/app/.
         await page.goto(`${site.origin}/__fixtures/blank.html`);
         await page.evaluate(async () => {
             await navigator.serviceWorker.register('/service-worker.js');
+            await navigator.serviceWorker.register('/service-worker.js', { scope: '/remote/app/' });
             await navigator.serviceWorker.ready;
         });
         await connectAndOpen(page, site, api, desktop);
-        await appFrame(page).locator('#second').click();
-        await expect(appFrame(page).locator('#page')).toHaveText('The second page, from the desktop.');
-        await expect.poll(() => page.locator('#app').evaluate(frame => frame.contentWindow.navigator.serviceWorker.controller?.scriptURL)).toBe(`${site.origin}/remote/sw.js`);
-        expect(site.requests.filter(path => ['/app.min.js', '/worker.min.js', '/d/second.md'].includes(path))).toEqual([]);
+        const scopes = () => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map(registration => new URL(registration.scope).pathname));
+        await expect.poll(scopes).toEqual(['/']);
     });
 });

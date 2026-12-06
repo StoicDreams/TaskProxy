@@ -1,7 +1,9 @@
 // A test stand-in for Task Proxy on a computer: the computer's side of the Remote Connections Protocol page, through
 // the tests' mock of api.myfi.ws. It is written from that page with Web Crypto alone, sharing no code with the site,
-// so the two only agree when both follow the page. Commands are answered from `commands`, and remote_app_file from the
-// fixture app in tests/fixtures/remote/app.
+// so the two only agree when both follow the page. Commands are answered from `commands`, and a remote screen's with
+// one frame of a few rectangles (screen-frame.js), then none, as a screen with nothing new.
+import { screenFrame } from './screen-frame.js';
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const KEY = { name: 'ECDSA', namedCurve: 'P-256' };
@@ -33,7 +35,7 @@ async function codeOf(key) {
 const desktop = window.desktop = {
     id: crypto.randomUUID(),
     name: 'Test Desktop',
-    version: 2,
+    version: 3,
     privateKey: null,
     publicKey: publicOf(FIXED_KEY),
     /** Approves the first browser that asks, as when someone approved it on the computer. */
@@ -49,7 +51,16 @@ const desktop = window.desktop = {
     offers: [],
     connections: [],
     log: [],
+    /** The version of the frames a remote screen sends (fabric_ui::remote::VERSION). */
+    screen: { frames: 1 },
+    /** Remote screens opened, by id. */
+    screens: 0,
     commands: {
+        remote_screen_open: () => ({ id: ++desktop.screens, frames: desktop.screen.frames }),
+        remote_screen_input: () => null,
+        remote_screen_close: () => null,
+        // The first frame, then nothing new: a long poll the computer answers only once there's something to draw.
+        remote_screen_frame: ({ since }) => since === 0 ? { seq: 1, frame: screenFrame({ cursor: 1 }), asks: [] } : new Promise(() => { }),
         get_projects: () => [{ name: 'Storefront' }, { name: 'Docs' }],
         desktop_only_command: () => { throw 'Only the desktop can do that.'; },
         echo: args => args,
@@ -162,7 +173,6 @@ const desktop = window.desktop = {
             try {
                 let value;
                 switch (message.cmd) {
-                    case 'remote_app_file': value = await appFile(message.args.path); break;
                     case 'remote_browsers': value = await this.browsers(key); break;
                     case 'remote_browser_approve':
                         this.approve(message.args.key);
@@ -215,14 +225,5 @@ const desktop = window.desktop = {
     },
 };
 
-async function appFile(path) {
-    const name = path.split('?')[0].replace(/^\/+/, '') || 'index.html';
-    const response = await fetch(`/__fixtures/app/${name}`);
-    if (!response.ok) throw `Task Proxy has no file '${name}'.`;
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    let text = '';
-    for (const byte of bytes) text += String.fromCharCode(byte);
-    return { mime: response.headers.get('content-type') || 'application/octet-stream', data: btoa(text) };
-}
 desktop.privateKey = await crypto.subtle.importKey('jwk', FIXED_KEY, KEY, false, ['sign']);
 window.desktopReady = true;

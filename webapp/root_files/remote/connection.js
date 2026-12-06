@@ -8,7 +8,7 @@
 import { answerLines, offerLines, sign, verify } from './crypto.js';
 
 /** The protocol version of the messages on the channel. */
-export const VERSION = 2;
+export const VERSION = 3;
 /** The most bytes a frame carries after its flag byte. */
 export const FRAME_BYTES = 16383;
 /** The largest message a browser may send. */
@@ -193,11 +193,9 @@ export class Connection {
         this.pending = new Map();
         this.listeners = new Map();
         this.closers = [];
-        this.missers = [];
         this.closed = null;
         this.parts = [];
         this.partBytes = 0;
-        this.seq = 0;
         this.pings = 0;
         this.queue = Promise.resolve();
         this.heard = Date.now();
@@ -255,10 +253,6 @@ export class Connection {
         if (message.hello || message.reload) return this.greeted?.(message);
         if ('pong' in message) return;
         if (message.event) {
-            // seq counts from 1 on each connection, so a gap is an event this browser never got.
-            const missed = typeof message.seq === 'number' && message.seq !== this.seq + 1;
-            if (typeof message.seq === 'number') this.seq = message.seq;
-            if (missed) for (const handler of this.missers) handler();
             for (const handler of this.listeners.get(message.event) || []) {
                 try { handler(message.payload); } catch (error) { console.error(error); }
             }
@@ -311,10 +305,6 @@ export class Connection {
         if (!this.listeners.has(event)) this.listeners.set(event, new Set());
         this.listeners.get(event).add(handler);
         return () => this.listeners.get(event)?.delete(handler);
-    }
-    /** Hears that an event from the computer never arrived, so what is shown may be out of date. */
-    onMissed(handler) {
-        this.missers.push(handler);
     }
     onClose(handler) {
         if (this.closed) handler(this.closed);

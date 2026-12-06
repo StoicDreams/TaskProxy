@@ -1,0 +1,7 @@
+# Builds the remote viewer into the website's files (webapp/root_files/remote/dist/, served at /remote/dist/), which
+# the Remote Connections page opens in its frame. Publish.ps1 builds it; commit what it writes, as the minified files are.
+[build]
+target = "./index.html"
+dist = "../webapp/root_files/remote/dist"
+public_url = "/remote/dist/"
+minify = "on_release"
