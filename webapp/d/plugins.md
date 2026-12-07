@@ -54,6 +54,18 @@ Plugins from Task Proxy's catalog are signed by Stoic Dreams, and Task Proxy che
     </webui-card>
 </webui-cards>
 
+<webui-page-segment elevation="10">
+
+### Source control
+
+</webui-page-segment>
+
+<webui-cards card-width="300">
+    <webui-card name="GitHub" avatar="github" link="/plugins/source-control/github">
+        Your repository's issues, pull requests with their review comments beside your changes, Actions runs and logs, and releases.
+    </webui-card>
+</webui-cards>
+
 ## Build your own
 
 <webui-page-segment elevation="10">

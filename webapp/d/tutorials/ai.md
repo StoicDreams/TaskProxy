@@ -33,6 +33,18 @@ API keys are kept encrypted on your computer and are never shown again.
 
 </webui-page-segment>
 
+### Free models on your computer, with Ollama
+
+<webui-page-segment elevation="10">
+
+Settings' **Local Models** tab sets up Ollama with nothing typed in a terminal. It installs or updates Ollama with a **Run** step and starts it. **Choose a Model** lists models picked for commit messages, reviews and page drafts, each saying whether it fits your graphics memory, will run on the CPU (slowly), or is too large for your computer, and **Pull** downloads one with its progress. **Installed Models** shows each model's size and context length, with **Pull Again** and **Delete**, and any model can be pulled by its name. It also shows which models are loaded and the memory they take, and sets how long one stays loaded after its last request.
+
+Add **Ollama** as a provider, and every model you pull is offered at once wherever you write with AI, with limits that follow the model's own context length.
+
+<webui-loop-video src="/video/loops/local-models.mp4" poster="/video/loops/local-models.webp" alt="Settings' Local Models tab, choosing a model that fits the computer's graphics memory and pulling it with its progress, then listed under Installed Models"></webui-loop-video>
+
+</webui-page-segment>
+
 ## 2. Choose what AI is for
 
 <webui-page-segment elevation="10">

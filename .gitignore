@@ -17,3 +17,5 @@ playwright-report
 # The remote viewer, built into the site (remote-view/Trunk.toml) and committed as the minified files are
 !webapp/root_files/remote/dist
 webapp/root_files/remote/dist/.trunk-lock
+# What a failed Publish printed (PowerShell/Publish.ps1)
+/.logs/

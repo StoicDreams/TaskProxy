@@ -140,6 +140,17 @@
                         "url": "/plugins/issue-tracking/jira"
                     }
                 ]
+            },
+            {
+                "name": "Source Control",
+                "icon": "code-branch",
+                "children": [
+                    {
+                        "name": "GitHub",
+                        "icon": "github",
+                        "url": "/plugins/source-control/github"
+                    }
+                ]
             }
         ]
     },

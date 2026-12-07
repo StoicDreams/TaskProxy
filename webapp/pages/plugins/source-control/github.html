@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>GitHub Plugin: Issues, pull requests, Actions and releases, beside your code</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Set up the GitHub plugin to work with your repository's issues, pull requests, review comments, Actions runs and releases from Task Proxy.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="GitHub Plugin: Issues, pull requests, Actions and releases, beside your code">
+	<meta property="og:url" content="https://www.taskproxy.com/plugins/source-control/github">
+	<meta property="og:description" content="Set up the GitHub plugin to work with your repository's issues, pull requests, review comments, Actions runs and releases from Task Proxy.">
+
+	<meta name="twitter:title" content="GitHub Plugin: Issues, pull requests, Actions and releases, beside your code">
+	<meta name="twitter:url" content="https://www.taskproxy.com/plugins/source-control/github">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Set up the GitHub plugin to work with your repository's issues, pull requests, review comments, Actions runs and releases from Task Proxy.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/plugins/source-control/github" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="be482ea86b">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>GitHub inside Task Proxy</h2>
+
+<p>The GitHub plugin brings your repository's issues, pull requests, Actions runs and releases into Task Proxy, beside the code they're about. It finds the repository from your project's git remote, so there's nothing to pick, and a project with several GitHub repositories, or a fork and the repository it came from, gets a picker.</p>
+<h2>Set it up</h2>
+
+<ol>
+<li>Open <strong>Tools</strong>, the toolbox at the top right, choose its <strong>Plugins</strong> tab, and install <strong>GitHub</strong>.</li>
+<li>Create a token on <a href="https://github.com/settings/tokens">GitHub's token settings</a>. A fine-grained token needs read and write access to Issues, Pull requests, Actions and Contents for the repositories you use. A classic token needs the <code>repo</code> and <code>workflow</code> scopes, and <code>notifications</code> for your notifications.</li>
+<li>With your project open, open GitHub's <strong>Settings for this project</strong> in the same panel, and enter the token.</li>
+</ol>
+<p>GitHub is set up one project at a time, so a project only reaches the account it was set up with. The token is saved encrypted on your computer, and only the GitHub plugin can read it.</p>
+
+<h2>Issues</h2>
+
+<p><strong>My issues</strong> lists the issues assigned to you, and <strong>All issues</strong> every issue in the repository. Filter them by state, labels, assignee, milestone or text, and save the searches you use often.</p>
+<ul>
+<li><strong>Change them in place:</strong> click an issue's labels, assignees, milestone or state in the list to choose others.</li>
+<li><strong>Open one beside the list,</strong> with its description, its comments, and a box to add yours. Type <strong>@</strong> and a few letters to mention someone.</li>
+<li><strong>Create branch</strong> names a branch after the issue, such as <code>12-fix-the-login</code>, and switches to it. Change the name first if you need to.</li>
+<li><strong>Fixes #12</strong> adds that line to your commit message in the Git Controller, so the commit closes the issue.</li>
+<li><strong>New issue</strong> starts an issue from text you select in <strong>Terminals</strong>, such as the lines of a failed run, as a code block.</li>
+</ul>
+<h2>Pull requests</h2>
+
+<p><strong>Pull requests</strong> lists the open ones, yours, or those waiting for your review, each with its reviewers, its review state, its checks, and whether it can be merged.</p>
+<p>Open one to read its description, checks, reviews and commits. <strong>Files changed</strong> shows each file's diff with its review comments beside the lines they're about, where you can reply to them and resolve them. Approve it, request changes, or comment, and merge it with the methods the repository allows. Task Proxy asks before each.</p>
+<p><strong>New pull request</strong> opens one from the branch you're on. <strong>Write with AI</strong> drafts its description from the branch's commits and changes with the AI model you chose in Task Proxy's AI settings, for you to change before you create it. From a fork, it opens the pull request in the repository the fork came from.</p>
+<h2>In the Git Controller</h2>
+
+<p>The <strong>Git Controller</strong> shows your branch's pull request under the branch, with its checks and review, and the issue the branch is for when its name starts with the issue's number. Open a file's changes, and the pull request's review comments on that file show beside them, ready to answer.</p>
+<h2>Actions</h2>
+
+<p><strong>Actions</strong> lists the workflow runs for each branch and workflow. Open a run to see its jobs and steps, and a job's log, with the steps that failed first and open. Search the log to find a line, and re-run failed jobs or cancel a run from there.</p>
+<p><strong>Run workflow</strong> starts a workflow that can be run by hand, with its inputs as a form: choices as lists, switches for yes or no, and the repository's environments to pick from.</p>
+<h2>Releases</h2>
+
+<p><strong>Releases</strong> lists the repository's releases. <strong>New release</strong> writes its notes from the pull requests and commits since the last one, as GitHub does, and <strong>Rewrite with AI</strong> turns them into a summary you can change. It's saved as a draft, which you publish with a separate click when you're ready.</p>
+
+<h2>Notifications</h2>
+
+<p>Review requests, mentions, assignments and workflow runs in the project's repositories show in Task Proxy's alerts, on the <strong>Alerts</strong> tab of <strong>Tools</strong>. Click one to open what it's about, and close it to mark it read on GitHub.</p>
+
+<h2>What it can reach</h2>
+
+<ul>
+<li><strong>Websites:</strong> only <code>api.github.com</code>, over HTTPS. A job's log is downloaded from where GitHub sends it, without your token.</li>
+<li><strong>Settings:</strong> your GitHub token.</li>
+<li><strong>Git:</strong> reading the project's repositories, their remotes and the current branch, creating a branch when you click <strong>Create branch</strong>, and adding a line to your commit message when you click <strong>Fixes</strong>. It never commits or pushes.</li>
+<li><strong>AI:</strong> your AI provider, only when you click <strong>Write with AI</strong> or <strong>Rewrite with AI</strong>, and only when AI is turned on for plugins.</li>
+</ul>
+<p>The screenshots use a made-up repository called <strong>Beacon</strong>.</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">GitHub Plugin</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Issues, pull requests, Actions and releases, beside your code</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>
