@@ -84,6 +84,24 @@ When Task Proxy shows a script before running it, values longer than six charact
 
 </webui-page-segment>
 
+## 5. Sync them with your other computers
+
+<webui-page-segment elevation="10">
+
+Set a token up once, and have it on every computer you use. In the Variables tab, each project and global variable has a sync button in its row, off until you switch it on, and **Sync every global variable** (or project variable) switches a whole scope on, leaving out any you switch off.
+
+1. Connect your computers with [Remote Connections](/tutorials/remote-connections).
+2. In Settings, under **Remote Connections**, choose **Approve for Sync** for each of your computers, on each of them.
+3. Switch on the variables to sync.
+
+Values go only directly between your computers, while they're connected, and never through Stoic Dreams' servers. Browsers never get them. A computer that was off catches up the next time it's connected to one of your computers that has the change. Projects are matched by their git remote, so their folders can differ, and a project with no remote can be linked by hand.
+
+When the same variable changed on two computers before they synced, Task Proxy keeps both values and asks which to keep.
+
+<webui-loop-video src="/video/loops/variables-sync.mp4" poster="/video/loops/variables-sync.webp" alt="The Global tab of the Variables tab, syncing every global variable, then choosing which of two values of deployToken to keep after it changed on the Studio PC"></webui-loop-video>
+
+</webui-page-segment>
+
 ## Which value wins
 
 <webui-page-segment elevation="10">

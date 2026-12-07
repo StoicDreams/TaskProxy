@@ -81,20 +81,22 @@ When a script asks a question, for example with `Read-Host` or a "Continue? [Y/N
 
 <webui-page-segment elevation="10">
 
-The switch at the top of the Terminal Manager chooses which scripts its **Script** dropdown lists:
+The switches at the top of the Terminal Manager choose what its **Script** dropdown lists. Each one adds its scripts, so turn on as many as you like:
 
-| View | Lists |
+| Switch | Adds |
 |:---|:---|
-| **Live** | A terminal of your own. Type PowerShell in **Script Content** and click **Run** |
+| **Live** | The live terminal, your own. Type PowerShell in **Script Content** and click **Run** |
 | **Saved** | Every script saved in this project, ready to run from here |
 | **Page** | The scripts you ran from this project's pages |
 | **Running** | What is running in this project |
 | **All Running** | What is running in every project |
 | **Finished** | Every run that has ended, in every project, the latest first, saying which failed |
 
+**Running** and **All Running** are never on together: turning one on turns the other off.
+
 Run a script while another is running, and it waits its turn, then runs. **Remove** takes a finished page script off the list, and **Remove Finished Page Scripts** clears them all. **Select All** copies the whole output.
 
-<webui-loop-video src="/video/loops/terminal-finished.mp4" poster="/video/loops/terminal-finished.webp" alt="The Terminal Manager's Finished view, showing a finished test run and its output"></webui-loop-video>
+<webui-loop-video src="/video/loops/terminal-finished.mp4" poster="/video/loops/terminal-finished.webp" alt="The Terminal Manager with Finished turned on, showing a finished test run and its output"></webui-loop-video>
 
 A script can start something that outlives it, such as a dev server. To open those as terminals here, rather than windows of their own, see the next tutorial, [Open terminals from your scripts](/tutorials/script-terminals). To find and stop processes still running, see [Find and stop what is still running](/tutorials/task-manager).
 

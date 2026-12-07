@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="cc0ab27e44">
+	<meta name="webui-prerender" content="9df6620610">
 </head>
 
 <body>
@@ -140,15 +140,16 @@ Your browser can't play this video. The steps below cover the same thing.
 
 <h2>5. Find a run again</h2>
 
-<p>The switch at the top of the Terminal Manager chooses which scripts its <strong>Script</strong> dropdown lists:</p>
-<table><thead><tr><th style="text-align: left">View</th><th style="text-align: left">Lists</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>Live</strong></td><td style="text-align: left">A terminal of your own. Type PowerShell in <strong>Script Content</strong> and click <strong>Run</strong></td></tr>
+<p>The switches at the top of the Terminal Manager choose what its <strong>Script</strong> dropdown lists. Each one adds its scripts, so turn on as many as you like:</p>
+<table><thead><tr><th style="text-align: left">Switch</th><th style="text-align: left">Adds</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Live</strong></td><td style="text-align: left">The live terminal, your own. Type PowerShell in <strong>Script Content</strong> and click <strong>Run</strong></td></tr>
 <tr><td style="text-align: left"><strong>Saved</strong></td><td style="text-align: left">Every script saved in this project, ready to run from here</td></tr>
 <tr><td style="text-align: left"><strong>Page</strong></td><td style="text-align: left">The scripts you ran from this project's pages</td></tr>
 <tr><td style="text-align: left"><strong>Running</strong></td><td style="text-align: left">What is running in this project</td></tr>
 <tr><td style="text-align: left"><strong>All Running</strong></td><td style="text-align: left">What is running in every project</td></tr>
 <tr><td style="text-align: left"><strong>Finished</strong></td><td style="text-align: left">Every run that has ended, in every project, the latest first, saying which failed</td></tr>
 </tbody></table>
+<p><strong>Running</strong> and <strong>All Running</strong> are never on together: turning one on turns the other off.</p>
 <p>Run a script while another is running, and it waits its turn, then runs. <strong>Remove</strong> takes a finished page script off the list, and <strong>Remove Finished Page Scripts</strong> clears them all. <strong>Select All</strong> copies the whole output.</p>
 <p>A script can start something that outlives it, such as a dev server. To open those as terminals here, rather than windows of their own, see the next tutorial, <a href="/tutorials/script-terminals">Open terminals from your scripts</a>. To find and stop processes still running, see <a href="/tutorials/task-manager">Find and stop what is still running</a>.</p>
 

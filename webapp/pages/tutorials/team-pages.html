@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="5efa7b3b34">
+	<meta name="webui-prerender" content="8d3f54feb5">
 </head>
 
 <body>
@@ -116,6 +116,9 @@ Your browser can't play this video. The steps below cover the same thing.
 </ul>
 <h2>1. Add the page to the navigation</h2>
 
+<p>The quickest way: click the <strong>New Page</strong> button (the plus) at the bottom of the left navigation, or right-click a page or folder there and choose <strong>New Page After</strong> or <strong>New Page in Folder</strong>. Type its name, and click <strong>Make Page</strong>. The new page opens with a segment ready to type in.</p>
+<p>The same right-click menu, and the <strong>Page</strong> menu at the top of a page, rename a page, move it up or down, or delete it. A deleted page's file goes to your system's trash, where you can restore it.</p>
+<p>To arrange many pages at once:</p>
 <ol>
 <li>Open the <strong>Navigation Manager</strong> from the compass icon at the bottom of the left navigation.</li>
 <li>Click <strong>Add Page</strong>, or <strong>Add Folder</strong> to group pages together.</li>
@@ -130,14 +133,15 @@ Your browser can't play this video. The steps below cover the same thing.
 <li>Click the header at the top to give the page a title and subtitle.</li>
 <li>Click <strong>Add</strong> to add a segment. Each segment is a heading, a block of text, or a line.</li>
 <li>Click a segment's edit button to open its editor. Pick its type from the row at the top: <strong>segment</strong> for text, <strong>h1</strong> to <strong>h6</strong> for headings, or <strong>line break</strong>. Type its content in markdown, and click the edit button again to close it.</li>
-<li>Click <strong>Delete</strong> in the editor to remove a segment, and drag a segment by its edit button to move it.</li>
-<li>Click <strong>Save</strong>.</li>
+<li>Use the editor's buttons to <strong>Move Up</strong>, <strong>Move Down</strong>, <strong>Add Below</strong>, <strong>Duplicate</strong>, <strong>Split</strong> at the caret, <strong>Merge Down</strong>, or <strong>Delete</strong> a segment. <strong>Undo Delete</strong> puts a deleted segment back. You can also drag a segment by its edit button, or right-click the edit button for the same choices.</li>
+<li>Press <strong>Ctrl+S</strong> (<strong>Cmd+S</strong> on a Mac), or click <strong>Save</strong>.</li>
 </ol>
 <p>A few shortcuts:</p>
 <ul>
 <li><strong>Write with AI</strong> in a segment's editor drafts it from what you describe, for you to read and change. See <a href="/tutorials/ai">Write with AI</a>.</li>
 <li><strong>Import</strong> at the top of the page brings in one of the project's markdown files, before or after what is there. To turn a whole folder of docs into pages, see <a href="/tutorials/docs">Edit your project's docs</a>.</li>
 <li>Images and videos from the project show by their address relative to the page's file in <code>.taskproxy/pages</code>, such as <code>![Setup](../../docs/images/setup.png)</code>, as they would beside the file in your repository. Right-clicking an image offers <strong>Copy image</strong>.</li>
+<li><strong>Paste a screenshot</strong> into a segment's editor with Ctrl+V, or <strong>drop pictures and videos</strong> onto a segment from your file manager. Task Proxy copies them into the project's <code>.taskproxy/media</code> folder, so they're committed with the page, and adds them to the segment. Pictures show in the page, and videos in VP8, VP9 or AV1 (as WebM, MP4, MOV or Matroska files) play right in it.</li>
 </ul>
 <h2>3. Add scripts</h2>
 

@@ -89,7 +89,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="c82cd83d94">
+	<meta name="webui-prerender" content="d8dbcacd9a">
 </head>
 
 <body>
@@ -146,6 +146,16 @@ Invoke-RestMethod "$apiBaseUrl/health"
 <p>The <strong>Page</strong> tab lists the variables the current page's scripts use, so you can set a value for this page only.</p>
 <p>When Task Proxy shows a script before running it, values longer than six characters are masked, such as <code>htt***est</code>, so secrets aren't shown on screen.</p>
 
+<h2>5. Sync them with your other computers</h2>
+
+<p>Set a token up once, and have it on every computer you use. In the Variables tab, each project and global variable has a sync button in its row, off until you switch it on, and <strong>Sync every global variable</strong> (or project variable) switches a whole scope on, leaving out any you switch off.</p>
+<ol>
+<li>Connect your computers with <a href="/tutorials/remote-connections">Remote Connections</a>.</li>
+<li>In Settings, under <strong>Remote Connections</strong>, choose <strong>Approve for Sync</strong> for each of your computers, on each of them.</li>
+<li>Switch on the variables to sync.</li>
+</ol>
+<p>Values go only directly between your computers, while they're connected, and never through Stoic Dreams' servers. Browsers never get them. A computer that was off catches up the next time it's connected to one of your computers that has the change. Projects are matched by their git remote, so their folders can differ, and a project with no remote can be linked by hand.</p>
+<p>When the same variable changed on two computers before they synced, Task Proxy keeps both values and asks which to keep.</p>
 <h2>Which value wins</h2>
 
 <p>When the same name is set in more than one place, Task Proxy uses the first it finds:</p>

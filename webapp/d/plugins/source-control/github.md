@@ -52,6 +52,8 @@ Open one to read its description, checks, reviews and commits. **Files changed**
 
 <webui-loop-video src="/video/loops/github/new-pull.mp4" poster="/video/loops/github/new-pull.webp" alt="A new pull request with its description drafted with AI"></webui-loop-video>
 
+A change across many repositories gets a pull request in each at once from Task Proxy's **Git Across Repos**: its **Pull Requests** tab opens one from the branch checked out in every project chosen, each with that project's own GitHub sign-in, and names any already open rather than opening another.
+
 </webui-page-segment>
 
 ## In the Git Controller

@@ -117,3 +117,13 @@ Away from your desk? Turn on **Remote Connections**, and check on a build from a
 </webui-flex>
 
 </webui-page-segment>
+
+## One change across many repos
+
+<webui-page-segment elevation="10">
+
+A change to a shared library usually means the same steps in every app that uses it. **Git Across Repos** does them from one screen: choose every project, a saved group such as Websites, or the ones you pick, then pull them all, check out the same branch in each, review each one's changes and commit them with one message, push them all, and run the same script in each. Four projects run at a time, a failure in one stops none of the others, and each project's result shows in its row. Then open a pull request in each at once with the GitHub plugin, each with its own project's sign-in, and follow each row to the one it opened.
+
+<webui-loop-video src="/video/loops/git-across-repos.mp4" poster="/video/loops/git-across-repos.webp" alt="Git Across Repos checking out the same branch in four projects, reviewing each one's changes and committing them with one message, then opening a pull request in each"></webui-loop-video>
+
+</webui-page-segment>

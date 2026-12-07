@@ -63,12 +63,37 @@ Each approved browser has its own level, which you can change at any time under 
 | Level | It may |
 |:---|:---|
 | **View** | Look at projects, changes, and runs |
-| **Commit** | Also commit, pull, push, and change branches |
 | **Work** | Also edit, set variables, and run trusted scripts |
+| **Commit** | Also commit, pull, push, and change branches |
 
-**Remove Browser** takes its approval away and disconnects it. **Show Activity** lists what each browser did, without what it sent.
+**Remove** takes its approval away and disconnects it. **Show Activity** lists what each browser did, without what it sent.
 
 A browser opens the app on a page of its own, so it never moves what you see on the computer. Turning Remote Connections on or off, and changing what a browser may do, can only be done on the computer itself.
+
+</webui-page-segment>
+
+## 5. Connect your computers to each other
+
+<webui-page-segment elevation="10">
+
+Task Proxy on one of your computers can use Task Proxy on another, signed in to the same account, just as a browser does. Turn on Remote Connections on both, then:
+
+1. In **Settings**, on the **Remote Connections** tab, **Your Computers** lists your other computers. Click **Connect** on one.
+2. On that computer, this one shows under **Waiting for Approval** with a computer's icon. Approve it when its code matches the one shown on this computer, and choose what it may do there.
+3. Once connected, **Open Screen** shows that computer's Task Proxy here: its projects, Files, Git Controller and Terminals, working on that computer. While its screen has focus, your keys go to it, Tab included; press **Shift+Escape** to take them back.
+
+<webui-loop-video src="/video/loops/your-computers.mp4" poster="/video/loops/your-computers.webp" alt="Settings' Your Computers card connecting to another computer, then showing that computer's Task Proxy screen"></webui-loop-video>
+
+**One way or both ways.** Approving a computer lets it use the one that approved it, and nothing more: it gets nothing on its own computer in return. For two computers to use each other, approve each on the other.
+
+**Spreading the work:**
+
+- **Run on:** when a connected computer has the open project too (the same git remote), page scripts, favorites, and scripts in Terminals offer a **Run on** choice. The script runs there, from that computer's own copy of the project, and its output shows in Terminals here.
+- **AI on another computer:** on the **AI** tab, add **A provider on another of your computers** to write commit messages, reviews, and drafts with a model running there, such as its Ollama. Its keys stay on it.
+- **Synced variables:** approve your computers for sync under **Sync Variables** on the **Remote Connections** tab, and the tokens and other variables you choose stay the same on all of them ([Variables and environments](/tutorials/variables-and-environments)). Values go straight between your computers, never through our servers.
+- **Three computers:** open one computer's screen from another, and its Write with AI can use a model on a third. Each step is a connection you approved, at the level you chose, and Task Proxy stops any command that would go round in a loop.
+
+Task Proxy remembers each computer the first time it connects. If that computer's key changes, as after installing Task Proxy there again, it warns you and connects only once you choose **Trust New Key**.
 
 </webui-page-segment>
 
@@ -76,7 +101,7 @@ A browser opens the app on a page of its own, so it never moves what you see on 
 
 <webui-page-segment elevation="10">
 
-- **None of your computers show:** check Task Proxy is open on the computer, signed in to the same account, with Remote Connections on.
+- **None of your computers show:** check Task Proxy is open on the computer, signed in to the same account, with Remote Connections on. Your Computers lists only the other computers, never the one you're on.
 - **The computer answered, but no connection could be made:** some networks don't allow a direct connection. Try from the same Wi-Fi, or over a VPN.
 - **Different versions:** update Task Proxy on the computer, or reload the page.
 - **Signing in doesn't stick:** your browser may be blocking the sign-in cookie. Allow cookies for the site, then sign in again.
