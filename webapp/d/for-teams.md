@@ -79,8 +79,11 @@ With Task Proxy, the script names the variables it needs. Each person enters the
 2. Commit the `.taskproxy` folder.
 3. Ask your team to install Task Proxy and add the repository. Your page is waiting for them.
 
+Not sure which job to start with? [Fewer Steps](/fewer-steps) counts the steps a team takes today for logs, docs, support tickets, runbooks, and search, beside the steps each takes in Task Proxy.
+
 <webui-flex gap="var(--padding)" wrap>
     <webui-link href="/getting-started" icon="rocket" theme="primary">Getting Started</webui-link>
+    <webui-link href="/fewer-steps" icon="list-check" theme="secondary">Fewer Steps, job by job</webui-link>
     <webui-link href="/how-it-works" icon="lightbulb" theme="secondary">How Task Proxy works</webui-link>
 </webui-flex>
 

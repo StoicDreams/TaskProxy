@@ -1,18 +1,18 @@
-<webui-data data-page-title="Find and Stop What Is Still Running" data-page-subtitle="Tutorial: about 5 minutes" data-page-description="Find a process that is still running, see what started it, make your own filter, and stop it with the Task Manager."></webui-data>
+<webui-data data-page-title="Find and Stop What Is Still Running" data-page-subtitle="Tutorial: about 5 minutes" data-page-description="Find a process that is still running, see what started it, make your own filter, and stop it with Processes, in Tools."></webui-data>
 
-## What the Task Manager is for
+## What Processes is for
 
 <webui-page-segment elevation="10">
 
-A dev server that outlived its terminal can hold a port and keep the next one from starting. A build left running can keep your computer busy. The **Task Manager** lists every process you run, wherever it started, so you can find these and stop them.
+A dev server that outlived its terminal can hold a port and keep the next one from starting. A build left running can keep your computer busy. **Processes** (called the Task Manager before) lists every process you run, wherever it started, so you can find these and stop them.
 
-Open **Tools**, the toolbox at the top right, and choose its **Task Manager** tab, the gauge. It opens on the right, beside whatever you were doing.
+Open **Tools**, the toolbox at the top right, and choose its **Processes** tab, the gauge. It opens on the right, beside whatever you were doing.
 
 - It lists only your own processes, and works the same on Linux, macOS, and Windows.
 - It reads processes only while it is open, so it costs nothing the rest of the time.
 - **Refresh** reads them now, and the dropdown beside it sets how often they refresh, or pauses them.
 
-<webui-loop-video src="/video/loops/task-manager.mp4" poster="/video/loops/task-manager.webp" alt="The Task Manager's Orphaned preset finding a Storybook server left running, with its details and Stop buttons"></webui-loop-video>
+<webui-loop-video src="/video/loops/processes.mp4" poster="/video/loops/processes.webp" alt="Processes' Orphaned preset finding a Storybook server left running, with its details and Stop buttons"></webui-loop-video>
 
 </webui-page-segment>
 
@@ -37,7 +37,7 @@ To find one process, type in **Search**. It matches a name, a command, a folder,
 
 Click a column heading to sort by it, and click it again to reverse the order. Labels beside a name, such as **Terminal** and **Orphaned**, say which presets it belongs to.
 
-<webui-loop-video src="/video/loops/task-manager-search.mp4" poster="/video/loops/task-manager-search.webp" alt="Searching the Task Manager for 5173 finds the Vite dev server, and its details show its command, folder, and port"></webui-loop-video>
+<webui-loop-video src="/video/loops/processes-search.mp4" poster="/video/loops/processes-search.webp" alt="Searching Processes for 5173 finds the Vite dev server, and its details show its command, folder, and port"></webui-loop-video>
 
 </webui-page-segment>
 
@@ -49,7 +49,7 @@ Click **Tree** to show each process under the one that started it, such as your 
 
 Click a process for its details: its full command, its folder and project, when it started, the ports it listens on, what started it, and what it started. Click a name under **Started by** or **It started** to jump to that process.
 
-<webui-loop-video src="/video/loops/task-manager-tree.mp4" poster="/video/loops/task-manager-tree.webp" alt="The In my projects preset shown as a tree, with an editor, its terminal, a dev server, and esbuild each under the one that started it"></webui-loop-video>
+<webui-loop-video src="/video/loops/processes-tree.mp4" poster="/video/loops/processes-tree.webp" alt="The In my projects preset shown as a tree, with an editor, its terminal, a dev server, and esbuild each under the one that started it"></webui-loop-video>
 
 </webui-page-segment>
 
@@ -65,7 +65,7 @@ Open **Filter rules** to see what the current filter checks. Presets can't chang
 
 To change a saved filter, choose it, edit its rules, and **Save** it again. **Delete** removes it.
 
-<webui-loop-video src="/video/loops/task-manager-filter.mp4" poster="/video/loops/task-manager-filter.webp" alt="The Listening preset copied, a Project contains Acme rule added, and saved as Storefront servers, which finds the storefront's dev server"></webui-loop-video>
+<webui-loop-video src="/video/loops/processes-filter.mp4" poster="/video/loops/processes-filter.webp" alt="The Listening preset copied, a Project contains Acme rule added, and saved as Storefront servers, which finds the storefront's dev server"></webui-loop-video>
 
 </webui-page-segment>
 
@@ -88,7 +88,7 @@ Try **Stop** first, and force close only what doesn't stop. A process stopped on
 
 Task Proxy always asks before stopping anything, and it never stops itself. **How stopping works**, at the bottom of the panel, explains the buttons whenever you need a reminder.
 
-<webui-loop-video src="/video/loops/task-manager-stop.mp4" poster="/video/loops/task-manager-stop.webp" alt="Stop with children chosen for an orphaned Storybook server, and Task Proxy asking before it stops the server and the process it started"></webui-loop-video>
+<webui-loop-video src="/video/loops/processes-stop.mp4" poster="/video/loops/processes-stop.webp" alt="Stop with children chosen for an orphaned Storybook server, and Task Proxy asking before it stops the server and the process it started"></webui-loop-video>
 
 </webui-page-segment>
 

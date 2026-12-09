@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Fewer Steps: A team's jobs done by hand, counted step by step</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="The steps a team takes today for logs, docs, tickets, runbooks, and search, beside the steps the same job takes in Task Proxy.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Fewer Steps: A team's jobs done by hand, counted step by step">
+	<meta property="og:url" content="https://www.taskproxy.com/fewer-steps">
+	<meta property="og:description" content="The steps a team takes today for logs, docs, tickets, runbooks, and search, beside the steps the same job takes in Task Proxy.">
+
+	<meta name="twitter:title" content="Fewer Steps: A team's jobs done by hand, counted step by step">
+	<meta name="twitter:url" content="https://www.taskproxy.com/fewer-steps">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="The steps a team takes today for logs, docs, tickets, runbooks, and search, beside the steps the same job takes in Task Proxy.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/fewer-steps" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="20dd55d366">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>One job at a time</h2>
+
+<p>A team that already has its tools has no reason to change all of them. VS Code edits the code, GitKraken commits it, Azure DevOps runs the pipelines, MobaXterm reaches the servers, and OneNote holds the docs. A new tool earns a place only by doing one of those jobs in fewer steps.</p>
+<p>So here are the jobs teams still do by hand, each counted twice: the steps it takes today with those tools, and the steps it takes in Task Proxy. Each count starts with the job in mind and ends when it's done, and every step a person takes is counted, switching tools included. Nothing else has to move to Task Proxy first: start with the job that costs your team the most.</p>
+<table><thead><tr><th style="text-align: left">Job</th><th style="text-align: center">Today</th><th style="text-align: center">In Task Proxy</th><th style="text-align: center">Saved</th></tr></thead><tbody>
+<tr><td style="text-align: left">Check a server's logs</td><td style="text-align: center">6</td><td style="text-align: center">3</td><td style="text-align: center">3</td></tr>
+<tr><td style="text-align: left">Find out whether an email went out</td><td style="text-align: center">6</td><td style="text-align: center">3</td><td style="text-align: center">3</td></tr>
+<tr><td style="text-align: left">Keep a doc up to date</td><td style="text-align: center">5</td><td style="text-align: center">3</td><td style="text-align: center">2</td></tr>
+<tr><td style="text-align: left">Link a commit to a support ticket</td><td style="text-align: center">6</td><td style="text-align: center">3</td><td style="text-align: center">3</td></tr>
+<tr><td style="text-align: left">Follow a runbook</td><td style="text-align: center">6</td><td style="text-align: center">4</td><td style="text-align: center">2</td></tr>
+<tr><td style="text-align: left">Find where something is written</td><td style="text-align: center">2</td><td style="text-align: center">1</td><td style="text-align: center">1</td></tr>
+</tbody></table>
+
+<h2>Check a server's logs, without a terminal</h2>
+
+<p>A form stopped saving uploads, and the answer is in ColdFusion's <code>application.log</code> on the server.</p>
+<p><strong>Today: 6 steps</strong></p>
+<ol>
+<li>Open MobaXterm.</li>
+<li>Open the server's SSH session and sign in.</li>
+<li>Change to the ColdFusion logs folder.</li>
+<li>Type <code>tail -f application.log | grep FILEUPLOAD</code>, or recall it from the history.</li>
+<li>Read the comma-separated lines as they scroll by, picking out the errors.</li>
+<li>Select the lines in the terminal and paste them into the ticket.</li>
+</ol>
+<p><strong>In Task Proxy: 3 steps</strong></p>
+<ol>
+<li>Open <strong>Logs</strong> in the project. Its sources are saved with the project, so everyone has them, and the server's log is followed over SSH.</li>
+<li>Click the saved <strong>Upload errors</strong> filter. Errors are marked as they arrive.</li>
+<li>Click <strong>Copy Shown</strong>, or <strong>Copy Link</strong> to point a teammate at the same lines.</li>
+</ol>
+<p><strong>3 steps fewer</strong>, and no terminal.</p>
+<h2>Find out whether an email went out</h2>
+
+<p>Someone says they never got the confirmation email. Did it go, and when?</p>
+<p><strong>Today: 6 steps</strong></p>
+<ol>
+<li>Open MobaXterm.</li>
+<li>Open the server's SSH session and sign in.</li>
+<li>Change to the ColdFusion logs folder.</li>
+<li>Type a <code>grep</code> for the address across <code>mailsent.log</code> and its older, rotated files.</li>
+<li>Read the raw lines and work out the dates and subjects from them.</li>
+<li>Count them, or copy them into a spreadsheet to show someone.</li>
+</ol>
+<p><strong>In Task Proxy: 3 steps</strong></p>
+<ol>
+<li>Open <strong>Logs</strong>, then <strong>Search and Reports</strong>. The logs are read into an index on your computer, with ColdFusion's format built in.</li>
+<li>Type <code>to:</code> and the address.</li>
+<li>Choose <strong>Count by subject</strong> to see each email by subject, with a chart over time. <strong>Save Report</strong> makes it one click next time, and <strong>Export CSV</strong> gives the spreadsheet.</li>
+</ol>
+<p><strong>3 steps fewer</strong>, and the answer is a report rather than raw lines.</p>
+<h2>Keep a doc up to date</h2>
+
+<p>A script changed, and the page that explains it still describes the old one.</p>
+<p><strong>Today: 5 steps</strong>, once someone remembers the page exists</p>
+<ol>
+<li>Open OneNote.</li>
+<li>Search the shared notebook for the page about the script.</li>
+<li>Open the change in GitKraken to see what's different.</li>
+<li>Compare the page with the change, line by line.</li>
+<li>Edit the page, which nobody reviews and nothing ties to the change.</li>
+</ol>
+<p><strong>In Task Proxy: 3 steps</strong>, and nobody has to remember</p>
+<ol>
+<li>Open the page. Pages live in the repository, and a page naming a file that changed since the page did says so at the top, naming the file and the day.</li>
+<li>Click <strong>Suggest an Edit</strong> for AI to draft the update from what changed, or edit it yourself. If the change doesn't affect the page, click <strong>It's Still Right</strong>.</li>
+<li>Commit the page with the code, in the Git Controller, so it's reviewed with the change.</li>
+</ol>
+<p><strong>2 steps fewer</strong>, and the page asks for attention, instead of waiting to be found out of date.</p>
+<h2>Link a commit to a support ticket</h2>
+
+<p>The fix is ready, and the TeamDynamix ticket should show the commit and move to Resolved.</p>
+<p><strong>Today: 6 steps</strong></p>
+<ol>
+<li>Open TeamDynamix in the browser and find the ticket.</li>
+<li>Copy its number.</li>
+<li>In GitKraken, write the commit message with the number, commit, and push.</li>
+<li>Open the repository in Azure DevOps, find the commit, and copy its link.</li>
+<li>Back in TeamDynamix, add the link to the ticket's feed.</li>
+<li>Change the ticket's status to Resolved, and save.</li>
+</ol>
+<p><strong>In Task Proxy: 3 steps</strong>, with the TeamDynamix plugin</p>
+<ol>
+<li>In the Git Controller, click <strong>Tickets</strong> and choose the ticket. Your open tickets are listed, and its reference goes into the message in your team's format.</li>
+<li>Choose where it moves once pushed, such as <strong>Resolved</strong>.</li>
+<li>Click <strong>Commit</strong>. With Sync after commit on, it's pushed, and the ticket's feed gets a note with the commit's link as its status moves.</li>
+</ol>
+<p><strong>3 steps fewer.</strong> The clock beside a ticket starts a timer in the header, and stopping it logs the time to the ticket, so the time is counted as you work rather than remembered at the end of the day.</p>
+<h2>Follow a runbook</h2>
+
+<p>Form emails stopped going out, and there's a page that says what to do.</p>
+<p><strong>Today: 6 steps</strong></p>
+<ol>
+<li>Open OneNote and find the runbook.</li>
+<li>Open MobaXterm and the server's SSH session.</li>
+<li>Copy each command from OneNote into the terminal, one step at a time.</li>
+<li>Keep track of which steps are done.</li>
+<li>Write down what was done and when, in the ticket or a chat.</li>
+<li>Tell the help desk it's fixed.</li>
+</ol>
+<p><strong>In Task Proxy: 4 steps</strong></p>
+<ol>
+<li>Open the runbook page in the project.</li>
+<li>Click <strong>Start Runbook</strong>.</li>
+<li>Run each step's script with its <strong>Run</strong> button, ticking it done with a note.</li>
+<li>Click <strong>Finish Runbook</strong>. The run, its notes, and its scripts' results are kept with the project, and a step can send the help desk its message.</li>
+</ol>
+<p><strong>2 steps fewer</strong>, and a record of every run that the team can read.</p>
+<h2>Find where something is written</h2>
+
+<p>Where is the deploy explained, and which files does it touch?</p>
+<p><strong>Today: 2 steps</strong>, in 2 tools</p>
+<ol>
+<li>Search the OneNote notebook.</li>
+<li>Search the code in VS Code.</li>
+</ol>
+<p><strong>In Task Proxy: 1 step</strong></p>
+<ol>
+<li>Click <strong>Search</strong>, or press Ctrl+Shift+F, and type. The project's pages, its files, and the changes not yet committed are searched together, and a result opens where it is.</li>
+</ol>
+<p><strong>1 step fewer</strong>, and no switching between tools to put the answers together.</p>
+<h2>Start with one job</h2>
+
+<p>Pick the job that costs your team the most, and try only that one. The rest of your tools stay as they are.</p>
+
+<p>Getting Started
+Task Proxy for Teams</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Fewer Steps</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">A team's jobs done by hand, counted step by step</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

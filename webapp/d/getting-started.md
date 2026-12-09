@@ -29,7 +29,7 @@ With your project loaded, explore the primary management tools located in the le
 - **Git Controller:** Use the built-in Git interface to commit your work, switch branches, sync with remote repositories, and view line-by-line diffs.
 - **Tools:** The toolbox at the top right opens a panel with a tab for each tool:
     - **Variables:** define Page, Project, and Global variables for easy injection into your scripts and documentation.
-    - **Task Manager:** find every process you run, such as a dev server left running after its terminal closed, and stop it.
+    - **Processes:** find every process you run, such as a dev server left running after its terminal closed, and stop it.
     - **Plugins:** add integrations such as Jira.
     - **Theme** and **Accessibility:** choose one of 48 themes, and set text size, motion, and more.
     - **Account:** sign in to your Stoic Dreams account, for Remote Connections.
@@ -45,8 +45,9 @@ Each [tutorial](/tutorials) covers one task from start to finish, with screensho
 - [Review, commit, and sync your changes](/tutorials/commit-and-sync)
 - [Work with branches](/tutorials/branches)
 - [Run scripts and answer their prompts](/tutorials/run-scripts)
-- [Find and stop what is still running](/tutorials/task-manager)
+- [Find and stop what is still running](/tutorials/processes)
 - [Build a page for your team](/tutorials/team-pages)
+- [Plan work on the Tasks page](/tutorials/tasks)
 - [Use variables, secrets, and environments](/tutorials/variables-and-environments)
 - [Edit your project's docs](/tutorials/docs)
 - [Add a plugin](/tutorials/plugins)

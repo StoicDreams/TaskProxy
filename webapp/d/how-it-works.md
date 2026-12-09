@@ -11,7 +11,7 @@ Task Proxy is a desktop app for Windows, Mac, and Linux. You point it at a proje
 - **A Terminal Manager** that shows each script's output in a real terminal.
 - **Variables and secrets**, with environments such as dev, staging, and prod.
 - **A Git Controller** for reviewing changes, committing, syncing, and working with branches.
-- **Tools** at the top right, with the Terminals, Task Manager, Variables, Plugins, Theme, Accessibility, and Account tabs.
+- **Tools** at the top right, with the Terminals, Processes, Variables, Plugins, Theme, Accessibility, and Account tabs.
 - **Favorite scripts** at the bottom, and **Write with AI** wherever you write, once you set up a provider.
 
 You can add as many projects as you like and switch between them from the **Project** dropdown at the top of the navigation, which shows each project's icon and git status.

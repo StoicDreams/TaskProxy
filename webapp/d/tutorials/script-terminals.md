@@ -109,5 +109,5 @@ if ($inTaskProxy) {
 </webui-page-segment>
 
 <webui-flex justify="flex-end">
-    <webui-button href="/tutorials/task-manager" theme="primary" end-icon="chevrons-right">Continue to Find and stop what is still running</webui-button>
+    <webui-button href="/tutorials/processes" theme="primary" end-icon="chevrons-right">Continue to Find and stop what is still running</webui-button>
 </webui-flex>

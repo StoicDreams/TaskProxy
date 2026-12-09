@@ -28,11 +28,11 @@ Task Proxy keeps the sign-in in your system's keychain, so you only do this once
 
 <webui-page-segment elevation="10">
 
-1. Open **Settings** from the Task Proxy logo at the top left, and choose the **Remote Connections** tab.
+1. Open **Tools** at the top right and choose **Account**. Sign in to your Stoic Dreams account if you haven't; **Remote Connections** shows below it once you're signed in.
 2. Give this computer a name you'll recognize, such as "Work desktop", and click **Turn On**.
 3. Choose whether to **Keep this computer awake**, so your browsers can reach it, or **Let this computer sleep as usual**. Its screen can still turn off.
 
-<webui-loop-video src="/video/loops/remote-connections.mp4" poster="/video/loops/remote-connections.webp" alt="Settings' Remote Connections tab, turned on, with this computer's name and an approved browser"></webui-loop-video>
+<webui-loop-video src="/video/loops/remote-connections.mp4" poster="/video/loops/remote-connections.webp" alt="Remote Connections in the Account panel, turned on, with this computer's name and an approved browser"></webui-loop-video>
 
 </webui-page-segment>
 
@@ -78,11 +78,11 @@ A browser opens the app on a page of its own, so it never moves what you see on 
 
 Task Proxy on one of your computers can use Task Proxy on another, signed in to the same account, just as a browser does. Turn on Remote Connections on both, then:
 
-1. In **Settings**, on the **Remote Connections** tab, **Your Computers** lists your other computers. Click **Connect** on one.
+1. In **Tools**, **Account**, under **Remote Connections**, **Your Computers** lists your other computers. Click **Connect** on one.
 2. On that computer, this one shows under **Waiting for Approval** with a computer's icon. Approve it when its code matches the one shown on this computer, and choose what it may do there.
 3. Once connected, **Open Screen** shows that computer's Task Proxy here: its projects, Files, Git Controller and Terminals, working on that computer. While its screen has focus, your keys go to it, Tab included; press **Shift+Escape** to take them back.
 
-<webui-loop-video src="/video/loops/your-computers.mp4" poster="/video/loops/your-computers.webp" alt="Settings' Your Computers card connecting to another computer, then showing that computer's Task Proxy screen"></webui-loop-video>
+<webui-loop-video src="/video/loops/your-computers.mp4" poster="/video/loops/your-computers.webp" alt="Your Computers in the Account panel connecting to another computer, then showing that computer's Task Proxy screen"></webui-loop-video>
 
 **One way or both ways.** Approving a computer lets it use the one that approved it, and nothing more: it gets nothing on its own computer in return. For two computers to use each other, approve each on the other.
 

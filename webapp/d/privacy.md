@@ -29,7 +29,7 @@ We don't sell or rent your information. We share it only with the service provid
 
 - **Your projects:** Task Proxy reads and changes the files of the projects you add, only on your computer. Their pages, navigation, and variable definitions are saved in each project's `.taskproxy` folder, where they are shared only the way the rest of the project is, such as through your Git server.
 - **Your settings and values:** the list of your projects, your settings, and your variables' values, secrets included, are saved in Task Proxy's own data folder, encrypted (AES-256-GCM) with a security key kept in your operating system's credential manager. They are never saved in a project's folder.
-- **What scripts print:** the output of the scripts you run, and the processes the Task Manager lists, are kept in memory while Task Proxy runs.
+- **What scripts print:** the output of the scripts you run, and the processes listed in Processes, are kept in memory while Task Proxy runs.
 - **Websites in pages:** a website a page shows keeps its own sign-ins and data in a folder of Task Proxy's own, apart from Task Proxy and from other projects.
 
 Task Proxy has no analytics, advertising, or tracking, and it doesn't report how you use it.

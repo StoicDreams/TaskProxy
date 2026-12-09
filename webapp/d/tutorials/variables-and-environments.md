@@ -91,7 +91,7 @@ When Task Proxy shows a script before running it, values longer than six charact
 Set a token up once, and have it on every computer you use. In the Variables tab, each project and global variable has a sync button in its row, off until you switch it on, and **Sync every global variable** (or project variable) switches a whole scope on, leaving out any you switch off.
 
 1. Connect your computers with [Remote Connections](/tutorials/remote-connections).
-2. In Settings, under **Remote Connections**, choose **Approve for Sync** for each of your computers, on each of them.
+2. In **Tools**, on the **Account** tab, under **Remote Connections**, choose **Approve for Sync** for each of your computers, on each of them.
 3. Switch on the variables to sync.
 
 Values go only directly between your computers, while they're connected, and never through Stoic Dreams' servers. Browsers never get them. A computer that was off catches up the next time it's connected to one of your computers that has the change. Projects are matched by their git remote, so their folders can differ, and a project with no remote can be linked by hand.

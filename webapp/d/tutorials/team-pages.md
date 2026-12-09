@@ -127,5 +127,5 @@ Commit the new files in `.taskproxy`, the page and `Navigation.json`, and push. 
 </webui-page-segment>
 
 <webui-flex justify="flex-end">
-    <webui-button href="/tutorials/variables-and-environments" theme="primary" end-icon="chevrons-right">Continue to Use variables, secrets, and environments</webui-button>
+    <webui-button href="/tutorials/tasks" theme="primary" end-icon="chevrons-right">Continue to Plan work on the Tasks page</webui-button>
 </webui-flex>

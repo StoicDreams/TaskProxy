@@ -26,11 +26,14 @@ New to Task Proxy? Start with **Set up Task Proxy and your first project**. Each
     <webui-card name="Open terminals from your scripts" avatar="layers" link="/tutorials/script-terminals">
         Have a script open each dev server as a terminal in Task Proxy, rather than a window of its own, and restart them all in one run.
     </webui-card>
-    <webui-card name="Find and stop what is still running" avatar="gauge" link="/tutorials/task-manager">
+    <webui-card name="Find and stop what is still running" avatar="gauge" link="/tutorials/processes">
         Find a dev server holding a port or a build left running, and stop it with everything it started.
     </webui-card>
     <webui-card name="Build a page for your team" avatar="file" link="/tutorials/team-pages">
         Write a runbook or onboarding guide with steps your team can run in a click.
+    </webui-card>
+    <webui-card name="Plan work on the Tasks page" avatar="kanban" link="/tutorials/tasks">
+        Keep features, problems, solutions, and tasks in one list, put them in order, and publish solved problems as stories.
     </webui-card>
     <webui-card name="Use variables, secrets, and environments" avatar="brackets-curly" link="/tutorials/variables-and-environments">
         Keep tokens out of your repository, and switch a whole set of values at once.

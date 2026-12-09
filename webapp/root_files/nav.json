@@ -32,6 +32,11 @@
                 "name": "Everyone Who Uses Git",
                 "icon": "git",
                 "url": "/for-git-users"
+            },
+            {
+                "name": "Fewer Steps",
+                "icon": "list-check",
+                "url": "/fewer-steps"
             }
         ]
     },
@@ -70,14 +75,19 @@
                 "url": "/tutorials/script-terminals"
             },
             {
-                "name": "Task Manager",
+                "name": "Processes",
                 "icon": "gauge",
-                "url": "/tutorials/task-manager"
+                "url": "/tutorials/processes"
             },
             {
                 "name": "Team Pages",
                 "icon": "file",
                 "url": "/tutorials/team-pages"
+            },
+            {
+                "name": "Plan with Tasks",
+                "icon": "kanban",
+                "url": "/tutorials/tasks"
             },
             {
                 "name": "Variables and Environments",
