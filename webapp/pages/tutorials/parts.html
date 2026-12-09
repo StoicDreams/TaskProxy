@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>See Everything About a Part: Tutorial: about 6 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Gather an app, form or service's errors, commits, docs, tickets, scripts and code in one view on the Parts page.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="See Everything About a Part: Tutorial: about 6 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/parts">
+	<meta property="og:description" content="Gather an app, form or service's errors, commits, docs, tickets, scripts and code in one view on the Parts page.">
+
+	<meta name="twitter:title" content="See Everything About a Part: Tutorial: about 6 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/parts">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Gather an app, form or service's errors, commits, docs, tickets, scripts and code in one view on the Parts page.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/parts" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="3967c42c3a">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What Parts is for</h2>
+
+<p>A part is anything you look into as one: an app, a form, a service. When the contact form breaks, you want its errors, the commits that changed it, its docs, its tickets, its scripts and its code, without hunting for each. <strong>Parts</strong> gathers them in one view.</p>
+<p>Click <strong>Parts</strong> among the project's screens at the bottom of the navigation. It lists the project's parts as cards under their groups, each with <strong>Edit</strong> and <strong>Open</strong>. With none yet, the page says what parts are, with <strong>Add Part</strong>.</p>
+<p>Parts are saved in the project's <code>.taskproxy/parts.json</code>, committed with it, so your team shares them.</p>
+
+<h2>1. Add a part</h2>
+
+<p>Click <strong>Add Part</strong> at the top right. Everything is chosen from the project's own folders, pages, scripts and logs, so nothing needs remembering. Only a name is required, and <strong>Save Part</strong> stays at the bottom right while the rest scrolls.</p>
+<ol>
+<li><strong>About:</strong> give it a <strong>Name</strong>, a <strong>Group</strong> such as Apps or Forms (groups other parts use are offered with a click), and a <strong>Description</strong> saying what it is.</li>
+<li><strong>Code:</strong> go through the project's folders, or type part of a path to search them. Click a file, or a folder's check button, to add it. Each shows as a chip you can remove. A pattern such as <code>site/forms/contact*</code> can be typed and added as typed.</li>
+<li><strong>Docs:</strong> find the project's pages by title or nav folder, and click one to add it.</li>
+<li><strong>Scripts:</strong> click the project's PowerShell scripts to add them. Type to narrow the list.</li>
+<li>Click <strong>Save Part</strong>.</li>
+</ol>
+<p>Choosing a folder under <strong>Code</strong> also offers suggestions: a name from the folder, the scripts inside it, and the project's pages that name it. Each is added only when you click it, and the close button beside them dismisses them.</p>
+
+<h2>2. Connect its logs and tickets</h2>
+
+<p><strong>Logs:</strong> a part's errors come from the logs indexed on the Logs page, so mark its sources <strong>Index for searches and reports</strong> there first.</p>
+<ol>
+<li>Choose a <strong>Source</strong> and a <strong>Field</strong>, such as <code>form</code>.</li>
+<li>Click one of the field's values, shown with how many entries have it, to add it to the search, such as <code>form=contact</code>.</li>
+</ol>
+<p>How many indexed entries the search finds shows as you go. You can also type a search in <strong>Log search</strong>.</p>
+<p><strong>Tickets:</strong> with a ticket plugin such as Jira or Azure DevOps set up for the project:</p>
+<ul>
+<li><strong>Ticket search</strong> lists the open tickets it finds, everyone's, not only yours. The dialog shows the ones it finds now.</li>
+<li><strong>Add a link</strong> offers the ticket plugins' pages and Task Proxy's screens, named for you. A web address can be added instead, with a <strong>Link name</strong> and <strong>Add Link</strong>.</li>
+</ul>
+<p>A link to a plugin's create page, such as Jira's, also lets you make a ticket from the part's log entries, filled in with the entries you chose.</p>
+
+<h2>3. Look into a part</h2>
+
+<p>Click <strong>Open</strong> on a part. It shows beside the list, everything about it together. When the window is too narrow for both, one shows at a time, with a strip at the side that shows the other. With many parts, <strong>Find a part</strong> narrows them by name, group, or description.</p>
+<table><thead><tr><th style="text-align: left">Section</th><th style="text-align: left">Shows</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Errors</strong></td><td style="text-align: left">Its errors in the last 14 days, counted by day, with the newest listed. <strong>Open in Logs</strong> shows its search on the Logs page</td></tr>
+<tr><td style="text-align: left"><strong>Recent commits</strong></td><td style="text-align: left">Commits that changed its code, from whichever repository holds it, nested ones included</td></tr>
+<tr><td style="text-align: left"><strong>Docs</strong></td><td style="text-align: left">A button for each of its pages</td></tr>
+<tr><td style="text-align: left"><strong>Tickets</strong></td><td style="text-align: left">A button for each link, and the open tickets its ticket search finds, each opening in your browser</td></tr>
+<tr><td style="text-align: left"><strong>Scripts</strong></td><td style="text-align: left">A button that runs each script in Terminals, asking first in a protected environment</td></tr>
+<tr><td style="text-align: left"><strong>Code</strong></td><td style="text-align: left">Its files and folders, each with <strong>Open in Files</strong></td></tr>
+</tbody></table>
+<p>It works the other way round too: a log entry its search finds, on the Logs page's <strong>Search and Reports</strong> tab, has a button that opens the part here.</p>
+<p><strong>Edit</strong> sits at the right of the part's name. <strong>Delete Part</strong>, in the Edit dialog beside <strong>Cancel</strong>, asks first, and leaves the part's code, logs and pages as they are.</p>
+<h2>Let AI suggest parts</h2>
+
+<p>On the Parts page, open the <a href="/tutorials/ai-guide">AI Guide</a> and choose <strong>Suggest the project's parts</strong>. AI reads the project's folders, files that route, pages, log formats and scripts, with secret values masked, and proposes parts with their code, group, docs, log search and scripts. New and changed ones show checked, each saying why. Only those you leave checked are saved, with <strong>Apply</strong>.</p>
+
+<h2>Many parts, from a script</h2>
+
+<p><code>.taskproxy/parts.json</code> is plain JSON, so a project with many forms or models can write its parts with a script of its own, for example from a folder of forms:</p>
+<pre><code class="language-json">{
+  "parts": [
+    {
+      "id": "contact-form",
+      "name": "Contact form",
+      "group": "Forms",
+      "description": "The site's contact form",
+      "code": ["site/forms/contact*"],
+      "logs": "form=contact",
+      "docs": [],
+      "tickets": [{ "name": "Shop board", "to": "https://example.com/board" }],
+      "scripts": [],
+      "ticketSearch": ""
+    }
+  ]
+}
+</code></pre>
+
+
+<p>Continue to Follow, search, and watch your logs</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">See Everything About a Part</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 6 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Query Your Databases from a Page: Tutorial: about 6 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Connect a project to SQL Server, PostgreSQL, MySQL, SQLite or SurrealDB, then run saved queries from its pages, safely, in each environment.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Query Your Databases from a Page: Tutorial: about 6 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/databases">
+	<meta property="og:description" content="Connect a project to SQL Server, PostgreSQL, MySQL, SQLite or SurrealDB, then run saved queries from its pages, safely, in each environment.">
+
+	<meta name="twitter:title" content="Query Your Databases from a Page: Tutorial: about 6 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/databases">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Connect a project to SQL Server, PostgreSQL, MySQL, SQLite or SurrealDB, then run saved queries from its pages, safely, in each environment.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/databases" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="6f5513a46e">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What Databases is for</h2>
+
+<p>The queries you run again and again, such as recent orders, a customer's account, or a stuck job, belong next to the docs that explain them. <strong>Databases</strong> keeps the project's database connections, and a query block on any of its pages runs against them, showing the results right under the block.</p>
+<p>Task Proxy connects to <strong>SQL Server</strong>, <strong>PostgreSQL</strong>, <strong>MySQL</strong>, <strong>SQLite</strong> and <strong>SurrealDB</strong>.</p>
+<p>Click <strong>Databases</strong> among the project's screens at the bottom of the navigation. Connections are saved in the project's <code>.taskproxy/databases.json</code>, committed with the project, so the team shares them. Passwords are never saved there.</p>
+
+<h2>1. Add a connection</h2>
+
+<ol>
+<li>Click <strong>New Connection</strong> at the top right.</li>
+<li>Give it a <strong>Name</strong>, such as <code>Orders</code>, and choose its <strong>Kind</strong>.</li>
+<li>Choose its server from <strong>A saved server</strong>, one from the project's <strong>Servers</strong> page, or type it in <strong>Server</strong>.</li>
+<li>Choose its <strong>Port</strong>: <strong>The kind's own</strong>, or <strong>Another port</strong> with its <strong>Port number</strong>.</li>
+<li>Fill in its <strong>Database</strong> and <strong>User</strong>, and for SurrealDB its <strong>Namespace</strong>. For SQLite, choose one of the project's database files instead.</li>
+<li>Choose its <strong>Encryption</strong>: <strong>When offered</strong>, <strong>Required</strong>, or <strong>Off</strong>. Turn on <strong>Trust the server's own certificate</strong> for a server that made its own.</li>
+<li>Under <strong>Password from</strong>, choose the secret variable that holds the password, or <strong>No password</strong>.</li>
+<li>Click <strong>Save Connection</strong>.</li>
+</ol>
+<p>Each person sets the password variable in <strong>Variables</strong> on their own computer, so everyone uses their own sign-in and no password is committed.</p>
+<p>Click the connection's <strong>Test</strong> button to check it. It says under the button how many tables it found, or why it couldn't connect.</p>
+<h2>2. Use a different database in each environment</h2>
+
+<p>Turn on <strong>A different database in each environment</strong> to give Dev, Prod, and the project's other environments each their own server. The same query then runs against whichever environment is active, and each connection's card lists where it is in each one.</p>
+
+<h2>3. Add a query to a page</h2>
+
+<p>On any page, add a <code>taskproxy-query</code> code block, with its title after a colon:</p>
+<pre><code class="language-markdown">```taskproxy-query:Recent orders
+@connection Orders
+@rows 500
+SELECT id, customer, total, created
+FROM orders
+WHERE customer = {CUSTOMER}
+ORDER BY created DESC
+```
+</code></pre>
+<table><thead><tr><th style="text-align: left">Line</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>@connection Orders</code></td><td style="text-align: left">Which connection it runs on. Needed when the project has more than one</td></tr>
+<tr><td style="text-align: left"><code>@rows 500</code></td><td style="text-align: left">The most rows it keeps. 1,000 by default</td></tr>
+<tr><td style="text-align: left"><code>@timeout 60</code></td><td style="text-align: left">How many seconds it may run. 30 by default</td></tr>
+</tbody></table>
+<p>Write a value as <code>{CUSTOMER}</code>, without quotes, for a page variable or one of the project's or global values. It's sent to the database as a parameter, never pasted into the query, so a value can't change what the query does.</p>
+<p>Not sure of the tables? The block's <strong>Tables</strong> button lists the connection's tables, each opening to its columns and their types; click a column to copy its name. <strong>Write with AI</strong> asks what the query should find, and <strong>Write the Query</strong> drafts it, knowing the tables.</p>
+
+<h2>4. Run it</h2>
+
+<p>Above the block are its connection and the environment it will run in. Click <strong>Run Query</strong>.</p>
+<p>The results show under the block, with the connection, environment, and how long it took:</p>
+<ul>
+<li>A table you can sort by any column, a hundred rows at a time, with <strong>Previous rows</strong> and <strong>Next rows</strong>.</li>
+<li><strong>Copy as CSV</strong> and <strong>Export CSV</strong> to take the results elsewhere.</li>
+<li>A choice of result, when the query returns more than one.</li>
+</ul>
+<p>When rows were left out, it says so: raise <code>@rows</code> to keep more.</p>
+<h2>5. Know what's safe</h2>
+
+<ul>
+<li>A query that only reads can't change anything, even by mistake.</li>
+<li>A query that changes data shows <strong>Changes data</strong> above it, and asks first, with <strong>Run Change</strong>. A change can't be undone in Task Proxy.</li>
+<li>In a protected environment, you type the environment's name before a change runs.</li>
+<li>Queries run only once the project is trusted, as its scripts do. What ran, where, and when is kept with the project on this computer.</li>
+</ul>
+<p>To remove a connection, click <strong>Edit</strong> on its card, then <strong>Delete Connection</strong> beside <strong>Cancel</strong>. Query blocks naming it stop working, and the database itself is left as it is.</p>
+
+
+<p>Continue to Reach private servers with the project VPN</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Query Your Databases from a Page</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 6 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

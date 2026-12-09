@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>TeamDynamix Plugin: Your tickets, their feed, and your time, beside your code</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Set up the TeamDynamix plugin for the tickets you're responsible for, with their feed and status, commits linked to them, and time logged.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="TeamDynamix Plugin: Your tickets, their feed, and your time, beside your code">
+	<meta property="og:url" content="https://www.taskproxy.com/plugins/issue-tracking/teamdynamix">
+	<meta property="og:description" content="Set up the TeamDynamix plugin for the tickets you're responsible for, with their feed and status, commits linked to them, and time logged.">
+
+	<meta name="twitter:title" content="TeamDynamix Plugin: Your tickets, their feed, and your time, beside your code">
+	<meta name="twitter:url" content="https://www.taskproxy.com/plugins/issue-tracking/teamdynamix">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Set up the TeamDynamix plugin for the tickets you're responsible for, with their feed and status, commits linked to them, and time logged.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/plugins/issue-tracking/teamdynamix" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="efb742e215">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>TeamDynamix inside Task Proxy</h2>
+
+<p>The TeamDynamix plugin brings the tickets you're responsible for into Task Proxy, on your organization's own TeamDynamix: each one with its details and feed, a box to comment, its status changed in place, and a timer for the time you spend on it. Commits name their tickets, and each ticket's feed is told once a commit for it is pushed.</p>
+<p>It adds <strong>My Tickets</strong> to the menu.</p>
+
+<h2>Set it up</h2>
+
+<ol>
+<li>Open <strong>Tools</strong>, the toolbox at the top right, choose its <strong>Plugins</strong> tab, and install <strong>TeamDynamix</strong>.</li>
+<li>With your project open, open TeamDynamix's <strong>Settings for This Project</strong> in the same panel, and enter:</li>
+</ol>
+<ul>
+<li><strong>Server:</strong> your organization's TeamDynamix, such as <code>yourorg.teamdynamix.com</code>. For its sandbox, add <code>/SBTDWebApi</code>, as <code>https://yourorg.teamdynamix.com/SBTDWebApi</code>. This plugin needs it, since every organization has its own.</li>
+<li><strong>Ticketing application id:</strong> the number after <code>/Apps/</code> in a ticket's address in TeamDynamix.</li>
+<li><strong>User name or BEID</strong> and <strong>Password or web services key:</strong> your own TeamDynamix user name and password, or your organization's BEID and web services key, from <strong>TDAdmin</strong>, <strong>Organization Details</strong>.</li>
+</ul>
+<p>TeamDynamix is set up one project at a time, so a project only reaches the server and sign-in it was set up with. The password or key is saved encrypted on your computer, only the TeamDynamix plugin can read it, and it's only sent to the server you named.</p>
+<p>A BEID and web services key sign in as a service account rather than as you, so <strong>My Tickets</strong> lists everyone's open tickets.</p>
+
+<h2>My Tickets</h2>
+
+<p><strong>My Tickets</strong> lists the open tickets you're responsible for, newest change first, with their status, priority, and who asked. Switch on <strong>Everyone's tickets</strong> to see every open ticket in the application.</p>
+<p>Click a ticket to open it beside the list:</p>
+<ul>
+<li><strong>Status</strong> changes in place. Click it and choose another.</li>
+<li>Its <strong>Priority</strong>, <strong>Requestor</strong>, who is <strong>Responsible</strong>, its <strong>Type</strong>, and its description.</li>
+<li><strong>Comment</strong> adds to its feed, seen by everyone on the ticket.</li>
+<li><strong>Feed</strong> lists its updates, with private ones marked.</li>
+<li><strong>Start Timer</strong> times your work on it in Task Proxy's header.</li>
+<li><strong>Open in TeamDynamix</strong>, for anything else.</li>
+</ul>
+
+<h2>Commits and time</h2>
+
+<p>In the <strong>Git Controller</strong>, <strong>Tickets</strong> beside the commit message lists your open tickets. Choose one and <code>TDX#48213</code> goes in the message. TeamDynamix doesn't link commits itself, so this is the plugin's own way of naming a ticket in a commit. Once the commit is pushed with <strong>Sync after commit</strong> on, the ticket's feed gets the commit's id, branch, message and link, and the ticket moves to the status you chose under <strong>Once pushed, move … to</strong>.</p>
+<p>Time from the header's timer, started from the Git Controller or with <strong>Start Timer</strong> on a ticket, is logged as a comment in the ticket's feed, such as "Spent 1h 30m: replaced the toner". It isn't a TeamDynamix time entry, so the ticket's estimate stays as it is. <a href="/plugins">Tickets for your commits</a> covers the timer and its entries.</p>
+
+<h2>What it can reach</h2>
+
+<ul>
+<li><strong>Websites:</strong> only the server you name in its <strong>Server</strong> setting, over HTTPS.</li>
+<li><strong>Settings:</strong> your server, ticketing application id, user name or BEID, and password or web services key.</li>
+<li><strong>Git:</strong> nothing. Commits are linked through the Git Controller, which only puts the ticket's reference in the message you write.</li>
+</ul>
+<p>The screenshots use a made-up organization called <strong>Acme</strong>.</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">TeamDynamix Plugin</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Your tickets, their feed, and your time, beside your code</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

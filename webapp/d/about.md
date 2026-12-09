@@ -22,7 +22,7 @@ Built in Rust for lightweight, cross-platform speed, Task Proxy integrates seaml
 
 <webui-page-segment elevation="10">
 - **Centralized Team Hubs:** Create modular Task Proxy Pages within your project to provide onboarding documentation, run health-check scripts, and show dynamic reports.
-- **Automated Pipelines:** Queue scripts in the Terminal Manager to run one after another, in the order you set.
+- **Automated Pipelines:** Queue scripts in Terminals to run one after another, in the order you set.
 - **Live Documentation Editing:** Edit your project's Markdown files in Files with a preview, and Task Proxy pages with each part shown as you edit it.
 </webui-page-segment>
 
@@ -31,7 +31,7 @@ Built in Rust for lightweight, cross-platform speed, Task Proxy integrates seaml
 <webui-page-segment elevation="10">
 - **Project Management:** Create, add, and switch between multiple isolated workspaces instantly.
 - **Git Controller:** Authenticate to commit, sync, push, pull, branch, and stash directly from the UI, featuring a built-in diff viewer.
-- **Files & Terminal Manager:** Browse, search and edit every file of your project. Open a PowerShell script to get an input for each of its parameters, and run it in a live terminal.
+- **Files & Terminals:** Browse, search and edit every file of your project. Open a PowerShell script to get an input for each of its parameters, and run it in a live terminal.
 </webui-page-segment>
 
 ## Open Source

@@ -17,7 +17,7 @@
 			gtag('config', 'G-SV0Z2J11TB');
 		}
 	</script>
-	<title>Write with AI: Tutorial: about 10 minutes</title>
+	<title>Write with AI: Tutorial: about 12 minutes</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
@@ -53,17 +53,17 @@
 	<meta name="theme-color" content="#FF2E46" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="Set up an AI provider, then draft commit messages, code reviews, pages, and scripts that you check before anything is saved.">
+	<meta name="description" content="Set up an AI provider, then draft commit messages, code reviews, pages, scripts, and files that you check before anything is saved.">
 
 	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
-	<meta property="og:title" content="Write with AI: Tutorial: about 10 minutes">
+	<meta property="og:title" content="Write with AI: Tutorial: about 12 minutes">
 	<meta property="og:url" content="https://www.taskproxy.com/tutorials/ai">
-	<meta property="og:description" content="Set up an AI provider, then draft commit messages, code reviews, pages, and scripts that you check before anything is saved.">
+	<meta property="og:description" content="Set up an AI provider, then draft commit messages, code reviews, pages, scripts, and files that you check before anything is saved.">
 
-	<meta name="twitter:title" content="Write with AI: Tutorial: about 10 minutes">
+	<meta name="twitter:title" content="Write with AI: Tutorial: about 12 minutes">
 	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/ai">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="Set up an AI provider, then draft commit messages, code reviews, pages, and scripts that you check before anything is saved.">
+	<meta name="twitter:description" content="Set up an AI provider, then draft commit messages, code reviews, pages, scripts, and files that you check before anything is saved.">
 	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
 	<link rel="canonical" href="https://www.taskproxy.com/tutorials/ai" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="386717e4fb">
+	<meta name="webui-prerender" content="652a83e156">
 </head>
 
 <body>
@@ -100,32 +100,44 @@
 <ol>
 <li>Add an AI provider, such as Claude Code, Ollama, or an API key.</li>
 <li>Choose what to use AI for, and which models.</li>
-<li>Draft a commit message, review your changes, and write page parts and scripts.</li>
+<li>Draft a commit message, review your changes, and write pages, scripts, and files.</li>
 </ol>
 <p>Every draft lands in an editor for you to read and change. Task Proxy never saves, commits, or runs a draft by itself.</p>
 
 <h2>1. Add a provider</h2>
 
-<p>Open <strong>Settings</strong> from the Task Proxy logo at the top left, and choose the <strong>AI</strong> tab. On <strong>Providers</strong>, click <strong>Add Provider</strong> and choose what you want to use:</p>
-<table><thead><tr><th style="text-align: left">Provider</th><th style="text-align: left">Good for</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>Claude Code, with a Claude subscription</strong></td><td style="text-align: left">Using the Claude plan you already pay for. Choose the models (Sonnet, Opus, Haiku) and whether it may look at other files in the project.</td></tr>
-<tr><td style="text-align: left"><strong>Ollama</strong> or <strong>LM Studio</strong></td><td style="text-align: left">Free models that run on your own computer, so nothing leaves it.</td></tr>
-<tr><td style="text-align: left"><strong>OpenAI</strong>, <strong>Anthropic</strong>, or <strong>OpenRouter</strong></td><td style="text-align: left">Paste an API key from the provider's site.</td></tr>
-<tr><td style="text-align: left"><strong>Another OpenAI-compatible server</strong> or <strong>Another command</strong></td><td style="text-align: left">For those who know how: servers such as Groq or vLLM, or any tool you can call from PowerShell.</td></tr>
+<p>Open <strong>Settings</strong>, at the bottom of the navigation, and choose the <strong>AI</strong> tab. It has its own tabs: <strong>Providers</strong>, <strong>Use AI For</strong>, <strong>Default Models</strong> and <strong>Instructions</strong>. On <strong>Providers</strong>, click <strong>Add Provider</strong> and choose what you want to use:</p>
+<table><thead><tr><th style="text-align: left">Choice</th><th style="text-align: left">Providers</th><th style="text-align: left">Good for</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>With a subscription you already have</strong></td><td style="text-align: left">Claude Code, Codex (ChatGPT), GitHub Copilot, Cursor, Qwen Code</td><td style="text-align: left">Using a plan you already pay for. Claude Code asks which models to use (<strong>Claude Sonnet</strong>, <strong>Claude Opus</strong>, <strong>Claude Haiku</strong>) and whether it may <strong>Look at the project</strong>.</td></tr>
+<tr><td style="text-align: left"><strong>Free, on your computer</strong></td><td style="text-align: left">Ollama, LM Studio</td><td style="text-align: left">Free models that run on your own computer, so nothing leaves it.</td></tr>
+<tr><td style="text-align: left"><strong>Pay for what you use, with an API key</strong></td><td style="text-align: left">OpenAI, Anthropic, Google Gemini, Mistral, xAI, DeepSeek, Groq, Cerebras, Together AI, Fireworks AI, OpenRouter</td><td style="text-align: left">Paste an API key from the provider's site.</td></tr>
+<tr><td style="text-align: left"><strong>Through your company's cloud</strong></td><td style="text-align: left">Azure OpenAI, AWS Bedrock, Google Vertex AI</td><td style="text-align: left">Using the models your company already runs.</td></tr>
+<tr><td style="text-align: left"><strong>Advanced</strong></td><td style="text-align: left">A provider on another of your computers, another OpenAI-compatible server, another command</td><td style="text-align: left">Writing with another computer's provider, such as its Ollama, through <a href="/tutorials/remote-connections">Remote Connections</a>; or, for those who know how, any compatible server, or any tool you can call from PowerShell.</td></tr>
 </tbody></table>
-<p>Each choice shows the steps to set it up, with a button to open each site it needs, and a <strong>Run</strong> button for each command, which runs in the Terminal Manager so you can watch it and answer what it asks. Click <strong>Save Providers</strong> to keep your changes, and <strong>Test</strong> to check the provider answers.</p>
-<p>API keys are kept encrypted on your computer and are never shown again.</p>
+<p>Each choice shows the steps to set it up, with a button to open each site it needs, and a <strong>Run</strong> button for each command, which runs in Terminals so you can watch it and answer what it asks. It asks only for what it needs. <strong>Choose Something Else</strong> goes back to the choice while the provider isn't saved yet.</p>
+<ol>
+<li>Click <strong>Save Providers</strong> to keep your changes. Until you do, a warning says they aren't saved, and <strong>Discard Changes</strong> goes back to what is saved.</li>
+<li>A server's models are listed once it is saved. Uncheck any you don't want to choose from. <strong>Refresh Models</strong> reads them again, and providers whose models are typed in, such as Azure's deployments, have <strong>Add Model</strong> or <strong>Add Deployment</strong>.</li>
+<li>Click <strong>Test</strong> to check the provider answers.</li>
+</ol>
+<p>API keys stay on your computer, encrypted, and are never shown again. <strong>Remove Key</strong> removes one, and <strong>Remove Provider</strong> asks first, then takes it out once you save.</p>
+<p><strong>Limits per model</strong> sets how long to wait for each model, and the most characters sent to it at once: larger changes are cut down to fit, and larger reviews are done in parts. Leave one empty to use the limit suggested for that model, shown in it.</p>
 <h3>Free models on your computer, with Ollama</h3>
 
-<p>Settings' <strong>Local Models</strong> tab sets up Ollama with nothing typed in a terminal. It installs or updates Ollama with a <strong>Run</strong> step and starts it. <strong>Choose a Model</strong> lists models picked for commit messages, reviews and page drafts, each saying whether it fits your graphics memory, will run on the CPU (slowly), or is too large for your computer, and <strong>Pull</strong> downloads one with its progress. <strong>Installed Models</strong> shows each model's size and context length, with <strong>Pull Again</strong> and <strong>Delete</strong>, and any model can be pulled by its name. It also shows which models are loaded and the memory they take, and sets how long one stays loaded after its last request.</p>
+<p>Settings' <strong>Local Models</strong> tab sets up Ollama with nothing typed in a terminal. The Ollama choice on the <strong>AI</strong> tab links to it with <strong>Manage Ollama and Its Models</strong>. It has three tabs:</p>
+<ul>
+<li><strong>Ollama</strong> says whether Ollama is installed and running, and its version. Install it, or <strong>Update Ollama</strong>, with the <strong>Run</strong> step shown, then <strong>Check Again</strong>. <strong>Start Ollama</strong> starts it when it's installed but not running. <strong>Keep a Model Loaded</strong> sets how long a model stays in memory after its last request, and <strong>Loaded Now</strong> lists the models in memory and the memory they take, with <strong>Unload</strong>.</li>
+<li><strong>Choose a Model</strong> lists models picked for commit messages, reviews and page drafts, each saying whether it fits your graphics memory, will run on the CPU (slowly), or is too large for your computer. <strong>Pull</strong> downloads one with its progress and <strong>Cancel</strong>, and pulling it again carries on where it stopped.</li>
+<li><strong>Installed Models</strong> shows each model's family, size and context length. <strong>Pull Again</strong> gets a model's newest version, downloading only what changed, and <strong>Delete Model</strong> asks first. <strong>Pull by Name</strong> pulls any model in Ollama's library, or on Hugging Face as <code>hf.co/user/model</code>.</li>
+</ul>
 <p>Add <strong>Ollama</strong> as a provider, and every model you pull is offered at once wherever you write with AI, with limits that follow the model's own context length.</p>
 <h2>2. Choose what AI is for</h2>
 
 <p>Still on the <strong>AI</strong> tab:</p>
 <ul>
-<li><strong>Use AI For:</strong> turn on Git commit messages, code reviews, pages, scripts, or importing markdown files. Each shows its own button where it is used, and nowhere else.</li>
-<li><strong>Default Models:</strong> pick a model for everything, or one for each use, for every project or just this one. You can pick another for a single request.</li>
-<li><strong>Instructions:</strong> add your own, for every request or for one use, such as how your team writes commit messages. They add to Task Proxy's built-in instructions, never replace them, and a project can have its own.</li>
+<li><strong>Use AI For:</strong> turn on <strong>Git commit messages</strong>, <strong>Code reviews</strong>, <strong>Pages</strong>, <strong>Scripts</strong> (in Files or Terminals), <strong>Files</strong> (any other text file open in Files), <strong>Importing markdown files</strong>, <strong>Plugins</strong> (plugins that write drafts, such as a pull request's description), <strong>Tasks</strong> (suggesting which problem each solution answers when importing pages), or the <strong>AI Guide</strong>. Each shows its own button where it is used, and nothing is sent until you choose it there.</li>
+<li><strong>Default Models:</strong> pick a model for everything, or one for each use, for every project or just this one. Each place starts on the most specific one set, and you can pick another for a single request.</li>
+<li><strong>Instructions:</strong> a tab for instructions shared by every request, and one for each use. Each shows the built-in instructions Task Proxy always sends first, then a box for every project and a box for this project. What you write adds to the built-in instructions, never replaces them, and this project's box is used in place of the global one when it has text.</li>
 </ul>
 <p>A useful start for commit messages:</p>
 <pre><code class="language-text">A first line summarizing the change, then one line per change, each starting with Feature: or Bug:. No other text.
@@ -139,32 +151,42 @@
 <p>With code reviews turned on, the Git Controller has a <strong>Review</strong> tab beside <strong>Commit</strong>.</p>
 <ol>
 <li>Choose whether to review the changes included for the next commit, or the whole project.</li>
-<li>Optionally, say what to look for this time, such as "security" or "error handling".</li>
+<li>Optionally, fill in <strong>What to look for this time</strong>, such as "security" or "error handling".</li>
 <li>Click <strong>Review</strong>.</li>
 </ol>
 <p>A large review is done in parts and joined into one report. It keeps going while you work on other pages or projects. The report stays until you <strong>Clear</strong> it or review the repo again. <strong>Copy</strong> it, or <strong>Save as Page</strong> to keep it in the project's navigation under <strong>Reviews</strong>.</p>
-<h2>5. Write pages and scripts</h2>
+<h2>5. Write pages, scripts, and files</h2>
 
 <ul>
-<li><strong>Pages:</strong> while editing a part of a page, click <strong>Write with AI</strong> and say what it should say, or how to change what is there now.</li>
-<li><strong>Scripts:</strong> in the script editor, click <strong>Write with AI</strong> and describe what the script should do. Read every line before you save or run it.</li>
-<li><strong>Importing markdown:</strong> on Settings' <strong>Import</strong> tab, <strong>Suggest with AI</strong> proposes titles, subtitles, and where each file goes in the navigation. See <a href="/tutorials/docs">Edit your project's docs</a>.</li>
+<li><strong>Pages:</strong> <strong>Write with AI</strong> in a page's top bar rewrites the whole page from what you ask, and the one in a part's editor writes that part. Say what it should say, or how to change what is there now.</li>
+<li><strong>Scripts and files:</strong> open a file in <strong>Files</strong> and click <strong>Write with AI</strong>, then say what to write or change. The draft replaces the file's text as one change you can check, undo, save, or revert. PowerShell scripts use <strong>Scripts</strong>; every other text file uses <strong>Files</strong>. Terminals has <strong>Write with AI</strong> for its scripts too. Read every line of a script before you save or run it.</li>
+<li><strong>Problems:</strong> with a language set up in Files, <strong>Fix with AI</strong> beside a problem opens its file and asks AI to fix that problem, for you to check.</li>
+<li><strong>Importing markdown:</strong> on Settings' <strong>Import</strong> tab, <strong>Suggest with AI</strong> proposes titles, descriptions, and where each file goes in the navigation. See <a href="/tutorials/docs">Edit your project's docs</a>.</li>
 </ul>
-<p>The book button beside each <strong>Write with AI</strong> opens the instructions for that use.</p>
+<p>The book button beside each <strong>Write with AI</strong>, <strong>Instructions for AI</strong>, opens the instructions for that use.</p>
+<h2>Beyond drafts</h2>
+
+<p>The same providers power two more features:</p>
+<ul>
+<li><a href="/tutorials/agents">Agents</a> do a project's recurring tasks with tools you choose, and ask before changing anything.</li>
+<li>The <a href="/tutorials/ai-guide">AI Guide</a> answers questions about the screen you're on, and sets up a project's parts, agents, and more from its files.</li>
+</ul>
+
 <h2>What is sent</h2>
 
-<p>Only what you are working on, with the instructions: the included files' changes, or the whole project for a project review; the page or script being edited; or the files being imported.</p>
+<p>Only what you are working on, with the instructions: the included files' changes, or the whole project for a project review; the page, script, or file being edited; or the files being imported.</p>
 <ul>
 <li><strong>Ollama</strong> and <strong>LM Studio</strong> keep it on your computer.</li>
-<li><strong>Claude Code</strong> and the API providers send it to their servers.</li>
-<li>Task Proxy's own variables and secrets are never sent.</li>
+<li>The subscription tools, the API providers, and the company clouds send it to their servers.</li>
+<li><strong>A provider on another of your computers</strong> sends it to that computer, which sends it to its own provider. Its keys never leave it.</li>
+<li>Task Proxy's own variables and their values are never sent.</li>
 </ul>
 
-<p>With <strong>Look at the project</strong> on, Claude Code can read any file in the project, including a <code>.env</code> file, and what it reads is sent to Anthropic. Leave it off for a project that keeps secrets in its files. Claude Code also only works in a project you have trusted.</p>
+<p>With <strong>Look at the project</strong> on, Claude Code can read any file in the project, including a <code>.env</code> file, and what it reads is sent to Anthropic. Codex, GitHub Copilot, Cursor, and Qwen Code can also read the project's files, and send what they read. Leave these off, or choose another provider, for a project that keeps secrets in its files. Claude Code also only works in a project you have trusted.</p>
 
 
 
-<p>Continue to Run your favorite scripts in one click</p>
+<p>Continue to Get help from the AI Guide</p>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
 			<webui-flex justify="center" slot="header">
@@ -179,7 +201,7 @@
 				<webui-icon icon="hamburger"></webui-icon>
 			</button>
 			<h1 data-subscribe="page-title:innerHTML">Write with AI</h1>
-			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 10 minutes</h2>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 12 minutes</h2>
 			<webui-flex grow></webui-flex>
 			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
 				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>

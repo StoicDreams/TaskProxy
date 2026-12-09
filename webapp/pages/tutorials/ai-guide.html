@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Get Help from the AI Guide: Tutorial: about 4 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Ask AI about the screen you're on, and let it set up a project's parts, agents, services, triggers and log sources from its own files.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Get Help from the AI Guide: Tutorial: about 4 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/ai-guide">
+	<meta property="og:description" content="Ask AI about the screen you're on, and let it set up a project's parts, agents, services, triggers and log sources from its own files.">
+
+	<meta name="twitter:title" content="Get Help from the AI Guide: Tutorial: about 4 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/ai-guide">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Ask AI about the screen you're on, and let it set up a project's parts, agents, services, triggers and log sources from its own files.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/ai-guide" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="47db6080e3">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What the AI Guide does</h2>
+
+<p>The <strong>AI Guide</strong> sits in Tools, beside whatever you are doing, and follows the screen you're on. It does two things:</p>
+<ul>
+<li><strong>Answers questions</strong> about the screen shown and about Task Proxy.</li>
+<li><strong>Sets screens up from the project's files</strong>: on screens such as Parts and Agents, it reads the project and proposes what to add, and nothing is saved until you choose.</li>
+</ul>
+<p>It writes with your own AI providers, so set one up first. See <a href="/tutorials/ai">Write with AI</a>.</p>
+
+<h2>1. Turn it on</h2>
+
+<ol>
+<li>Open Settings' <strong>AI</strong> tab, and add a provider with its models on <strong>Providers</strong>.</li>
+<li>On <strong>Use AI For</strong>, turn on <strong>AI Guide</strong>.</li>
+<li>Optionally, choose its model on <strong>Default Models</strong>, and add your own instructions for it on <strong>Instructions</strong>, such as "We run everything through the scripts in scripts/, never npm directly."</li>
+</ol>
+<p>Until it is set up, the guide says what's missing, with <strong>Open AI Settings</strong>.</p>
+
+<h2>2. Open it</h2>
+
+<p>With a project open, open <strong>Tools</strong>, the toolbox at the top right, and choose its <strong>AI Guide</strong> tab, the sparkles. Ctrl+Shift+I opens it from anywhere, and pressing it again closes Tools.</p>
+<p>Switch screens and the guide follows, offering that screen's actions. Each screen keeps its own conversation until you open another project.</p>
+
+<h2>3. Ask a question</h2>
+
+<ol>
+<li>Type a question, such as "How do I run this page's scripts on another computer?"</li>
+<li>Choose <strong>Ask</strong>, or press Enter.</li>
+</ol>
+<p>Your question is sent with where you are: the screen's name and its help, the open project's name, and on one of the project's pages, the page itself, with every secret value masked.</p>
+<p>Answers show as formatted text. A link to one of Task Proxy's screens goes there when clicked, and a web link opens in your browser. Ask on to follow up, since the screen's conversation is sent with your next question. <strong>Start Over</strong> clears it.</p>
+
+<h2>4. Let it set up a screen</h2>
+
+<p>On screens that are set up from the project's files, the guide shows <strong>On this page</strong> with a card for each action:</p>
+<table><thead><tr><th style="text-align: left">Screen</th><th style="text-align: left">Action</th><th style="text-align: left">What AI reads</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Parts</strong></td><td style="text-align: left"><strong>Suggest the project's parts</strong></td><td style="text-align: left">Its folders, files that route, pages, log formats and scripts</td></tr>
+<tr><td style="text-align: left"><strong>Agents</strong></td><td style="text-align: left"><strong>Suggest agents for this project</strong></td><td style="text-align: left">Its scripts, log sources, ticket plugins and CI workflows</td></tr>
+<tr><td style="text-align: left"><strong>Services</strong></td><td style="text-align: left"><strong>Suggest the project's services</strong></td><td style="text-align: left">Its compose file, <code>package.json</code> scripts, Procfile, scripts, and config with ports</td></tr>
+<tr><td style="text-align: left"><strong>Triggers</strong></td><td style="text-align: left"><strong>Suggest triggers</strong></td><td style="text-align: left">Its scripts, CI workflows and services</td></tr>
+<tr><td style="text-align: left"><strong>Logs</strong></td><td style="text-align: left"><strong>Suggest log sources</strong></td><td style="text-align: left">Its logging configuration, log files and folders, scripts that write to files, and saved servers</td></tr>
+<tr><td style="text-align: left"><strong>Setup</strong></td><td style="text-align: left"><strong>Build the requirements from the project</strong></td><td style="text-align: left">Its manifests, CI workflows, scripts and README</td></tr>
+<tr><td style="text-align: left"><strong>Runbooks</strong></td><td style="text-align: left"><strong>Draft a Runbook with AI</strong></td><td style="text-align: left">What you ask for, in the same dialog as the Runbooks page's own button</td></tr>
+</tbody></table>
+<p>Choose one, and what AI proposes shows in a dialog:</p>
+<ol>
+<li>New and changed ones are checked, each saying why, and a changed one says what changes. Ones the screen already lists are named under <strong>Already listed</strong>.</li>
+<li>Uncheck anything you don't want.</li>
+<li>Choose <strong>Apply</strong> to save only what is checked, or <strong>Cancel</strong> to leave everything as it was.</li>
+</ol>
+<p>Other screens have no actions: ask about them instead.</p>
+<h2>What is sent</h2>
+
+<p>Everything goes to the provider you chose for the AI Guide. Ollama and LM Studio keep it on your computer; other providers send it to their servers.</p>
+<ul>
+<li>A question sends the screen's name and help, the project's name, and the page you're on.</li>
+<li>An action reads the project's files and sends them, so actions work only in a trusted project.</li>
+<li>Every secret value Task Proxy knows is masked before anything is sent.</li>
+</ul>
+
+
+<p>Continue to Hand recurring work to agents</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Get Help from the AI Guide</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 4 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

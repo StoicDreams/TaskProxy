@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Azure DevOps Plugin: Work items, the sprint board, pull requests and pipelines</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Set up the Azure DevOps plugin for your Azure Boards work items, sprint board, pull requests and pipeline runs, and link commits to work items.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Azure DevOps Plugin: Work items, the sprint board, pull requests and pipelines">
+	<meta property="og:url" content="https://www.taskproxy.com/plugins/source-control/azure-devops">
+	<meta property="og:description" content="Set up the Azure DevOps plugin for your Azure Boards work items, sprint board, pull requests and pipeline runs, and link commits to work items.">
+
+	<meta name="twitter:title" content="Azure DevOps Plugin: Work items, the sprint board, pull requests and pipelines">
+	<meta name="twitter:url" content="https://www.taskproxy.com/plugins/source-control/azure-devops">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Set up the Azure DevOps plugin for your Azure Boards work items, sprint board, pull requests and pipeline runs, and link commits to work items.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/plugins/source-control/azure-devops" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="113bf50b0d">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Azure DevOps inside Task Proxy</h2>
+
+<p>The Azure DevOps plugin brings your Azure Boards work items, your team's sprint board, and the project's pull requests and pipeline runs into Task Proxy, beside your code. It finds the organization, project and repository from your project's git remotes on <code>dev.azure.com</code> or <code>visualstudio.com</code>, over HTTPS or SSH, so there's nothing to pick.</p>
+<p>It adds <strong>My Work Items</strong>, <strong>Sprint Board</strong>, <strong>Pull Requests</strong> and <strong>Pipelines</strong> to the menu.</p>
+
+<h2>Set it up</h2>
+
+<ol>
+<li>Open <strong>Tools</strong>, the toolbox at the top right, choose its <strong>Plugins</strong> tab, and install <strong>Azure DevOps</strong>.</li>
+<li>In Azure DevOps, open <strong>User settings</strong>, then <strong>Personal access tokens</strong>, and create one with <strong>Work Items</strong> (Read &amp; write), <strong>Code</strong> (Read &amp; write), <strong>Build</strong> (Read) and <strong>Project and Team</strong> (Read).</li>
+<li>With your project open, open Azure DevOps' <strong>Settings for This Project</strong> in the same panel, and enter the token as the <strong>Personal access token</strong>.</li>
+</ol>
+<p>Azure DevOps is set up one project at a time, so a project only reaches the account it was set up with. The token is saved encrypted on your computer, and only the Azure DevOps plugin can read it.</p>
+
+<h2>My Work Items</h2>
+
+<p><strong>My Work Items</strong> lists the open work items assigned to you in the project, with their type and state. Click a state to move the work item to another of its type's states, right in the list.</p>
+<p>Click a work item to open it beside the list:</p>
+<ul>
+<li><strong>State</strong> and <strong>Assigned To</strong> change in place. Choose someone from the team, or <strong>Unassigned</strong>.</li>
+<li><strong>Original Estimate</strong>, <strong>Remaining Work</strong> and <strong>Completed Work</strong>, in hours, and its size as the project's process names it (<strong>Story Points</strong>, <strong>Effort</strong>, or <strong>Size</strong>): click one to change it.</li>
+<li><strong>Open in Azure DevOps</strong>, for anything else.</li>
+</ul>
+
+<h2>Sprint Board</h2>
+
+<p><strong>Sprint Board</strong> shows your team's current sprint, with its dates, as a column for each kind of state: <strong>Proposed</strong>, <strong>In Progress</strong>, <strong>Resolved</strong> when the project's process has it, and <strong>Completed</strong>. Each card shows its work item's type, title, who has it, and the work left.</p>
+<ul>
+<li><strong>Move a card</strong> by clicking its state and choosing another column, which sets the work item to its type's state there.</li>
+<li><strong>Just mine</strong> shows only the cards assigned to you, and Task Proxy remembers it for the project.</li>
+<li>Click a card's title to open its work item beside the board.</li>
+</ul>
+
+<h2>Pull requests and pipelines</h2>
+
+<p><strong>Pull Requests</strong> lists the project's active pull requests, with their branch, who opened them, and each reviewer's vote. Drafts are shaded, and a pull request's number opens it in Azure DevOps.</p>
+<p><strong>Pipelines</strong> lists the project's 25 newest runs, with how each went, its pipeline, its run number, and its branch. Failed runs are marked, and a run's number opens it in Azure DevOps.</p>
+<p>The <strong>Git Controller</strong> shows your branch's newest pull request under the branch, with whether it's active, a draft, completed or abandoned, and its reviewers.</p>
+<p>A change across many repositories gets a pull request in each at once from Task Proxy's <strong>Git Across Repos</strong>: its <strong>Pull Requests</strong> tab opens one from the branch checked out in every project chosen, each with that project's own Azure DevOps sign-in, and names any already open rather than opening another.</p>
+
+<h2>Commits and time</h2>
+
+<p>In the <strong>Git Controller</strong>, <strong>Tickets</strong> beside the commit message lists your open work items. Choose one and <code>AB#123</code> goes in the message, which is how Azure Boards links a commit to a work item. Once the commit is pushed with <strong>Sync after commit</strong> on, the work item gets a comment with the commit's id, link, branch and message, and moves to the state you chose under <strong>Once pushed, move … to</strong>.</p>
+<p>Time from the header's timer is added to the work item's <strong>Completed Work</strong>, and <strong>Lower the remaining estimate</strong> takes it off <strong>Remaining Work</strong>. What you say you did is added as a comment, such as "1h 30m spent: fixed the login". <a href="/plugins">Tickets for your commits</a> covers the timer and its entries.</p>
+
+<h2>What it can reach</h2>
+
+<ul>
+<li><strong>Websites:</strong> only <code>dev.azure.com</code> and <code>*.visualstudio.com</code>, over HTTPS.</li>
+<li><strong>Settings:</strong> your personal access token.</li>
+<li><strong>Git:</strong> reading the project's repositories, their remotes, and the current branch. It never commits or pushes.</li>
+</ul>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Azure DevOps Plugin</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Work items, the sprint board, pull requests and pipelines</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

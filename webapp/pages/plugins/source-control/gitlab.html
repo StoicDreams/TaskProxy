@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>GitLab Plugin: Issues, merge requests and pipelines, beside your code</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Set up the GitLab plugin for your project's issues, merge requests, pipelines and job logs, on gitlab.com or your own GitLab server.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="GitLab Plugin: Issues, merge requests and pipelines, beside your code">
+	<meta property="og:url" content="https://www.taskproxy.com/plugins/source-control/gitlab">
+	<meta property="og:description" content="Set up the GitLab plugin for your project's issues, merge requests, pipelines and job logs, on gitlab.com or your own GitLab server.">
+
+	<meta name="twitter:title" content="GitLab Plugin: Issues, merge requests and pipelines, beside your code">
+	<meta name="twitter:url" content="https://www.taskproxy.com/plugins/source-control/gitlab">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Set up the GitLab plugin for your project's issues, merge requests, pipelines and job logs, on gitlab.com or your own GitLab server.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/plugins/source-control/gitlab" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="e181ce232c">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>GitLab inside Task Proxy</h2>
+
+<p>The GitLab plugin brings your project's issues, merge requests and pipelines into Task Proxy, beside the code they're about. It works with gitlab.com, or with your own GitLab server. It finds the GitLab project from your project's git remotes, over HTTPS or SSH, so there's nothing to pick.</p>
+<p>It adds <strong>Issues</strong>, <strong>New Issue</strong>, <strong>Merge Requests</strong> and <strong>Pipelines</strong> to the menu.</p>
+
+<h2>Set it up</h2>
+
+<ol>
+<li>Open <strong>Tools</strong>, the toolbox at the top right, choose its <strong>Plugins</strong> tab, and install <strong>GitLab</strong>.</li>
+<li>On GitLab, open <strong>Preferences</strong>, then <strong>Access tokens</strong>, and add a personal access token with the <strong>api</strong> scope.</li>
+<li>With your project open, open GitLab's <strong>Settings for This Project</strong> in the same panel, and enter the token as the <strong>Personal access token</strong>.</li>
+<li>For your own GitLab, enter its address as the <strong>Server</strong>, such as <code>gitlab.example.com</code>. Leave it empty for gitlab.com.</li>
+</ol>
+<p>GitLab is set up one project at a time, so a project only reaches the account and server it was set up with. The token is saved encrypted on your computer, only the GitLab plugin can read it, and it's only sent to that server.</p>
+
+<h2>Issues</h2>
+
+<p><strong>Issues</strong> lists the issues assigned to you, newest change first. Search by words or <code>#12</code>, and filter by <strong>Assigned to</strong> (<strong>You</strong> or <strong>Anyone</strong>), <strong>State</strong>, <strong>Labels</strong> and <strong>Milestone</strong>.</p>
+<p>Click an issue to open it beside the list, with its description, its pictures, and its comments:</p>
+<ul>
+<li><strong>Change it in place:</strong> click its <strong>State</strong>, <strong>Labels</strong> or <strong>Milestone</strong> to choose others.</li>
+<li><strong>Edit</strong> its title and description, and <strong>Save</strong>.</li>
+<li><strong>Comment</strong>, in markdown.</li>
+<li><strong>On GitLab</strong> opens it there, for anything else.</li>
+</ul>
+<p><strong>New issue</strong> opens <strong>New Issue</strong>, which asks for a title, a description and labels. When you have a branch checked out, the new issue's description ends with the branch's name, so the issue says which branch it's for.</p>
+
+<h2>Merge requests</h2>
+
+<p><strong>Merge Requests</strong> lists the open ones, with those waiting on your review first. <strong>Approve</strong> one right from the list, and Task Proxy asks first.</p>
+<p>Open one to see its changes file by file, with each discussion thread beside the lines it's about:</p>
+<ul>
+<li><strong>Reply</strong> to a thread, and <strong>Resolve</strong> or <strong>Unresolve</strong> it.</li>
+<li><strong>Comment on a line</strong>, of the changed file or the file before, or add a comment to the whole merge request.</li>
+<li><strong>Merge</strong> it, or, while its pipeline runs, <strong>Merge when the pipeline passes</strong>. <strong>Don't merge when it passes</strong> takes that back. A draft says to mark it ready on GitLab first.</li>
+<li><strong>Edit</strong> its title and description, and <strong>Draft with AI</strong> writes both from its commits and changes with the AI model you chose in Task Proxy's AI settings. The draft goes in the form for you to check and <strong>Save</strong>, or <strong>Clear the draft</strong>.</li>
+</ul>
+<p>A change across many repositories gets a merge request in each at once from Task Proxy's <strong>Git Across Repos</strong>: its <strong>Pull Requests</strong> tab opens one from the branch checked out in every project chosen, each with that project's own GitLab sign-in, and names any already open rather than opening another.</p>
+
+<h2>In the Git Controller</h2>
+
+<p>The <strong>Git Controller</strong> shows your branch's merge request under the branch, with whether it's open, merged or a draft, and how its pipeline went. Click it to open it on GitLab.</p>
+
+<h2>Pipelines</h2>
+
+<p><strong>Pipelines</strong> lists the project's newest pipelines, with their status, branch, and who started them. <strong>Retry</strong> a failed one from the list.</p>
+<p>Open a pipeline to see each job by stage, with its state and how long it took. <strong>Retry the failed jobs</strong> runs them all again, or retry one job on its own. Open a job's log, and <strong>Where it failed</strong> shows the lines that say what went wrong first, above the rest of the log.</p>
+
+<h2>Commits and time</h2>
+
+<p>In the <strong>Git Controller</strong>, <strong>Tickets</strong> beside the commit message lists your open issues. Choose one and <code>#12</code> goes in the message, so GitLab links the commit to the issue. Once the commit is pushed with <strong>Sync after commit</strong> on, the issue gets a note with the commit's id, link and message, and closes if you chose <strong>Closed</strong> under <strong>Once pushed, move … to</strong>.</p>
+<p>Time from the header's timer is logged as time spent on the issue, in GitLab's own time tracking, with what you say you did as a comment. <a href="/plugins">Tickets for your commits</a> covers the timer and its entries.</p>
+
+<h2>What it can reach</h2>
+
+<ul>
+<li><strong>Websites:</strong> only <code>gitlab.com</code>, or the server you name in its <strong>Server</strong> setting, over HTTPS.</li>
+<li><strong>Settings:</strong> your personal access token, and the server.</li>
+<li><strong>Git:</strong> reading the project's repositories, their remotes, and the current branch. It never commits or pushes.</li>
+<li><strong>AI:</strong> your AI provider, only when you click <strong>Draft with AI</strong>, and only when AI is turned on for plugins.</li>
+</ul>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">GitLab Plugin</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Issues, merge requests and pipelines, beside your code</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

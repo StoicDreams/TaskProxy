@@ -20,7 +20,7 @@ The plugins Stoic Dreams publishes, and the Rust kit for writing them, are open 
 - **One way out.** A plugin's only import is `taskproxy_host`, which takes one JSON request, such as reading a variable or sending an HTTPS request, and answers with `{"ok": ...}` or `{"error": "..."}`. Task Proxy refuses anything the manifest doesn't allow.
 - **Screens as data.** A plugin returns stacks, tables, forms, sections, and dialogs as JSON. It never sends HTML or script, and markdown is sanitized.
 - **Clicks for anything outside.** Creating a branch, opening a website, or copying text are host actions: Task Proxy does them itself, only when the user clicks a button that says so.
-- **Set up per project.** A plugin shows only in projects set up for it, with its settings or, for a plugin with none, turned on there. Nothing appears in a project that was not given access.
+- **Set up per project.** A plugin shows only in projects set up for it, with its settings or, for a plugin with none, turned on there. Nothing appears in a project that was not given access, and what a plugin saves in one project is never seen in another.
 
 ### What you write
 
@@ -31,6 +31,9 @@ The plugins Stoic Dreams publishes, and the Rust kit for writing them, are open 
 | `action` | Answers a button, link, or form the plugin drew, and returns what happens next. |
 | `branch_info` | Optional. A card for the Git Controller about the current branch. |
 | `notifications` | Optional. Notifications for Task Proxy's Alerts panel. |
+| `file_notes` | Optional, 0.1.4. Notes beside a file's diff in the Git Controller, such as review comments. |
+| `open_pull` | Optional, 0.1.5. Opens a pull request from Git Across Repos. |
+| `tickets` and the exports beside it | Optional, 0.1.6. Your tickets for the Git Controller's ticket picker, a note on a ticket once its commit is pushed, moving it, and time logged from the header's timer. |
 
 </webui-page-segment>
 <webui-button slot="tabs" hash="first-plugin">Your First Plugin</webui-button>
@@ -95,8 +98,10 @@ The plugin spec is versioned on its own, apart from Task Proxy and from each plu
 
 | Task Proxy | Spec versions |
 |:---|:---|
-| 0.1.123 and later | 0.1.3 |
-| 0.1.122 | 0.1.2 |
+| Later releases of the native app | 0.1.7 |
+| The native app's first release | 0.1.4 |
+| 0.1.123 to the last release before the native app | 0.1.3 |
+| 0.1.122 | 0.1.2. Checks `spec`, and offers the newest catalog version it can run. |
 | 0.1.118 to 0.1.121 | 0.1.0, as `apiVersion: 1`. `spec` is not read. |
 | 0.1.115 to 0.1.117 | An early form of 0.1.0, as `apiVersion: 1` |
 
@@ -104,8 +109,13 @@ The plugin spec is versioned on its own, apart from Task Proxy and from each plu
 
 | Plugin | Versions | Spec versions |
 |:---|:---|:---|
+| Jira | 0.1.18 and later | As 0.1.3 and later, with issues for commits and time (`tickets`) where Task Proxy supports 0.1.6, and **Start Timer** (`timer.start`) where it supports 0.1.7 |
 | Jira | 0.1.3 and later | 0.1.0, with drag and drop in its column editor where Task Proxy supports 0.1.2, and description images, editable View fields, and editable branch names where it supports 0.1.3 |
 | Jira | 0.1.0 to 0.1.2 | 0.1.0, as `apiVersion: 1` |
+| GitHub | 0.1.0 and later | 0.1.4, with pull requests from Git Across Repos where Task Proxy supports 0.1.5 |
+| Azure DevOps | 0.1.0 and later | 0.1.4, with pull requests from Git Across Repos where Task Proxy supports 0.1.5, and work items for commits and time (`tickets`) where it supports 0.1.6 |
+| GitLab | 0.1.0 and later | 0.1.7: its **Server** setting, for your own GitLab, is a server variable |
+| TeamDynamix | 0.1.0 and later | 0.1.7: its **Server** setting, the organization's own TeamDynamix, is a server variable, with **Start Timer**, tickets for commits and time, and comments for agents |
 
 </webui-page-segment>
 <webui-button slot="tabs" hash="guidelines">Guidelines</webui-button>
@@ -114,6 +124,7 @@ The plugin spec is versioned on its own, apart from Task Proxy and from each plu
 ### Permissions and settings
 
 - **Ask for the least you need.** Users see every permission before installing. Name exact hosts, and use `*.example.com` only when each user has their own subdomain.
+- **Let users name their own server** with a `server` variable (0.1.7), such as a company's own GitLab, rather than asking for a wide host pattern.
 - **Prefer a host action to a permission** for anything that changes the user's work, so they see and click it.
 - **Declare settings as variables,** and mark credentials `secret`, with `help` that says where to get them. Never ask for a token in a page's own form.
 - **Share team data in project files,** under `.taskproxy/plugins/<id>/`, and keep personal data in the plugin's storage.
@@ -166,66 +177,199 @@ The plugin spec is versioned on its own, apart from Task Proxy and from each plu
 
 <webui-page-segment elevation="10">
 
-Each tab is one version of the spec, complete, newest first. Rules marked **MUST** are enforced: Task Proxy refuses a plugin that breaks one. JSON names are camelCase, and both sides ignore fields they don't know.
+Each tab is one version of the spec, newest first. A released version's tab is the whole spec as of that version, and a draft's tab lists what it adds to the one before it. Rules marked **MUST** are enforced: Task Proxy refuses a plugin that breaks one. JSON names are camelCase, and both sides ignore fields they don't know.
 
 </webui-page-segment>
 
 <webui-tabs vertical theme="info" transition-timing="200" pad="0">
+<webui-button slot="tabs" hash="spec-0-1-7">0.1.7 (Draft)</webui-button>
+<webui-page-segment slot="content" style="--theme-color: var(--color-background); --theme-color-offset: var(--color-background-offset);">
+
+### Spec 0.1.7 (Draft)
+
+Task Proxy's native app supports it, and it may still change before it is marked released. It is everything in 0.1.6, plus a server of the user's own, the header's timer started from a plugin's page, comments on tickets, and logs read from a service.
+
+### Server variables
+
+A variable in `permissions.variables` may say `"server": true`. Its value is the address of a server of the user's own that the plugin may reach as well as its `hosts`, such as a company's own GitLab: a host name (`git.example.com`), or an https address (`https://git.example.com:8443/`).
+
+- **Reached:** `http` to that host, over HTTPS, on the port the value names (443 when none), only while the value is set, in the project the call runs in.
+- **Never:** another host, another port, plain HTTP, or an address with a user name or password in it.
+- **Optional:** a project is set up for the plugin without it. Left empty, the plugin uses its own `hosts`.
+- **Not a secret:** Task Proxy refuses a manifest whose variable is both `server` and `secret`.
+- **Earlier releases** ignore `server`, so a plugin that relies on it lists `0.1.7` in `spec`, and handles a refused request on releases that don't support it.
+
+### Time on tickets
+
+| Addition | What it does |
+|:---|:---|
+| `timer.start` host action | Fields `key` and `title`. Starts the timer in Task Proxy's header on one of the plugin's tickets, as the Git Controller's ticket picker does. Once stopped, its time is logged through `ticket_time`. A timer already going on another ticket keeps its time with the day's entries. Needs the `tickets` contribution. |
+| `ticket_time`'s `lowerRemaining` | A boolean, true unless the user turned it off. The plugin **SHOULD** lower the ticket's remaining estimate by the time logged when it's true, and leave it when false. Releases before 0.1.7 don't send it, which a plugin reads as true. |
+
+### Comments on tickets
+
+**`ticket_comment`**, for a plugin contributing `tickets`, adds a comment to a ticket.
+
+- **Input:** `{"key", "text"}`: the ticket's key, and the comment as markdown.
+- **When:** only when the user allowed it: one of Task Proxy's agents asking, with the user's approval, or the user letting the agent comment on its own.
+- **Text:** the plugin **MUST** add it as text the service shows, never as commands the service acts on, such as GitLab's quick actions.
+
+### Logs from a service
+
+The **`logSources`** contribution lets the Logs page follow and index logs the plugin reads from its service, such as a cloud's log streams, as it does files and servers.
+
+| Export | Input | Result |
+|:---|:---|:---|
+| `log_sources` | `{}` | A list of `{"id", "name"}`: the logs the signed-in account can read, for the user to choose from. |
+| `log_lines` | `{"source", "cursor"}` | `{"lines": [string], "cursor": string}`: the log's new lines since `cursor`, oldest first, and the cursor to ask from next. The first call sends `""`, for the log's recent lines, a few hundred at most. Task Proxy asks every few seconds while the log is followed or indexed. |
+
+A project's sources are read only once the project is trusted.
+
+</webui-page-segment>
+<webui-button slot="tabs" hash="spec-0-1-6">0.1.6 (Draft)</webui-button>
+<webui-page-segment slot="content" style="--theme-color: var(--color-background); --theme-color-offset: var(--color-background-offset);">
+
+### Spec 0.1.6 (Draft)
+
+Task Proxy's native app supports it, and it may still change before it is marked released. It is everything in 0.1.5, plus commits and time linked to a ticketing plugin's tickets: picked beside the Git Controller's commit message, named in the message the way the service links them, and noted on each ticket once the commit is pushed.
+
+### The `tickets` contribution
+
+`"contributes": ["tickets"]` adds these exports.
+
+| Export | Input | Result |
+|:---|:---|:---|
+| `tickets` | `{"search", "everyone"}` | Up to 50 `{"key", "title", "url", "reference"}`. |
+| `ticket_commit` | `{"key", "repo", "branch", "commit", "message", "url", "moveTo"}` | Anything. It is ignored. |
+| `ticket_moves` | `{"key"}` | A list of `{"id", "name"}`. |
+| `ticket_time` | `{"key", "seconds", "started", "comment"}` | Anything. It is ignored. |
+
+**`tickets`** lists tickets for the Git Controller's picker:
+
+- **Which:** the user's own open tickets, newest first. `search` is `""` for all of them, and **SHOULD** match a ticket's text and a key typed. With `everyone`, it lists everyone's open tickets matching the search, as a part of a project does.
+- **`reference`:** how a commit message names the ticket so the service links the commit, such as `PROJ-12` for Jira or `AB#12` for Azure Boards. Empty means the key. Task Proxy puts it in the commit message where the project's format says, at the start unless the team chose otherwise.
+
+**`ticket_commit`** notes a pushed commit on a ticket:
+
+- **Input:** the ticket's key, the repo's folder relative to the project (`""` for its own), the branch, the commit's id and message, its web address when Task Proxy knows it from the repo's remote (else `null`), and `moveTo`, one of `ticket_moves`' ids, or `null` to leave the ticket where it is.
+- **Moving:** with `moveTo`, the plugin **SHOULD** move the ticket after noting the commit, and fail with a sentence when it can't.
+- **When:** only after a commit the user made for the ticket was committed and synced, from the open project. A failure is shown beside the commit's result, and the commit stays as it is.
+
+**`ticket_moves`** says where a ticket can be moved now, such as a Jira issue's transitions, named by the status each goes to, or an Azure Boards work item type's other states. Task Proxy asks once the user chose the ticket for a commit. An empty list offers no choice.
+
+**`ticket_time`** logs time spent on a ticket from the timer in Task Proxy's header: the ticket's key, how long in seconds (at least 60), when the work started in milliseconds since the Unix epoch, and what was done, or `""`. Task Proxy sends it only after the user stopped the timer and chose to log it, with the time they confirmed.
+
+</webui-page-segment>
+<webui-button slot="tabs" hash="spec-0-1-5">0.1.5 (Draft)</webui-button>
+<webui-page-segment slot="content" style="--theme-color: var(--color-background); --theme-color-offset: var(--color-background-offset);">
+
+### Spec 0.1.5 (Draft)
+
+Task Proxy's native app supports it, and it may still change before it is marked released. It is everything in 0.1.4, plus pull requests opened in many projects at once from Git Across Repos, through a git hosting plugin.
+
+### The `pullRequests` contribution
+
+`"contributes": ["pullRequests"]` adds the `open_pull` export, which opens a pull request from a repo's checked-out branch.
+
+| Input field | Type | Meaning |
+|:---|:---|:---|
+| `repo` | string | The repo's folder relative to the project, `""` for the project's own, as `gitRemotes` names it. |
+| `branch` | string | Its checked-out branch: the pull request's head. |
+| `base` | string or `null` | The branch to merge into, or `null` for the repository's default. |
+| `title` | string | The title, or `""` for the plugin to choose one, such as a single commit's message. |
+| `body` | string | The description, in markdown, or `""`. |
+| `draft` | boolean | Open it as a draft, where the service has drafts. |
+
+| Result field | Type | Meaning |
+|:---|:---|:---|
+| `number` | string | Its number, such as `"12"`, or the id the service shows. |
+| `title` | string | Its title. |
+| `url` | string | Its web address, which Task Proxy offers to open in the browser. |
+| `existing` | boolean | One was already open for the branch, and is answered rather than opening another. |
+
+- **Its project:** Task Proxy calls it in the project the repo belongs to, which need not be the one open. For that call, `gitRemotes`, `currentBranch`, `var`, and project files all answer for that project. A project not set up for the plugin is never sent one.
+- **Only from a click:** Task Proxy sends it only after the user chose the projects and confirmed.
+- **Failures:** an error **SHOULD** be a sentence the user can act on, such as that the branch isn't pushed yet. Task Proxy shows it in that project's row.
+
+</webui-page-segment>
 <webui-button slot="tabs" hash="spec-0-1-4">0.1.4 (Draft)</webui-button>
 <webui-page-segment slot="content" style="--theme-color: var(--color-background); --theme-color-offset: var(--color-background-offset);">
 
 ### Spec 0.1.4 (Draft)
 
-A draft for the Task Manager plugin, which lists running processes, including stuck background ones, and closes them. No Task Proxy release supports it yet, and it may change before it is released. It is everything in 0.1.3, plus the following.
+Task Proxy's native app supports it, and it may still change before it is marked released. It is everything in 0.1.3, plus what the GitHub plugin needs, and a few additions to screens that older releases safely ignore.
 
-### The `processes` permission
+An earlier draft of 0.1.4 had a `processes` permission for a Task Manager plugin. The Task Manager is now built into Task Proxy, so that was dropped.
 
-`"processes": ["list"]`, or `["list", "stop"]`.
+### More `git` permissions
 
 | Value | Allows |
 |:---|:---|
-| `list` | The `processes` host call. |
-| `stop` | The `process.stop` and `process.kill` host actions. Needs `list` too. |
+| `remotes` | The `gitRemotes` host call. |
+| `commitMessage` | The `git.commitMessage` host action. |
 
-A manifest that asks for `processes` **MUST NOT** also ask for `hosts`. Command lines and folders can hold secrets and private paths, so a plugin that reads them can't send anything off the machine.
+### The `gitRemotes` host call
 
-### The `processes` host call
-
-`{"op": "processes"}` answers with `{"processes": [...], "ownPid": number}`, where `ownPid` is Task Proxy's own process. It lists only the user's own processes. Each is:
+`{"op": "gitRemotes"}` needs `git: remotes` and an open project. It answers with the open project's repos, the project's own first, each:
 
 | Field | Type | Meaning |
 |:---|:---|:---|
-| `pid` | number | |
-| `parentPid` | number or `null` | |
-| `name` | string | |
-| `command` | string[] | The program and its arguments. |
-| `cwd` | string or `null` | Its working folder, when the platform reports it. |
-| `started` | number | When it started, in milliseconds since the Unix epoch. With `pid`, it names one process, since pids are reused. |
-| `cpu` | number | Percent of one core since the last call. |
-| `memory` | number | Resident memory in bytes. |
-| `ports` | object[] | Each `{"port", "protocol", "address"}` it listens on or has bound. |
-| `orphaned` | boolean | Its parent exited, so it now belongs to init, `systemd --user`, or `launchd`. |
-| `inProject` | boolean | Its working folder is inside the open project. |
+| `repo` | string | The repo's folder relative to the project, `""` for the project's own. |
+| `selected` | boolean | It is the repo selected in the Git Controller, the one `currentBranch` and the `git` host actions use. |
+| `branch` | string or `null` | Its checked-out branch. |
+| `remotes` | `{"name", "url"}[]` | Its remotes, such as `origin`. Task Proxy removes any user name or password from a URL. |
 
-### Stopping a process
+It tells a plugin which of a service's repositories the project is, without reading the project's files or asking the user.
 
-The host actions `process.stop` and `process.kill` take `{"pid", "started", "tree"}`.
+### The `git.commitMessage` host action
 
-- **`process.stop`** asks the process to end: SIGTERM, or a close request on Windows.
-- **`process.kill`** ends it: SIGKILL, or termination on Windows.
-- **`tree: true`** also ends its child processes, children first.
+Fields `{"text"}`, needing `git: commitMessage`. Adds `text` as a line at the end of the commit message being written for the selected repo in the Git Controller, unless the message already has that line, such as `Fixes #12`. It never commits.
 
-Task Proxy refuses:
+### The `ai` permission and the `aiWrite` host call
 
-- a pid whose start time is not `started`
-- its own process and the processes it was started from
-- other users' processes
+`"ai": ["write"]` allows `{"op": "aiWrite", "instructions", "text"}`, which answers with the text the model wrote. Task Proxy shows it before installing as sending text to the user's AI provider.
 
-It always asks the user to confirm, naming the process, its pid, and its command.
+- **What it does:** asks the AI model the user chose for plugins to follow `instructions` with `text`, such as describing a pull request from its commits and diff. Task Proxy adds its own context and the user's instructions for plugins.
+- **Only when the user turned AI on for plugins** in Task Proxy's AI settings. Otherwise it answers with an error that says where to turn it on.
+- **Limits:** the model's own limits apply, and text past them is cut. Time waiting for the model does not count toward the call's 30 seconds.
+- **A draft:** a plugin **SHOULD** show what it wrote for the user to change, and never send it on its own.
 
-### Still to decide
+### HTTP redirects
 
-Processes belong to the whole machine, but a plugin shows only in projects set up for it. This draft either keeps that rule, with the Task Manager turned on for each project and filtered to that project by default, or adds a kind of plugin that shows in every project once turned on.
+`redirect: "follow"` on an `http` request follows the redirects of a `GET`, as when a service answers a download with the address it is stored at:
+
+- at most 5, each to an HTTPS address
+- the request's headers go only to the host the plugin named, never to the host it is sent on to
+- the host it is sent on to need not be in `permissions.hosts`, since the plugin sends it nothing of its own
+- the answer is the last response
+
+Without `redirect`, a redirect is answered as it is. Older hosts ignore the field.
+
+### Notes beside a file in the Git Controller
+
+The `gitFileNotes` contribution adds the `file_notes` export, which draws notes about a file beside its diff in the Git Controller, such as a pull request's review comments on it.
+
+| Export | Input | Result |
+|:---|:---|:---|
+| `file_notes` | `{"repo", "branch", "path"}` | A node, or `null` for nothing to say about the file. |
+
+Task Proxy asks when a file's diff is shown, and again after an action from the notes asks for `refresh`. An action from the notes is sent to `action` with `page` set to `gitFileNotes`, and `pageParams` to the export's input.
+
+### Pages opened from selected text
+
+A page with **`fromText: true`** is offered where the user selects text in Task Proxy, such as a script's output in Terminals, named by the plugin and the page, such as "GitHub: New issue". Choosing it opens the page with the selection as the `text` param, up to 64 KB. Pages are offered only in projects set up for the plugin.
+
+### Screens
+
+| Addition | What it does |
+|:---|:---|
+| `navigate`'s `side` | Opens the page beside the one the action came from, in a split the user resizes, such as an issue beside the list it was picked from. In a narrow window the side page covers the other, with a button to switch. Task Proxy remembers the side page per project, and marks the table rows that open it. Older hosts open the page in place. |
+| `navigate`'s `cover`, and results' `cover` | With `side`, the side page covers the page it came from at any width. A result's own `cover` changes it for the page already beside this one, such as turning a split view off. Send it only to hosts that support 0.1.4. |
+| Table rows' `theme` | Tints a row, as for a bug. |
+| Tables' `angled` | Leans column titles at 45 degrees, so long titles don't widen a column. |
+| `clip`'s `theme` | Colors its text, as for an issue's type. |
+| Buttons' `on` | Draws the button as a switch, on or off. Clicking it runs its action, which **SHOULD** switch the state and draw the page again. Give it a `theme` too, for older hosts. |
+| Forms' `changed` | Once a field differs from the value it was drawn with, the submit button runs `changed` instead of `submit`, such as Search in place of Refresh. Older hosts always show `submit`. |
 
 </webui-page-segment>
 <webui-button slot="tabs" hash="spec-0-1-3">0.1.3</webui-button>

@@ -55,6 +55,11 @@
                 "url": "/tutorials/first-project"
             },
             {
+                "name": "Files",
+                "icon": "folder-tree",
+                "url": "/tutorials/files"
+            },
+            {
                 "name": "Commit and Sync",
                 "icon": "code-commit",
                 "url": "/tutorials/commit-and-sync"
@@ -63,6 +68,11 @@
                 "name": "Branches",
                 "icon": "code-branch",
                 "url": "/tutorials/branches"
+            },
+            {
+                "name": "Git Across Repos",
+                "icon": "code-merge",
+                "url": "/tutorials/git-across-repos"
             },
             {
                 "name": "Run Scripts",
@@ -105,14 +115,84 @@
                 "url": "/tutorials/plugins"
             },
             {
+                "name": "Team Notifications",
+                "icon": "bullhorn",
+                "url": "/tutorials/team-notifications"
+            },
+            {
                 "name": "Write with AI",
                 "icon": "sparkles",
                 "url": "/tutorials/ai"
             },
             {
+                "name": "AI Guide",
+                "icon": "compass",
+                "url": "/tutorials/ai-guide"
+            },
+            {
+                "name": "Agents",
+                "icon": "robot",
+                "url": "/tutorials/agents"
+            },
+            {
+                "name": "Parts",
+                "icon": "cube",
+                "url": "/tutorials/parts"
+            },
+            {
+                "name": "Logs",
+                "icon": "scroll",
+                "url": "/tutorials/logs"
+            },
+            {
+                "name": "Servers",
+                "icon": "server",
+                "url": "/tutorials/servers"
+            },
+            {
+                "name": "Services",
+                "icon": "heartbeat",
+                "url": "/tutorials/services"
+            },
+            {
+                "name": "Databases",
+                "icon": "database",
+                "url": "/tutorials/databases"
+            },
+            {
+                "name": "Project VPN",
+                "icon": "shield",
+                "url": "/tutorials/vpn"
+            },
+            {
+                "name": "Setup",
+                "icon": "toolbox",
+                "url": "/tutorials/setup"
+            },
+            {
+                "name": "Dependencies",
+                "icon": "package",
+                "url": "/tutorials/dependencies"
+            },
+            {
+                "name": "Triggers",
+                "icon": "bolt",
+                "url": "/tutorials/triggers"
+            },
+            {
+                "name": "Runbooks",
+                "icon": "life-ring",
+                "url": "/tutorials/runbooks"
+            },
+            {
                 "name": "Favorite Scripts",
                 "icon": "star",
                 "url": "/tutorials/favorites"
+            },
+            {
+                "name": "Keymap and Search",
+                "icon": "keyboard",
+                "url": "/tutorials/keymap-and-search"
             },
             {
                 "name": "Make It Yours",
@@ -148,6 +228,11 @@
                         "name": "Jira",
                         "icon": "ticket",
                         "url": "/plugins/issue-tracking/jira"
+                    },
+                    {
+                        "name": "TeamDynamix",
+                        "icon": "life-ring",
+                        "url": "/plugins/issue-tracking/teamdynamix"
                     }
                 ]
             },
@@ -159,6 +244,16 @@
                         "name": "GitHub",
                         "icon": "github",
                         "url": "/plugins/source-control/github"
+                    },
+                    {
+                        "name": "GitLab",
+                        "icon": "gitlab",
+                        "url": "/plugins/source-control/gitlab"
+                    },
+                    {
+                        "name": "Azure DevOps",
+                        "icon": "azure",
+                        "url": "/plugins/source-control/azure-devops"
                     }
                 ]
             }

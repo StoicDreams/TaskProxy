@@ -53,17 +53,17 @@
 	<meta name="theme-color" content="#FF2E46" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="What Task Proxy plugins are, how to install one, what a plugin can reach, and the integrations available, such as issue tracking.">
+	<meta name="description" content="What Task Proxy plugins are, how to install one, what a plugin can reach, tickets for your commits, and plugins for issues and source control.">
 
 	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
 	<meta property="og:title" content="Task Proxy Plugins: Add the integrations you use, and nothing you don't">
 	<meta property="og:url" content="https://www.taskproxy.com/plugins">
-	<meta property="og:description" content="What Task Proxy plugins are, how to install one, what a plugin can reach, and the integrations available, such as issue tracking.">
+	<meta property="og:description" content="What Task Proxy plugins are, how to install one, what a plugin can reach, tickets for your commits, and plugins for issues and source control.">
 
 	<meta name="twitter:title" content="Task Proxy Plugins: Add the integrations you use, and nothing you don't">
 	<meta name="twitter:url" content="https://www.taskproxy.com/plugins">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="What Task Proxy plugins are, how to install one, what a plugin can reach, and the integrations available, such as issue tracking.">
+	<meta name="twitter:description" content="What Task Proxy plugins are, how to install one, what a plugin can reach, tickets for your commits, and plugins for issues and source control.">
 	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
 	<link rel="canonical" href="https://www.taskproxy.com/plugins" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="8fef655783">
+	<meta name="webui-prerender" content="cc5de8bec8">
 </head>
 
 <body>
@@ -97,28 +97,41 @@
 		<div data-prerendered>
 <h2>What plugins are</h2>
 
-<p>Plugins connect Task Proxy to the other tools in your day, such as your issue tracker. You install only the ones you use, so Task Proxy stays small for everyone else.</p>
-<p>Each plugin adds its own pages to Task Proxy's menu, and can add details to tools you already use, such as showing the issue for your current branch in the <strong>Git Controller</strong>.</p>
+<p>Plugins connect Task Proxy to the other tools in your day, such as your issue tracker or where your code is hosted. You install only the ones you use, so Task Proxy stays small for everyone else.</p>
+<p>Each plugin adds its own pages to Task Proxy's menu, and can add details to tools you already use, such as showing the issue for your current branch in the <strong>Git Controller</strong>, or listing your tickets beside your commit message.</p>
 <h2>Install a plugin</h2>
 
 <ol>
-<li>Open <strong>Tools</strong>, the toolbox at the top right, and choose its <strong>Plugins</strong> tab, the puzzle piece. It opens on the right.</li>
+<li>Open <strong>Tools</strong>, the toolbox at the top right, and choose its <strong>Plugins</strong> tab, the puzzle piece.</li>
 <li>Under <strong>Available</strong>, click <strong>Install</strong> on the plugin you want.</li>
 <li>Read what the plugin will be able to do, and click <strong>Install</strong>.</li>
-<li>Open the plugin's <strong>Settings</strong> in the same panel and enter what it asks for, such as your Jira site and API token.</li>
+<li>With your project open, open the plugin's <strong>Settings for This Project</strong> in the same panel, and enter what it asks for, such as your Jira site and API token.</li>
 </ol>
-<p>Its pages appear in the menu straight away. The <a href="/tutorials/plugins">Add a plugin</a> tutorial walks through it, including using a plugin in more than one project. <strong>Turn off</strong> hides a plugin without removing it, and <strong>Remove</strong> deletes it along with its settings.</p>
+<p>Its pages appear in the menu straight away. The <a href="/tutorials/plugins">Add a plugin</a> tutorial walks through it, including using a plugin in more than one project. <strong>Turn off</strong> hides a plugin without removing it, and <strong>Remove</strong> deletes it along with its settings. When a newer version comes out, its button changes to <strong>Update</strong>, and Task Proxy's own update check lists plugin updates too.</p>
 
 <h2>What a plugin can reach</h2>
 
 <p>Plugins run in a sandbox. Each one lists what it needs, and Task Proxy shows you that list before you install it and refuses anything else:</p>
 <ul>
-<li><strong>Websites:</strong> only the ones it names, such as <code>*.atlassian.net</code> for Jira, and only over HTTPS.</li>
+<li><strong>Websites:</strong> only the ones it names, such as <code>*.atlassian.net</code> for Jira, and only over HTTPS. A plugin for a service you may run yourself, such as GitLab or TeamDynamix, can also reach the one server you name in its <strong>Server</strong> setting, and nothing else there.</li>
 <li><strong>Settings:</strong> only its own. They're saved encrypted on your computer, for that plugin alone, so other plugins, project pages, and scripts can't read them.</li>
-<li><strong>Your projects:</strong> only its own folder, <code>.taskproxy/plugins/&lt;plugin&gt;</code>, so a team can share things like Jira Views through git.</li>
-<li><strong>Git:</strong> reading the current branch, and creating a branch when you click its button. A plugin never changes your repository on its own.</li>
+<li><strong>Your projects:</strong> only its own folder, <code>.taskproxy/plugins/&lt;plugin&gt;</code>, so a team can share things like Jira Views through git. What it saves for itself is kept apart for each project.</li>
+<li><strong>Git:</strong> at most reading the current branch and the project's repositories and remotes, creating a branch when you click its button, and adding a line to your commit message when you click its button. A plugin never commits, pushes, or changes your repository on its own.</li>
+<li><strong>AI:</strong> only for a plugin that asks for it, only once you turn AI on for plugins in Task Proxy's AI settings, and only when you click its button, such as <strong>Write with AI</strong> for a pull request.</li>
 </ul>
 <p>Plugins from Task Proxy's catalog are signed by Stoic Dreams, and Task Proxy checks the signature before installing. Opening a project never installs a plugin.</p>
+
+<h2>Tickets for your commits</h2>
+
+<p>A ticket plugin set up in the project lists your open tickets beside the commit message in the <strong>Git Controller</strong>. Click <strong>Tickets</strong>, choose one, and its reference goes in the message, which is how the service links the commit. Once the commit is pushed with <strong>Sync after commit</strong> on, the plugin adds a note to the ticket with the commit's id, link and message, and moves the ticket if you chose where under <strong>Once pushed, move … to</strong>.</p>
+<p>Each ticket in the list has a clock that starts a timer in the header. When you stop it, <strong>Log Time</strong> logs the time to the ticket, and <strong>Lower the remaining estimate</strong> takes it off the ticket's estimate where the service keeps one. <strong>Keep for Later</strong> saves it with the day's entries, to send together.</p>
+<table><thead><tr><th style="text-align: left">Plugin</th><th style="text-align: left">A commit names it as</th><th style="text-align: left">Once pushed, it can move to</th><th style="text-align: left">Time is logged as</th></tr></thead><tbody>
+<tr><td style="text-align: left">Jira</td><td style="text-align: left"><code>ATL-142</code></td><td style="text-align: left">Any transition open to you</td><td style="text-align: left">A worklog on the issue</td></tr>
+<tr><td style="text-align: left">Azure DevOps</td><td style="text-align: left"><code>AB#123</code></td><td style="text-align: left">Another state of the work item's type</td><td style="text-align: left">Completed Work on the work item</td></tr>
+<tr><td style="text-align: left">GitLab</td><td style="text-align: left"><code>#12</code></td><td style="text-align: left"><strong>Closed</strong></td><td style="text-align: left">Time spent on the issue</td></tr>
+<tr><td style="text-align: left">TeamDynamix</td><td style="text-align: left"><code>TDX#48213</code></td><td style="text-align: left">Another of the application's statuses</td><td style="text-align: left">A comment in the ticket's feed</td></tr>
+</tbody></table>
+<p>What you say was done goes with the time as a comment. The same tickets show in a project's <strong>Parts</strong>, and Task Proxy's agents can read them, and comment on them only when you allow it.</p>
 
 <h2>Plugins by category</h2>
 
@@ -126,7 +139,10 @@
 
 
 
-<p>Your Jira Cloud issues, each one with its parents through Views you design, new issues, and a branch for each issue.</p>
+<p>Your Jira Cloud issues, each one with its parents through Views you design, new issues, a branch for each issue, and issues for your commits and time.</p>
+
+
+<p>The tickets you're responsible for on your organization's TeamDynamix, with their feed, status and comments, and tickets for your commits and time.</p>
 
 
 
@@ -136,6 +152,16 @@
 
 <p>Your repository's issues, pull requests with their review comments beside your changes, Actions runs and logs, and releases.</p>
 
+
+<p>Issues, merge requests with their threads beside the lines, and pipelines with their failed jobs' logs, on gitlab.com or your own GitLab.</p>
+
+
+<p>Your Azure Boards work items and sprint board, pull requests, and pipeline runs, with work items for your commits and time.</p>
+
+
+<h2>Tell your team</h2>
+
+<p>Telling a Slack, Microsoft Teams or Discord channel when commits are pushed or scripts fail is built into Task Proxy, with no plugin to install. See <a href="/tutorials/team-notifications">Team Notifications</a>.</p>
 
 <h2>Build your own</h2>
 

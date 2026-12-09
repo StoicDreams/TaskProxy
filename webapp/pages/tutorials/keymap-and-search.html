@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Find Anything and Set Your Keys: Tutorial: about 5 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Search your project's pages, files, and pending changes from anywhere, and set Task Proxy's keyboard shortcuts to the ones you already know.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Find Anything and Set Your Keys: Tutorial: about 5 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/keymap-and-search">
+	<meta property="og:description" content="Search your project's pages, files, and pending changes from anywhere, and set Task Proxy's keyboard shortcuts to the ones you already know.">
+
+	<meta name="twitter:title" content="Find Anything and Set Your Keys: Tutorial: about 5 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/keymap-and-search">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Search your project's pages, files, and pending changes from anywhere, and set Task Proxy's keyboard shortcuts to the ones you already know.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/keymap-and-search" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="6878d49e3a">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Search from anywhere</h2>
+
+<p><strong>Search</strong>, the magnifying glass in the header, looks through the open project's pages, its files, and the changes you haven't committed, all in one place. Press <strong>Ctrl+Shift+F</strong> (<strong>Cmd+Shift+F</strong> on a Mac) to open it from any screen, and press it again, or <strong>Escape</strong>, to close it.</p>
+<p>Search opens over the page. Drag it by its header and size it from its corner, and it opens where you left it next time.</p>
+<h2>1. Choose where to look</h2>
+
+<p>Turn on as many of these as you like:</p>
+<table><thead><tr><th style="text-align: left">Choice</th><th style="text-align: left">Searches</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>This Page</strong></td><td style="text-align: left">The page shown: its text, its scripts, and its front matter</td></tr>
+<tr><td style="text-align: left"><strong>All Pages</strong></td><td style="text-align: left">Every page in the project</td></tr>
+<tr><td style="text-align: left"><strong>This File</strong></td><td style="text-align: left">The file shown in Files</td></tr>
+<tr><td style="text-align: left"><strong>All Files</strong></td><td style="text-align: left">Every file in the project, except what <code>.gitignore</code> leaves out, <code>.git</code>, files that aren't text, and files over 5 MB</td></tr>
+<tr><td style="text-align: left"><strong>Pending Changes</strong></td><td style="text-align: left">The changed lines in the Git Controller's chosen repository</td></tr>
+</tbody></table>
+<p>Your choices are kept for each project. A choice that doesn't apply where you are, such as <strong>This File</strong> while a page shows, comes back when it does.</p>
+
+<h2>2. Search</h2>
+
+<p>Type what to find. Results show once you stop typing, grouped by where they were found, with a count for each.</p>
+<ul>
+<li><strong>Match Case</strong>, <strong>Whole Word</strong>, and <strong>Pattern</strong> (a regular expression) narrow the search.</li>
+<li>For files and changes, you can also list the files to search, such as <code>src/**, *.rs</code>, and the files to leave out.</li>
+</ul>
+<p>Move through the results with the up and down arrow keys, and press <strong>Enter</strong> or click one to open it:</p>
+<ul>
+<li><strong>On a page</strong>, its segment scrolls into view and is outlined for a moment, with the words found marked.</li>
+<li><strong>In Files</strong>, the match is selected, and every other place it appears in the file is marked.</li>
+<li><strong>In the Git Controller</strong>, the change scrolls to its line, with the words marked.</li>
+</ul>
+<p>The marks stay until you edit, open another result, or press <strong>Escape</strong>. Search stays open for the next one.</p>
+<p>Every secret value is masked before anything is searched, so a secret is never found or shown, even from a remote browser.</p>
+
+<h2>Set your keys</h2>
+
+<p>Every keyboard shortcut in Task Proxy is a named action you can change. Open <strong>Settings</strong>, the gear at the bottom of the left navigation, and choose the <strong>Keymap</strong> tab.</p>
+<p>The table lists each <strong>Action</strong>, <strong>Where</strong> it works (everywhere, in Files, in the code editor, or on another computer's screen), and its <strong>Keys</strong>. Type to find one by its name or its keys, and click a column's heading to sort by it.</p>
+<p>Help, menus, and tooltips always show your keys as they are now, so what you change here is what the app tells you to press.</p>
+
+<h2>3. Use the keys you know</h2>
+
+<p>Coming from another editor? Under <strong>Ready-made set</strong>, choose <strong>VS Code</strong> or <strong>JetBrains</strong>, and click <strong>Use This Set</strong>. You get their keys for what they share with Task Proxy, such as <strong>Ctrl+B</strong> for Go to Definition and <strong>Shift+F6</strong> for Rename Symbol in the JetBrains set. Change any of them afterwards.</p>
+<p><strong>Reset All</strong> asks first, then goes back to Task Proxy's own keys.</p>
+
+<h2>4. Change a shortcut</h2>
+
+<ol>
+<li>Click an action's keys, and press the new ones.</li>
+<li>To make a chord, such as <strong>Ctrl+K Ctrl+0</strong>, press a second key after the first. For a single key, click <strong>Done</strong>. <strong>Cancel</strong> or <strong>Escape</strong> stops without changing it.</li>
+<li><strong>Add</strong> gives an action another set of keys, the cross removes one, and <strong>Reset</strong> puts the action back as it was.</li>
+</ol>
+<p>If another action already uses those keys in the same place, Task Proxy says so before saving: <strong>Swap</strong> gives that action your old keys, or <strong>Cancel</strong> leaves both as they were. It also warns you about keys your system keeps, and keys programs in Terminals need, such as <strong>Ctrl+C</strong>.</p>
+<h2>5. Take your keys with you</h2>
+
+<p>Your keys belong to you, not to a project, so they work the same in every project.</p>
+<ul>
+<li><strong>Export</strong>, at the top right of the tab, saves them as a file, and <strong>Import</strong> beside it reads one in. Ctrl is Cmd on a Mac, so a file from either works on both.</li>
+<li><strong>Sync this keymap with your computers</strong> carries it to your other computers approved for sync, once it's turned on there too. See <a href="/tutorials/remote-connections">Use Task Proxy from another computer</a>.</li>
+</ul>
+
+<h2>Shortcuts to start with</h2>
+
+<p>These are Task Proxy's own keys. On a Mac, use <strong>Cmd</strong> for <strong>Ctrl</strong>.</p>
+<table><thead><tr><th style="text-align: left">Action</th><th style="text-align: left">Keys</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Save</strong></td><td style="text-align: left">Ctrl+S</td></tr>
+<tr><td style="text-align: left"><strong>Search</strong></td><td style="text-align: left">Ctrl+Shift+F</td></tr>
+<tr><td style="text-align: left"><strong>Open Terminals</strong></td><td style="text-align: left">Ctrl and the backtick key, left of 1</td></tr>
+<tr><td style="text-align: left"><strong>AI Guide</strong></td><td style="text-align: left">Ctrl+Shift+I</td></tr>
+<tr><td style="text-align: left"><strong>Move Up</strong>, <strong>Move Down</strong> (a focused segment, page, or item)</td><td style="text-align: left">Alt+Up, Alt+Down</td></tr>
+<tr><td style="text-align: left"><strong>Find</strong>, <strong>Replace</strong> (in Files)</td><td style="text-align: left">Ctrl+F, Ctrl+H</td></tr>
+<tr><td style="text-align: left"><strong>Go to Line</strong>, <strong>Go to Symbol</strong></td><td style="text-align: left">Ctrl+G, Ctrl+Shift+O</td></tr>
+<tr><td style="text-align: left"><strong>Go to Definition</strong>, <strong>Find References</strong></td><td style="text-align: left">F12, Shift+F12</td></tr>
+<tr><td style="text-align: left"><strong>Go Back</strong>, <strong>Go Forward</strong></td><td style="text-align: left">Alt+Left, Alt+Right</td></tr>
+<tr><td style="text-align: left"><strong>Rename Symbol</strong>, <strong>Format Document</strong></td><td style="text-align: left">F2, Shift+Alt+F</td></tr>
+<tr><td style="text-align: left"><strong>Word Wrap</strong></td><td style="text-align: left">Alt+Z</td></tr>
+</tbody></table>
+<p><a href="/tutorials/files">Edit your project's files</a> covers the code editor's keys.</p>
+
+
+<p>Continue to Make Task Proxy yours</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Find Anything and Set Your Keys</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 5 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

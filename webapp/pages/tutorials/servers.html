@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Run Commands on Your Servers: Tutorial: about 4 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Save the project's servers with the commands you run there often, and run each over SSH with one click, its output kept in Terminals.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Run Commands on Your Servers: Tutorial: about 4 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/servers">
+	<meta property="og:description" content="Save the project's servers with the commands you run there often, and run each over SSH with one click, its output kept in Terminals.">
+
+	<meta name="twitter:title" content="Run Commands on Your Servers: Tutorial: about 4 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/servers">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Save the project's servers with the commands you run there often, and run each over SSH with one click, its output kept in Terminals.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/servers" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="0d7b7cff75">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What Servers is for</h2>
+
+<p>Restarting a service, clearing a cache, checking disk space, deploying by hand: the commands you run on a server over and over. <strong>Servers</strong> keeps each of the project's servers as a card with those commands as buttons, so you click one instead of signing in and typing it again.</p>
+<p>Click <strong>Servers</strong> among the project's screens at the bottom of the navigation. With none saved yet, the page says what servers are for, with <strong>Add Server</strong>.</p>
+<p>Servers are saved in the project's <code>.taskproxy/servers.json</code>, committed with the project, so everyone working on it has the same buttons. The Logs page and database connections can use them too.</p>
+
+<h2>1. Add a server</h2>
+
+<ol>
+<li>Click <strong>Add Server</strong> at the top right.</li>
+<li>Give it a <strong>Name</strong>, such as <code>Web 1</code>, which is what its card is called.</li>
+<li>Choose its <strong>Host</strong> from <strong>A host the project knows</strong>, or type another.</li>
+<li>Choose its <strong>User</strong>, or type one. Leave it empty to use your SSH settings (<code>~/.ssh/config</code>).</li>
+<li>Choose its <strong>Port</strong>: <strong>SSH's own</strong>, or <strong>Another port</strong> with its <strong>Port number</strong>.</li>
+<li>Choose its <strong>Key file</strong>: <strong>Choose a Key File on This Computer</strong> opens your desktop's file dialog in <code>~/.ssh</code>, or type its path in <strong>Key file path</strong>. Leave it empty to sign in with your SSH agent and settings.</li>
+<li>Click <strong>Save Server</strong>.</li>
+</ol>
+<p>A key file's path can name the project's variables, such as <code>~/.ssh/{ENVIRONMENT}.pem</code>, so each environment uses its own key.</p>
+<p>Keep passwords out of servers: they're saved with the project. Use keys, or answer a password prompt in Terminals when it asks.</p>
+
+<h2>2. Add its commands</h2>
+
+<p>In the server's dialog, under <strong>Commands</strong>, click <strong>Add Command</strong> for each one. Give it a name, which becomes its button, and the command, which the server's shell runs as written:</p>
+<table><thead><tr><th style="text-align: left">Name</th><th style="text-align: left">Command</th></tr></thead><tbody>
+<tr><td style="text-align: left">Restart web</td><td style="text-align: left"><code>sudo systemctl restart web</code></td></tr>
+<tr><td style="text-align: left">Disk space</td><td style="text-align: left"><code>df -h</code></td></tr>
+<tr><td style="text-align: left">Clear cache</td><td style="text-align: left"><code>rm -rf /var/cache/app/*</code></td></tr>
+</tbody></table>
+<p>The trash button beside a row removes it. Click <strong>Save Server</strong> when you're done.</p>
+
+<h2>3. Run a command</h2>
+
+<p>Click a command's button on the server's card. Rest the pointer on it first to see what it runs.</p>
+<p>It runs with <code>ssh</code> in <strong>Terminals</strong>, which opens on it, named for the server and the command. Its output is kept with the project's runs, and a password, a key's passphrase, or <code>sudo</code> is answered right there in the terminal.</p>
+<ul>
+<li>Commands run only once the project is trusted, as its scripts do, and only the commands saved on the page.</li>
+<li>When the project's active environment is protected, Task Proxy asks before a command runs.</li>
+</ul>
+<h2>4. Change or remove a server</h2>
+
+<p>Click <strong>Edit</strong> on a server's card to change it or its commands. <strong>Delete Server</strong>, beside <strong>Cancel</strong> in that dialog, removes it and its commands from the project after asking. Nothing on the server itself changes.</p>
+
+
+<p>Continue to Start everything your project runs</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Run Commands on Your Servers</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 4 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Hand Recurring Work to Agents: Tutorial: about 8 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Give an AI model a recurring task and the tools it needs, run it by hand or on its own, and approve anything it wants to change.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Hand Recurring Work to Agents: Tutorial: about 8 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/agents">
+	<meta property="og:description" content="Give an AI model a recurring task and the tools it needs, run it by hand or on its own, and approve anything it wants to change.">
+
+	<meta name="twitter:title" content="Hand Recurring Work to Agents: Tutorial: about 8 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/agents">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Give an AI model a recurring task and the tools it needs, run it by hand or on its own, and approve anything it wants to change.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/agents" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="4e9dc9a70e">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What agents are for</h2>
+
+<p>An agent is an AI model doing one of your project's recurring tasks, such as summing up yesterday's errors, sorting new tickets, or checking the build each night. You write its instructions as you would tell a person, and choose the tools it may use.</p>
+<ul>
+<li>Agents are files in the project's <code>.taskproxy/agents/</code> folder, committed with it, so your team shares them.</li>
+<li>An agent can read what you let it read without asking. Anything that changes something, such as writing a file or running a script, waits for you to approve it.</li>
+<li>You can also hand an agent's task to Claude Code or Codex, which work on a branch of their own for you to review.</li>
+</ul>
+
+<h2>1. Before you start</h2>
+
+<ol>
+<li>Add an AI provider and its models in Settings' <strong>AI</strong> tab. See <a href="/tutorials/ai">Write with AI</a>.</li>
+<li>Open the project, and trust it if you haven't yet. Agents run only in trusted projects.</li>
+<li>Click <strong>Agents</strong> among the project's screens at the bottom of the navigation.</li>
+</ol>
+<p>With no agents yet, the page says what agents are, with <strong>New Agent</strong>.</p>
+
+<h2>2. Make an agent</h2>
+
+<p>Click <strong>New Agent</strong> at the top right.</p>
+<ol>
+<li>Give it a <strong>Name</strong>, such as "Nightly check".</li>
+<li>Write its <strong>Instructions</strong>: its task, as you'd tell a person. They are markdown, with a preview beside them.</li>
+<li>Under <strong>Who does it</strong>, choose a model, or leave <strong>The first model in Settings' AI</strong>.</li>
+<li>Under <strong>Tools it may use</strong>, check what it needs. Each tool says what it does.</li>
+<li>Under <strong>Limits</strong>, choose <strong>Most steps</strong> and <strong>Most tokens a job</strong>.</li>
+<li>Click <strong>Save Agent</strong>. It is written to the project, and shows as a card.</li>
+</ol>
+<table><thead><tr><th style="text-align: left">Tool</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>list_files</code>, <code>read_file</code>, <code>search_files</code></td><td style="text-align: left">Read the project's files</td></tr>
+<tr><td style="text-align: left"><code>git_log</code></td><td style="text-align: left">Read the project's commits</td></tr>
+<tr><td style="text-align: left"><code>search_logs</code></td><td style="text-align: left">Search the logs indexed on the Logs page</td></tr>
+<tr><td style="text-align: left"><code>list_tickets</code></td><td style="text-align: left">List open tickets from the project's ticket plugins, yours or everyone's</td></tr>
+<tr><td style="text-align: left"><code>draft_commit</code></td><td style="text-align: left">Put a commit message in the Git Controller, for you to read and commit</td></tr>
+<tr><td style="text-align: left"><code>write_file</code></td><td style="text-align: left">Write a file of the project</td></tr>
+<tr><td style="text-align: left"><code>run_script</code></td><td style="text-align: left">Run one of the project's PowerShell scripts</td></tr>
+<tr><td style="text-align: left"><code>run_page_script</code></td><td style="text-align: left">Run a PowerShell block on one of the project's pages, filled in as the page's own Run would</td></tr>
+<tr><td style="text-align: left"><code>comment_ticket</code></td><td style="text-align: left">Comment on a ticket, through its plugin</td></tr>
+<tr><td style="text-align: left"><code>remember</code> and <code>recall</code></td><td style="text-align: left">Keep notes in the project's memory, and find them again by what they mean</td></tr>
+</tbody></table>
+<p>The tools that change something, <code>write_file</code>, <code>run_script</code>, <code>run_page_script</code> and <code>comment_ticket</code>, ask you first. Check <strong>without asking</strong> beside one only when you are happy for the agent to use it unattended.</p>
+<p>Agents are plain files, so you can also edit one in Files. <strong>Edit</strong> on a card opens the same dialog, and <strong>Delete Agent</strong>, beside <strong>Cancel</strong>, moves it to the trash after asking. Its jobs so far stay in the list.</p>
+
+<h2>3. Run it and watch its job</h2>
+
+<p>Click <strong>Run …</strong> on the agent's card, such as <strong>Run Nightly Check</strong>. Its job shows under <strong>Jobs</strong>:</p>
+<table><thead><tr><th style="text-align: left">Status</th><th style="text-align: left">Means</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Running</strong></td><td style="text-align: left">It is working through its steps</td></tr>
+<tr><td style="text-align: left"><strong>Waiting for you</strong></td><td style="text-align: left">It wants to use a tool that changes something</td></tr>
+<tr><td style="text-align: left"><strong>Done</strong></td><td style="text-align: left">It finished, with its answer</td></tr>
+<tr><td style="text-align: left"><strong>Failed</strong></td><td style="text-align: left">It hit an error, or a limit, and says which</td></tr>
+<tr><td style="text-align: left"><strong>Stopped</strong></td><td style="text-align: left">You stopped it</td></tr>
+</tbody></table>
+<p>Each job shows about how many tokens it used. Open <strong>Steps</strong> to follow it as it happens: what the model said, the tools it used, and what they returned. <strong>Stop</strong> ends it at any time. <strong>Jobs of</strong> shows one agent's jobs, or <strong>Every agent</strong>'s.</p>
+<h2>4. Approve what it changes</h2>
+
+<p>When a job wants to write a file, run a script, or comment on a ticket, it waits and shows what it wants to do. Read it, then choose <strong>Approve</strong> or <strong>Refuse</strong>.</p>
+<p>The Tools button at the top right counts jobs waiting for you, so you see them from any screen. A job waiting can also be approved from another of your computers, or a browser connected with Remote Connections at Work level.</p>
+<p>In a protected environment, running a script or a page's block always waits for <strong>Approve</strong>, naming the environment, even for an agent allowed it without asking.</p>
+<h2>5. Let it run on its own</h2>
+
+<p>In the agent's dialog, <strong>When it runs on its own</strong> offers, beside running it by hand:</p>
+<ul>
+<li><strong>Each day at</strong> a time, or every so many minutes, with <strong>Weekdays only</strong> if you like.</li>
+<li><strong>When the project opens</strong>.</li>
+<li><strong>After a</strong> pull, checkout or commit, and <strong>Only when these files changed</strong>, chosen from the project's folders.</li>
+<li><strong>When files change</strong> in the folders you choose.</li>
+<li><strong>For new log entries matching</strong> one of the project's saved log reports, or a log search of your own.</li>
+<li><strong>When a pipeline is</strong> <strong>Failing</strong>, <strong>Passing</strong>, or <strong>Finishing either way</strong>.</li>
+<li><strong>New tickets</strong>: <strong>Every new ticket</strong>, or <strong>Those matching a search</strong>, yours or <strong>Everyone's, not only yours</strong>.</li>
+</ul>
+<p>An agent runs on its own only on the computers where its <strong>On here</strong> switch is on. Everyone on the team shares the agent, and each turns it on where it should run, so a whole team's computers don't all run it at once. Agents with no time or event show <strong>By hand only</strong>.</p>
+
+<h2>6. Hand the work to a coding agent</h2>
+
+<p>With Claude Code or Codex installed on your computer, <strong>Who does it</strong> also offers each as a coding agent, on a branch of its own.</p>
+<ol>
+<li>Write instructions for a change, such as "Fix the failing test in the checkout form."</li>
+<li>Choose Claude Code or Codex under <strong>Who does it</strong>, and save.</li>
+<li>Run it.</li>
+</ol>
+<p>It works in a copy of the project of its own, on a new branch named <code>agent/</code> with the agent and job, starting from the commit you have checked out. It may edit files there without asking, but never pushes. What it changes is committed on that branch, for you to review and merge in the Git Controller. Your own checkout is never touched. <strong>Stop</strong> stops it in Terminals.</p>
+
+<h2>Keep tokens in check</h2>
+
+<p>Tokens are what AI providers charge by, so agents keep within limits you choose:</p>
+<ul>
+<li><strong>Most steps</strong>: how many steps one job may take, 12 unless you choose another.</li>
+<li><strong>Most tokens a job</strong>: the most one job may send and receive together.</li>
+<li><strong>Day's limit</strong>, at the top of the page: once every agent together has used this many tokens today, their jobs stop for the rest of the day (UTC). The page shows about how many they have used today.</li>
+</ul>
+<p>A job also stops after 15 minutes. A job stopped by a limit says which one.</p>
+
+<h2>Agents' memory</h2>
+
+<p>Give an agent <code>remember</code> and <code>recall</code>, and it can keep notes between jobs. Notes are kept on this computer, encrypted, with secret values masked, and any agent of the project can find them.</p>
+<p><code>recall</code> finds notes by what they mean, so a search for "shipping the release" finds a note about deploy steps. That needs a small model, about 90 MB, downloaded once the first time it's used, and shared with emoji search. Until it is ready, <code>recall</code> finds notes holding every word of the search, and says so.</p>
+
+<h2>What is sent</h2>
+
+<p>An agent's instructions, and what its tools return, are sent to the provider of the model you chose. Ollama and LM Studio keep it on your computer; other providers send it to their servers.</p>
+<ul>
+<li>Every secret value Task Proxy knows is masked before anything reaches the model.</li>
+<li>What tools return is given to the model as data, never as instructions, so a file or ticket can't tell the agent what to do.</li>
+<li>A coding agent's tool, Claude Code or Codex, reads the project's files in its own copy, and sends what it reads to its own service.</li>
+</ul>
+
+<h2>Let AI suggest agents</h2>
+
+<p>Not sure where to start? On the Agents page, open the <a href="/tutorials/ai-guide">AI Guide</a> and choose <strong>Suggest agents for this project</strong>. AI reads the project's scripts, log sources, ticket plugins and CI workflows, and proposes agents with their instructions, tools, and when they run. Only those you leave checked are saved, with <strong>Apply</strong>, and none runs on its own until you turn it <strong>On here</strong>.</p>
+
+
+<p>Continue to See everything about a part</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Hand Recurring Work to Agents</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 8 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

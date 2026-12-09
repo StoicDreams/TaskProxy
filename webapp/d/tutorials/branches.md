@@ -16,10 +16,14 @@ In the **Git Controller**, open the **Branches** tab. It lists your local branch
 
 <webui-page-segment elevation="10">
 
-1. Find the branch to start from, usually `main` or `origin/main`, and click **New** on its row.
-2. Name the new branch, for example `feature/cart-discounts` or `bug/checkout-rounding`.
+To branch off the branch you're on, click **New Branch** at the right of the Branches title. To start from another branch:
 
-Starting from `origin/main` gives you your team's latest work, if you fetched recently.
+1. Find the branch to start from, usually `main` or `origin/main`, and click **New** on its row.
+2. Name the new branch in the dialog, for example `feature/cart-discounts` or `bug/checkout-rounding`, and click **Create**.
+
+Task Proxy checks out the new branch for you. Starting from `origin/main` gives you your team's latest work, if you fetched recently.
+
+Working on a ticket? Choose it from **Tickets** on the Commit tab, or start its timer, and it's linked to the branch you're on. With **Move the timer with the branch** on, switching to another ticket's branch moves the timer to that ticket. See [Review, commit, and sync your changes](/tutorials/commit-and-sync).
 
 </webui-page-segment>
 
@@ -49,9 +53,9 @@ Need to switch branches in the middle of something?
 
 <webui-page-segment elevation="10">
 
-Click **Merge** on a branch to bring its commits into the branch you're on. For example, to update your feature branch with your team's latest work, switch to the feature branch and merge `origin/main` into it.
+Click **Merge** on a branch, and confirm, to bring its commits into the branch you're on. For example, to update your feature branch with your team's latest work, switch to the feature branch and merge `origin/main` into it.
 
-If both branches changed the same lines, Task Proxy tells you the merge has conflicts and leaves conflict markers (`<<<<<<<`) in those files. Fix each file in your editor, then commit. Task Proxy won't commit a file that still has conflict markers in it.
+If both branches changed the same lines, Task Proxy tells you the merge has conflicts and leaves conflict markers (`<<<<<<<`) in those files. Fix each file, in [Files](/tutorials/files) or your own editor, then commit. Task Proxy won't commit a file that still has conflict markers in it.
 
 </webui-page-segment>
 
@@ -60,6 +64,10 @@ If both branches changed the same lines, Task Proxy tells you the merge has conf
 <webui-page-segment elevation="10">
 
 Click **Delete** to remove a branch you no longer need. This removes your local copy only. The branch stays on the remote.
+
+If the branch has commits no other branch has, Task Proxy asks again first, since deleting it would lose them.
+
+Need the same branch in several repositories, such as one feature that touches each website? **Check Out in Each**, in Git Across Repos, checks it out or makes it in every project at once. See [Work across many repositories](/tutorials/git-across-repos).
 
 </webui-page-segment>
 
@@ -72,5 +80,5 @@ Click **Delete** to remove a branch you no longer need. This removes your local 
 </webui-page-segment>
 
 <webui-flex justify="flex-end">
-    <webui-button href="/tutorials/run-scripts" theme="primary" end-icon="chevrons-right">Continue to Run scripts and answer their prompts</webui-button>
+    <webui-button href="/tutorials/git-across-repos" theme="primary" end-icon="chevrons-right">Continue to Work across many repositories</webui-button>
 </webui-flex>

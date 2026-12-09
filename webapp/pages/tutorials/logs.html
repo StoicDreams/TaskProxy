@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Follow, Search, and Watch Your Logs: Tutorial: about 7 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Add a project's log files, follow them live, search and count their entries, save reports, and get an alert when a pattern shows up.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Follow, Search, and Watch Your Logs: Tutorial: about 7 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/logs">
+	<meta property="og:description" content="Add a project's log files, follow them live, search and count their entries, save reports, and get an alert when a pattern shows up.">
+
+	<meta name="twitter:title" content="Follow, Search, and Watch Your Logs: Tutorial: about 7 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/logs">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Add a project's log files, follow them live, search and count their entries, save reports, and get an alert when a pattern shows up.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/logs" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="86e5fa5911">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What Logs is for</h2>
+
+<p>When something breaks, the answer is usually in a log: on your computer, in a folder of dated files, or on a server. <strong>Logs</strong> keeps the project's log sources in one place, so you can follow them as they're written, search everything they've ever said, and be told when an error shows up.</p>
+<p>Click <strong>Logs</strong> among the project's screens at the bottom of the navigation. It has two tabs:</p>
+<table><thead><tr><th style="text-align: left">Tab</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Live</strong></td><td style="text-align: left">Shows new lines as they're written, the newest at the bottom, with filters and copying</td></tr>
+<tr><td style="text-align: left"><strong>Search and Reports</strong></td><td style="text-align: left">Searches, counts, and charts every entry of the sources you index</td></tr>
+</tbody></table>
+<p><strong>Log source</strong>, under the header, chooses the source both tabs show.</p>
+
+<h2>1. Add a log source</h2>
+
+<ol>
+<li>Click <strong>Add Log Source</strong>, at the header's right (or in the middle of the page while there are none).</li>
+<li>Name the log, then choose where it is:</li>
+</ol>
+<table><thead><tr><th style="text-align: left">Where</th><th style="text-align: left">What to choose</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>A file</strong></td><td style="text-align: left">A file in the project's folders. Click a folder to go into it, or type part of a name to search the whole project, ignored folders included. For a file outside the project, type its path, such as <code>~/logs/app.log</code>.</td></tr>
+<tr><td style="text-align: left"><strong>A folder's newest file</strong></td><td style="text-align: left">A folder, then which files to follow under <strong>Files followed, by name</strong>, such as <code>*.log</code>. The newest match is followed until a newer one appears.</td></tr>
+<tr><td style="text-align: left"><strong>A file on a server (SSH)</strong></td><td style="text-align: left">One of the project's servers from the <strong>Servers</strong> page, then the file's path there.</td></tr>
+<tr><td style="text-align: left"><strong>From a plugin</strong></td><td style="text-align: left">A log a plugin set up in this project offers, such as a cloud service's log stream.</td></tr>
+</tbody></table>
+<ol start="3">
+<li>Choose its <strong>Format</strong>, which says how its entries are read into fields such as time, level, and message. JSON lines, plain text, and ColdFusion's logs are built in.</li>
+<li>Click <strong>Save Source</strong>.</li>
+</ol>
+<p>A file is followed as it grows, and read again from its start when it's replaced or emptied, as logs are when they rotate.</p>
+<p>Sources are saved in the project's <code>.taskproxy/logs/sources.json</code>, so they're committed with the project and everyone working on it has them. <strong>Edit Source</strong>, at the right of <strong>Log source</strong>, changes the one shown, and <strong>Delete Source</strong> in that dialog removes it from the project. The log itself is left alone.</p>
+<p>Logs over SSH use your computer's own <code>ssh</code>, so your SSH settings and agent apply. Task Proxy never asks for a password there: a sign-in that needs one fails, and the log says so.</p>
+<p>In a project you haven't trusted, only sources inside its folder are read. A source outside it says so until you trust the project.</p>
+<h2>2. Follow it live</h2>
+
+<p>The <strong>Live</strong> tab shows new lines as they arrive, keeping the last 20,000 lines of each source. Errors, warnings, and information are marked with a bar of their color, and a JSON line shows as its fields, the message first.</p>
+<p>Narrow what you see:</p>
+<ul>
+<li>Type in <strong>Filter</strong> to show only lines with that text.</li>
+<li>The <strong>Level</strong> chips show <strong>Errors</strong>, <strong>Warnings and errors</strong>, <strong>Info and up</strong>, <strong>Debug and up</strong>, or <strong>Every level</strong>.</li>
+<li>The <strong>Since</strong> chips show the last 15 minutes, hour, day, or week, or <strong>Any time</strong>.</li>
+</ul>
+<p>To keep a filter, click <strong>Save as Filter</strong> at the end of the <strong>Saved</strong> chips, name it, and click <strong>Save Filter</strong>. Click its chip to filter by it again, and again to see every line.</p>
+<p>To share what you found, click a line to choose it, with Ctrl or Shift for more, then:</p>
+<ul>
+<li><strong>Copy Selected</strong> copies the lines chosen, and <strong>Copy Shown</strong> copies every line the filter shows, for a ticket, a commit, or a page.</li>
+<li><strong>Copy Link</strong> copies a link to those lines. Clicked in a page, or in a commit or ticket read in Task Proxy, it opens Logs on that source with those lines chosen.</li>
+</ul>
+<p><strong>Clear</strong> empties the list, and new lines arrive from then on. While lines are chosen, the list stops following the newest, so you can scroll up and read.</p>
+<h2>3. Index a source for searches and reports</h2>
+
+<p>The <strong>Live</strong> tab only keeps recent lines. To search everything a log has said, turn on <strong>Index for searches and reports</strong> in its dialog, when you add it or from <strong>Edit Source</strong>. Until a source is indexed, <strong>Search and Reports</strong> says so and offers <strong>Edit Source</strong>.</p>
+<p>Task Proxy then reads the source from its start into an index on this computer, every matching file of a folder included, and keeps reading it as it's written while the project is open. A rotated file isn't read twice. <strong>Search and Reports</strong> says how far each source has been read.</p>
+
+<h2>4. Search, count, and chart</h2>
+
+<p>Open <strong>Search and Reports</strong> and type a search:</p>
+<table><thead><tr><th style="text-align: left">Search</th><th style="text-align: left">Finds entries</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>timeout</code></td><td style="text-align: left">With that word, in any case</td></tr>
+<tr><td style="text-align: left"><code>to:pat@example.com</code></td><td style="text-align: left">Whose <code>to</code> field holds that text</td></tr>
+<tr><td style="text-align: left"><code>level=error</code></td><td style="text-align: left">Whose <code>level</code> field is exactly that</td></tr>
+<tr><td style="text-align: left"><code>file:*</code></td><td style="text-align: left">With any value in the <code>file</code> field</td></tr>
+<tr><td style="text-align: left"><code>-health</code></td><td style="text-align: left">Without that word</td></tr>
+<tr><td style="text-align: left"><code>"connection refused"</code></td><td style="text-align: left">With those words together</td></tr>
+</tbody></table>
+<p><strong>Since</strong> limits the search to a recent time. Then:</p>
+<ul>
+<li><strong>Count by</strong> a field, such as <code>to</code>, <code>app</code>, or <code>level</code>, lists each value with how many entries have it and their first and last times. Click a value to add it to the search.</li>
+<li><strong>Over time</strong> counts the entries by hour, day, week, or month as bars. Click a bar to see only that time, and <strong>Every Time</strong> to go back.</li>
+<li>Choose entries to <strong>Copy Selected</strong>, or click <strong>Export CSV</strong> to save every entry found, with a column for each field.</li>
+<li>An entry that names a file has <strong>Open File</strong>, which opens it in Files.</li>
+</ul>
+<p>To keep a search, click <strong>Save as Report</strong> at the end of the <strong>Reports</strong> chips, name it, and click <strong>Save Report</strong>. Reports are saved in <code>.taskproxy/logs/reports.json</code>, so your team gets them too.</p>
+<h2>5. Get an alert when a pattern shows up</h2>
+
+<ol>
+<li>On the <strong>Live</strong> tab, open <strong>Watched patterns</strong> and click <strong>Watch a Pattern</strong>.</li>
+<li>Type a pattern, such as <code>Exception</code>.</li>
+<li>Optionally choose a page as its <strong>Runbook</strong>, such as the steps your team takes for that failure.</li>
+<li>Click <strong>Watch</strong>.</li>
+</ol>
+<p>A new line of that source with the pattern, in any case, raises an alert in Task Proxy, at most once every ten seconds for each pattern. With a runbook chosen, the alert offers <strong>Open Runbook</strong>. A pattern's <strong>Edit</strong> changes it, and <strong>Stop Watching</strong> in its dialog stops watching it.</p>
+
+<h2>6. Teach it your log's format</h2>
+
+<p>When a log isn't JSON or one of the built-in formats, describe it once and its entries get fields you can search and count. Click <strong>Edit Formats</strong> to open the project's <code>.taskproxy/logs/formats.json</code> in Files, made with an example the first time. A format can name its CSV columns, or a pattern whose named parts become fields, where an entry starts so a stack trace stays with it, and which field holds the time. One format can extend another.</p>
+<p>Rather not find every log yourself? Open <strong>Tools</strong>, choose the <strong>AI Guide</strong> tab while on Logs, and choose <strong>Suggest log sources</strong>. AI reads where the project writes its logs and proposes sources, each with a format when one fits. Only those you leave checked are saved, when you click <strong>Apply</strong>. It needs the project trusted.</p>
+
+
+<p>Continue to Run commands on your servers</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Follow, Search, and Watch Your Logs</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 7 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

@@ -53,17 +53,17 @@
 	<meta name="theme-color" content="#FF2E46" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="See what changed, choose what goes into a commit, write the message, and sync with your team, including adding an access token.">
+	<meta name="description" content="See what changed, choose what goes into a commit, link a ticket, write the message, and sync with your team, including adding an access token.">
 
 	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
 	<meta property="og:title" content="Review, Commit, and Sync Your Changes: Tutorial: about 5 minutes">
 	<meta property="og:url" content="https://www.taskproxy.com/tutorials/commit-and-sync">
-	<meta property="og:description" content="See what changed, choose what goes into a commit, write the message, and sync with your team, including adding an access token.">
+	<meta property="og:description" content="See what changed, choose what goes into a commit, link a ticket, write the message, and sync with your team, including adding an access token.">
 
 	<meta name="twitter:title" content="Review, Commit, and Sync Your Changes: Tutorial: about 5 minutes">
 	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/commit-and-sync">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="See what changed, choose what goes into a commit, write the message, and sync with your team, including adding an access token.">
+	<meta name="twitter:description" content="See what changed, choose what goes into a commit, link a ticket, write the message, and sync with your team, including adding an access token.">
 	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
 	<link rel="canonical" href="https://www.taskproxy.com/tutorials/commit-and-sync" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="54f75693d5">
+	<meta name="webui-prerender" content="fd5a0c6c90">
 </head>
 
 <body>
@@ -108,17 +108,17 @@ Your browser can't play this video. The steps below cover the same thing.
 
 <ul>
 <li>Add your project to Task Proxy. See <a href="/tutorials/first-project">Set up Task Proxy and your first project</a>.</li>
-<li>To pull and push, Task Proxy needs a personal access token from your git host, such as GitHub. See step 5.</li>
+<li>To pull and push, Task Proxy needs a personal access token from your git host, such as GitHub. See step 6.</li>
 </ul>
-<p>Open the <strong>Git Controller</strong> from the octopus icon at the bottom of the left navigation.</p>
+<p>Open the <strong>Git Controller</strong> from its icon, the git logo, at the bottom of the left navigation.</p>
 
 <h2>1. See what changed</h2>
 
 <p>The top of the Git Controller shows where you are: the remote, the branch you're tracking, and how many commits you are ahead of or behind it. Below that, <strong>Files to Commit</strong> and <strong>Lines Changed</strong> add up what your next commit holds.</p>
-<p>Every changed file is listed on the left, marked <strong>Add</strong>, <strong>Modify</strong>, or <strong>Delete</strong>, with its size after its folder, and how much it grew or shrank since the last commit, so a file that suddenly got large stands out. Click a file to see its changes on the right, with the old version beside the new one. Use the up and down arrow keys to move through the list. Check <strong>Show Full File</strong> to see the whole file rather than only the changed parts.</p>
+<p>Every changed file is listed on the left, marked <strong>Add</strong>, <strong>Modify</strong>, or <strong>Delete</strong>, with its size after its folder, and how much it grew or shrank since the last commit, so a file that suddenly got large stands out. Click a file to see its changes on the right, with the old version beside the new one. Use the up and down arrow keys to move through the list. Check <strong>Show Full File</strong> to see the whole file rather than only the changed parts, and click <strong>Open in Files</strong> to edit it in <a href="/tutorials/files">Files</a>.</p>
 <p>Lots of files? Type part of a path in <strong>Filter files</strong> to narrow the list.</p>
-<p>A project with more than one repository has a <strong>Repo</strong> dropdown to choose between them. Each repo in it shows its changed files, the commits it is behind and ahead, and the result of CI for its last push, which keeps updating while a run is going.</p>
-<p>For markdown, HTML, and SVG files, <strong>Raw</strong> and <strong>Preview</strong> above the changes switch between the changes as written and the file drawn as it will look. The preview runs nothing from the file.</p>
+<p>A project with more than one repository has a <strong>Repo</strong> dropdown to choose between them. Each repo in it shows its changed files, the commits it is behind and ahead, and the result of CI for its last push, which keeps updating while a run is going. CI results come from GitHub Actions, GitLab CI/CD, and Azure Pipelines. <strong>Refresh</strong>, at the right of that row, reads the changes again.</p>
+<p>For markdown, HTML, SVG, and Web UI icon files, <strong>Raw</strong> and <strong>Preview</strong> above the changes switch between the changes as written and the file drawn as it will look. The preview runs nothing from the file.</p>
 <h2>2. Choose what goes in the commit</h2>
 
 <p>Each file starts as <strong>Include</strong>. Change it to:</p>
@@ -127,17 +127,36 @@ Your browser can't play this video. The steps below cover the same thing.
 <li><strong>Ignore</strong> to leave it out of every commit until you include it again. This suits local settings files you change but never commit.</li>
 </ul>
 <p><strong>Toggle All</strong> includes or excludes every file in the list, and leaves ignored files alone.</p>
-<p>To throw away your changes to one file, click its trash can. <strong>Revert All</strong> at the top throws away every uncommitted change, so use it with care.</p>
+<p>To throw away your changes to one file, click <strong>Revert</strong> at the end of its row, or <strong>Delete</strong> for a new file. Both ask first. <strong>Revert All</strong> at the top throws away every uncommitted change, so use it with care. It keeps the files you always leave out of commits, and any other repositories inside this one.</p>
+<p>To change what git leaves out for good, open the <strong>Ignore</strong> tab. It edits the repository's <code>.gitignore</code> files, makes a new one with <strong>New .gitignore</strong>, and <strong>Check a path</strong> tells you whether git ignores a file or folder.</p>
 
 <h2>3. Write a message and commit</h2>
 
 <p>Type a <strong>Commit Message</strong> and click <strong>Commit</strong>.</p>
 <p>With AI set up, <strong>Write with AI</strong> under the message drafts it from the files you included, and a <strong>Review</strong> tab beside <strong>Commit</strong> reviews your changes before you commit them. See <a href="/tutorials/ai">Write with AI</a>.</p>
-<p>To check your work first, choose a script under <strong>Run Before Commit</strong>, such as your tests. It runs in the Terminal Manager each time you commit, and the commit goes ahead only if the script succeeds.</p>
+<p>To check your work first, choose a script under <strong>Run Before Commit</strong>, such as your tests. It runs in <strong>Terminals</strong> each time you commit, and the commit goes ahead only if the script succeeds.</p>
 <p>Task Proxy remembers the message for each project and repository until the commit succeeds. You can switch projects, or close the app, without losing what you wrote.</p>
 <p>While a commit runs, its buttons show what it is doing: <strong>Processing Commit</strong>, or <strong>Running</strong> and the script's name, with <strong>Cancel</strong>, while a script you chose under <strong>Run Before Commit</strong> runs first. Cancelling the script, or stopping it in the Terminals panel, commits nothing.</p>
 <p>Turn on <strong>Queue</strong> to line commits up instead of starting them at once. Each queued commit keeps its message, files, and settings, and they run one at a time, in the order you queued them, which also keeps your computer from building several projects at once. You can queue commits in several projects: each one's script runs in its own project when its turn comes, whichever project is open then. A repository with a commit waiting shows <strong>Currently Queued</strong>, and <strong>Cancel Queue</strong> takes it back out. The <strong>Queue</strong> tab lists everything queued or running in every project, and how the latest commits went.</p>
-<h2>4. Sync with your team</h2>
+<h2>4. Link a ticket and time your work</h2>
+
+<p>With a ticket plugin set up in the project, such as Jira, GitHub, GitLab, Azure DevOps, or TeamDynamix, <strong>Tickets</strong> beside the commit message lists your open tickets, with a search.</p>
+<ol>
+<li>Click <strong>Tickets</strong> and choose the ticket you worked on. Its key goes into the message, which is how the service links the commit, and shows as a chip beside <strong>Tickets</strong>. The chip's remove button leaves it out again.</li>
+<li>When the plugin can move the ticket on, such as a Jira transition, choose where it goes under <strong>Once pushed, move … to</strong>. <strong>Leave It</strong> keeps it where it is.</li>
+<li>Commit with <strong>Sync after commit</strong> on. Once the commit is pushed, the ticket gets a note with the commit's id, link, and message.</li>
+</ol>
+<p>By default the key goes at the start of the message. If your team writes it elsewhere, set <strong>Name tickets</strong> to <strong>At the End</strong> of the first line, a <strong>Trailer Line</strong> such as <code>Refs: PROJ-12</code>, or a <strong>Template</strong> such as <code>[{ref}] {message}</code>, and click <strong>Save Format</strong>. It's saved in the project's <code>.taskproxy/tickets.json</code>, so the whole team commits the same way.</p>
+<p><strong>Track your time</strong> on a ticket with the clock beside it in the list. The timer shows in the header with the ticket's key: click it to pause or go on.</p>
+<ul>
+<li>Its stop button asks for the minutes and what was done. <strong>Log Time</strong> logs it to the ticket, <strong>Keep for Later</strong> keeps it with the day's entries, <strong>Discard</strong> drops it, and <strong>Keep Timing</strong> goes back. <strong>Lower the remaining estimate</strong> takes the time off the ticket's estimate.</li>
+<li><strong>Entries</strong> in the header lists the time kept for later, to edit, remove, or send together. It also shows this week's time per ticket and day, with <strong>Copy the Week</strong> for your timesheet.</li>
+<li>Away from the computer for 10 minutes, the timer pauses from when you left, and asks when you're back whether to <strong>Count It</strong> or <strong>Leave It Out</strong>.</li>
+<li>A ticket you choose or time is linked to the branch you're on. With <strong>Move the timer with the branch</strong> on, checking out another ticket's branch moves the timer to that ticket.</li>
+</ul>
+<p>To set up a ticket plugin, see <a href="/tutorials/plugins">Add a plugin</a>.</p>
+
+<h2>5. Sync with your team</h2>
 
 <p><strong>Sync</strong> pulls your teammates' commits, then pushes yours. Turn on <strong>Sync after commit</strong> to do this every time you commit.</p>
 <p>The other buttons give you finer control:</p>
@@ -148,14 +167,30 @@ Your browser can't play this video. The steps below cover the same thing.
 <tr><td style="text-align: left"><strong>Force Pull</strong></td><td style="text-align: left">Replaces your branch with the remote one, throwing away your local commits and changes</td></tr>
 </tbody></table>
 
-<h2>5. Add your access token</h2>
+<h2>6. Add your access token</h2>
 
 <p>Pull and push need a personal access token. Task Proxy asks for one the first time it needs it, or you can set it in advance on the <strong>Auth</strong> tab:</p>
-<ul>
-<li><strong>Project Level</strong> uses the token for this project only.</li>
-<li><strong>Global Level</strong> uses it for every project.</li>
-</ul>
-<p>The token is encrypted and stays on your computer. It's never shown to pages or page scripts.</p>
+<ol>
+<li>Paste the token and click <strong>Save Token</strong>.</li>
+<li>Under <strong>Scope</strong>, choose <strong>Project Level</strong> to use it for this project only, or <strong>Global Level</strong> for every project.</li>
+<li>If your repository isn't on GitHub, set <strong>Server</strong> to the server the token is for, such as <code>gitlab.example.com</code>.</li>
+</ol>
+<p>The token is encrypted and stays on your computer. It's only ever sent to the server it's for, over https, and it's never shown to pages or page scripts. <strong>Delete Token</strong> removes it.</p>
+<h2>Shrink a repository that grew too large</h2>
+
+<p>A large file committed once stays in a repository's history, even after it's deleted. The <strong>Maintenance</strong> tab lists every file in the history, largest first, with how many versions it has, their size together, and whether it was deleted since.</p>
+<table><thead><tr><th style="text-align: left">Button</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Remove from History</strong></td><td style="text-align: left">Takes the files you tick out of every commit of every local branch and tag, as if they were never added. They stay on disk, untracked, so add them to <code>.gitignore</code></td></tr>
+<tr><td style="text-align: left"><strong>Start History Again</strong></td><td style="text-align: left">Makes the branch you're on a single commit holding its files as they are now</td></tr>
+<tr><td style="text-align: left"><strong>Compact Repository</strong></td><td style="text-align: left">Lets go of what no branch or tag refers to any more, so the folder shrinks. It needs git installed</td></tr>
+<tr><td style="text-align: left"><strong>Force Push</strong></td><td style="text-align: left">Sends every local branch and tag over origin's</td></tr>
+</tbody></table>
+<p>Each one asks first, and needs every change committed. These rewrite history: after a <strong>Force Push</strong>, everyone else working on the repository must clone it again, or reset to it. Until you compact, what each branch was is noted in <code>.git/taskproxy-rewrite.log</code>, so it can be put back.</p>
+<h2>Do it in many repositories at once</h2>
+
+<p><strong>Git Across Repos</strong>, at the right of the Git Controller's title, pulls, pushes, checks out a branch, commits, opens pull requests, or runs a script in many of your projects at once. See <a href="/tutorials/git-across-repos">Work across many repositories</a>.</p>
+<p><strong>Open in GitKraken</strong> and <strong>Open in VS Code</strong> beside it open the repository or the project there, when they're installed.</p>
+
 <h2>See also</h2>
 
 <p><a href="/for-git-users">Task Proxy for everyone who uses git</a></p>

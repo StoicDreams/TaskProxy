@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="cee4881732">
+	<meta name="webui-prerender" content="7abc8b6e2e">
 </head>
 
 <body>
@@ -106,12 +106,13 @@ Your browser can't play this video. The steps below cover the same thing.
 
 <h2>Before you start</h2>
 
-<p>Task Proxy runs PowerShell scripts (<code>.ps1</code> files), from your project's root folder. PowerShell 7 runs on Windows, Mac, and Linux. If Task Proxy can't find it, the Terminal Manager explains how to install it, and can install it for you on some systems.</p>
-<p>Open <strong>Files</strong> from the folder icon at the bottom of the left navigation.</p>
+<p>Task Proxy runs PowerShell scripts (<code>.ps1</code> files), from your project's root folder. PowerShell 7 runs on Windows, Mac, and Linux. If Task Proxy can't find it, <strong>Terminals</strong> explains how to install it, with <strong>Install PowerShell</strong> where it can install it for you.</p>
+<p>Open <strong>Files</strong> from its icon, the folder tree, at the bottom of the left navigation. <a href="/tutorials/files">Edit your project's files</a> covers the rest of what it does.</p>
 
 <h2>1. Pick a script</h2>
 
-<p>Click any <code>.ps1</code> file in the tree to open it. You can change it there, then <strong>Save</strong> it, or <strong>Revert</strong> it to what's on disk. <strong>New File</strong> makes a new one in the folder that's selected.</p>
+<p>Click any <code>.ps1</code> file in the tree to open it, or type part of its name in <strong>Find files by name</strong>. You can change it there, then <strong>Save</strong> it, or <strong>Revert</strong> it to what's on disk. <strong>New File</strong> makes a new one in the folder that's selected.</p>
+<p>With AI set up, <strong>Write with AI</strong> writes or changes the script from what you describe, for you to check before saving. See <a href="/tutorials/ai">Write with AI</a>.</p>
 
 <h2>2. Fill in its parameters</h2>
 
@@ -126,7 +127,7 @@ Your browser can't play this video. The steps below cover the same thing.
 <p>Below them is the exact command that will run, with your values in it. Turn on <strong>Full path</strong> to see the script's full path rather than its path in the project, and <strong>Copy Command</strong> copies it. <strong>Clear Params</strong> empties every input. Each script's values are kept with the project.</p>
 <h2>3. Run it and watch the output</h2>
 
-<p>Click <strong>Run</strong>. The <strong>Terminals</strong> tab of <strong>Tools</strong>, the toolbox at the top right, opens on the new run, as it does for scripts run from a page or a favorite. With changes not saved, the button reads <strong>Save and Run</strong>, and saves them first, since the saved file is what runs.</p>
+<p>Click <strong>Run</strong>. The <strong>Terminals</strong> tab of <strong>Tools</strong>, the toolbox at the top right, opens on the new run, as it does for scripts run from a page or a favorite. With changes not saved, the button reads <strong>Save and Run</strong>, and saves them first, since the saved file is what runs. The first time you run a script in a project, Task Proxy asks whether you trust it, with <strong>Trust Project and Run</strong>.</p>
 <p>Choose the script in the <strong>Script</strong> dropdown to see its output. Scripts run in a real terminal, so colors, progress bars, and lines that redraw look the way they do in your own terminal window. Output is kept after a script finishes, so you can come back to it later.</p>
 <h2>4. Answer a prompt</h2>
 
@@ -140,7 +141,7 @@ Your browser can't play this video. The steps below cover the same thing.
 
 <h2>5. Find a run again</h2>
 
-<p>The switches at the top of the Terminal Manager choose what its <strong>Script</strong> dropdown lists. Each one adds its scripts, so turn on as many as you like:</p>
+<p>The switches at the top of <strong>Terminals</strong> choose what its <strong>Script</strong> dropdown lists. Each one adds its scripts, so turn on as many as you like:</p>
 <table><thead><tr><th style="text-align: left">Switch</th><th style="text-align: left">Adds</th></tr></thead><tbody>
 <tr><td style="text-align: left"><strong>Live</strong></td><td style="text-align: left">The live terminal, your own. Type PowerShell in <strong>Script Content</strong> and click <strong>Run</strong></td></tr>
 <tr><td style="text-align: left"><strong>Saved</strong></td><td style="text-align: left">Every script saved in this project, ready to run from here</td></tr>
@@ -150,17 +151,17 @@ Your browser can't play this video. The steps below cover the same thing.
 <tr><td style="text-align: left"><strong>Finished</strong></td><td style="text-align: left">Every run that has ended, in every project, the latest first, saying which failed</td></tr>
 </tbody></table>
 <p><strong>Running</strong> and <strong>All Running</strong> are never on together: turning one on turns the other off.</p>
-<p>Run a script while another is running, and it waits its turn, then runs. <strong>Remove</strong> takes a finished page script off the list, and <strong>Remove Finished Page Scripts</strong> clears them all. <strong>Select All</strong> copies the whole output.</p>
+<p>Turn on <strong>Queue</strong>, above the script, and a script run while another is running in the project waits its turn, then runs. <strong>Separate Window</strong> runs scripts in a terminal window of their own instead. <strong>Remove</strong> takes a finished page script off the list, and <strong>Remove Finished Page Scripts</strong> clears them all. <strong>Select All</strong> copies the whole output.</p>
 <p>A script can start something that outlives it, such as a dev server. To open those as terminals here, rather than windows of their own, see the next tutorial, <a href="/tutorials/script-terminals">Open terminals from your scripts</a>. To find and stop processes still running, see <a href="/tutorials/processes">Find and stop what is still running</a>.</p>
 
 <h2>6. Keep scripts from slowing your computer</h2>
 
-<p>A big build or test run can take every core and leave the rest of your computer sluggish. Open <strong>Settings</strong> from the Task Proxy logo, and choose the <strong>Performance</strong> tab:</p>
+<p>A big build or test run can take every core and leave the rest of your computer sluggish. Open <strong>Settings</strong>, the gear at the bottom of the left navigation, and find the <strong>Performance</strong> card in the quick settings beside the tabs:</p>
 <ul>
 <li><strong>Priority:</strong> <strong>Low</strong> runs scripts below your other programs. <strong>Lowest</strong> gives them only the CPU time nothing else wants.</li>
 <li><strong>CPU threads:</strong> keeps scripts to some of your computer's threads. Tools that size themselves to the computer, such as cargo, start fewer jobs.</li>
 </ul>
-<p>The limits cover the scripts Task Proxy runs, from the Terminal Manager, pages, and favorites, along with everything they start. They apply to scripts started after a change, so a script already running keeps the limits it started with. Scripts opened in a separate terminal window are not limited, and macOS can only lower priority.</p>
+<p>The limits cover the scripts Task Proxy runs, from Terminals, pages, and favorites, along with everything they start. They apply to scripts started after a change, so a script already running keeps the limits it started with. Scripts opened in a separate terminal window are not limited, and macOS can only lower priority.</p>
 <p>Run the same script many times a day? Make it a <a href="/tutorials/favorites">favorite</a>, and run it in one click from any page.</p>
 
 

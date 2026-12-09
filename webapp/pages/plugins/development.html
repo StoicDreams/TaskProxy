@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/tabs.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="3aa2ac72b4">
+	<meta name="webui-prerender" content="28935fc21a">
 </head>
 
 <body>
@@ -108,7 +108,7 @@
 <li><strong>One way out.</strong> A plugin's only import is <code>taskproxy_host</code>, which takes one JSON request, such as reading a variable or sending an HTTPS request, and answers with <code>{"ok": ...}</code> or <code>{"error": "..."}</code>. Task Proxy refuses anything the manifest doesn't allow.</li>
 <li><strong>Screens as data.</strong> A plugin returns stacks, tables, forms, sections, and dialogs as JSON. It never sends HTML or script, and markdown is sanitized.</li>
 <li><strong>Clicks for anything outside.</strong> Creating a branch, opening a website, or copying text are host actions: Task Proxy does them itself, only when the user clicks a button that says so.</li>
-<li><strong>Set up per project.</strong> A plugin shows only in projects set up for it, with its settings or, for a plugin with none, turned on there. Nothing appears in a project that was not given access.</li>
+<li><strong>Set up per project.</strong> A plugin shows only in projects set up for it, with its settings or, for a plugin with none, turned on there. Nothing appears in a project that was not given access, and what a plugin saves in one project is never seen in another.</li>
 </ul>
 <h3>What you write</h3>
 <table><thead><tr><th style="text-align: left">Piece</th><th style="text-align: left">What it is</th></tr></thead><tbody>
@@ -117,6 +117,9 @@
 <tr><td style="text-align: left"><code>action</code></td><td style="text-align: left">Answers a button, link, or form the plugin drew, and returns what happens next.</td></tr>
 <tr><td style="text-align: left"><code>branch_info</code></td><td style="text-align: left">Optional. A card for the Git Controller about the current branch.</td></tr>
 <tr><td style="text-align: left"><code>notifications</code></td><td style="text-align: left">Optional. Notifications for Task Proxy's Alerts panel.</td></tr>
+<tr><td style="text-align: left"><code>file_notes</code></td><td style="text-align: left">Optional, 0.1.4. Notes beside a file's diff in the Git Controller, such as review comments.</td></tr>
+<tr><td style="text-align: left"><code>open_pull</code></td><td style="text-align: left">Optional, 0.1.5. Opens a pull request from Git Across Repos.</td></tr>
+<tr><td style="text-align: left"><code>tickets</code> and the exports beside it</td><td style="text-align: left">Optional, 0.1.6. Your tickets for the Git Controller's ticket picker, a note on a ticket once its commit is pushed, moving it, and time logged from the header's timer.</td></tr>
 </tbody></table>
 
 <p>Your First Plugin</p>
@@ -171,15 +174,22 @@ git clone https://github.com/StoicDreams/TaskProxyPlugins</p>
 </ul>
 <h3>Task Proxy releases</h3>
 <table><thead><tr><th style="text-align: left">Task Proxy</th><th style="text-align: left">Spec versions</th></tr></thead><tbody>
-<tr><td style="text-align: left">0.1.123 and later</td><td style="text-align: left">0.1.3</td></tr>
-<tr><td style="text-align: left">0.1.122</td><td style="text-align: left">0.1.2</td></tr>
+<tr><td style="text-align: left">Later releases of the native app</td><td style="text-align: left">0.1.7</td></tr>
+<tr><td style="text-align: left">The native app's first release</td><td style="text-align: left">0.1.4</td></tr>
+<tr><td style="text-align: left">0.1.123 to the last release before the native app</td><td style="text-align: left">0.1.3</td></tr>
+<tr><td style="text-align: left">0.1.122</td><td style="text-align: left">0.1.2. Checks <code>spec</code>, and offers the newest catalog version it can run.</td></tr>
 <tr><td style="text-align: left">0.1.118 to 0.1.121</td><td style="text-align: left">0.1.0, as <code>apiVersion: 1</code>. <code>spec</code> is not read.</td></tr>
 <tr><td style="text-align: left">0.1.115 to 0.1.117</td><td style="text-align: left">An early form of 0.1.0, as <code>apiVersion: 1</code></td></tr>
 </tbody></table>
 <h3>Plugins</h3>
 <table><thead><tr><th style="text-align: left">Plugin</th><th style="text-align: left">Versions</th><th style="text-align: left">Spec versions</th></tr></thead><tbody>
+<tr><td style="text-align: left">Jira</td><td style="text-align: left">0.1.18 and later</td><td style="text-align: left">As 0.1.3 and later, with issues for commits and time (<code>tickets</code>) where Task Proxy supports 0.1.6, and <strong>Start Timer</strong> (<code>timer.start</code>) where it supports 0.1.7</td></tr>
 <tr><td style="text-align: left">Jira</td><td style="text-align: left">0.1.3 and later</td><td style="text-align: left">0.1.0, with drag and drop in its column editor where Task Proxy supports 0.1.2, and description images, editable View fields, and editable branch names where it supports 0.1.3</td></tr>
 <tr><td style="text-align: left">Jira</td><td style="text-align: left">0.1.0 to 0.1.2</td><td style="text-align: left">0.1.0, as <code>apiVersion: 1</code></td></tr>
+<tr><td style="text-align: left">GitHub</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.4, with pull requests from Git Across Repos where Task Proxy supports 0.1.5</td></tr>
+<tr><td style="text-align: left">Azure DevOps</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.4, with pull requests from Git Across Repos where Task Proxy supports 0.1.5, and work items for commits and time (<code>tickets</code>) where it supports 0.1.6</td></tr>
+<tr><td style="text-align: left">GitLab</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.7: its <strong>Server</strong> setting, for your own GitLab, is a server variable</td></tr>
+<tr><td style="text-align: left">TeamDynamix</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.7: its <strong>Server</strong> setting, the organization's own TeamDynamix, is a server variable, with <strong>Start Timer</strong>, tickets for commits and time, and comments for agents</td></tr>
 </tbody></table>
 
 <p>Guidelines</p>
@@ -187,6 +197,7 @@ git clone https://github.com/StoicDreams/TaskProxyPlugins</p>
 <h3>Permissions and settings</h3>
 <ul>
 <li><strong>Ask for the least you need.</strong> Users see every permission before installing. Name exact hosts, and use <code>*.example.com</code> only when each user has their own subdomain.</li>
+<li><strong>Let users name their own server</strong> with a <code>server</code> variable (0.1.7), such as a company's own GitLab, rather than asking for a wide host pattern.</li>
 <li><strong>Prefer a host action to a permission</strong> for anything that changes the user's work, so they see and click it.</li>
 <li><strong>Declare settings as variables,</strong> and mark credentials <code>secret</code>, with <code>help</code> that says where to get them. Never ask for a token in a page's own form.</li>
 <li><strong>Share team data in project files,</strong> under <code>.taskproxy/plugins/&lt;id&gt;/</code>, and keep personal data in the plugin's storage.</li>
@@ -235,51 +246,150 @@ git clone https://github.com/StoicDreams/TaskProxyPlugins</p>
 
 <h2>Plugin spec</h2>
 
-<p>Each tab is one version of the spec, complete, newest first. Rules marked <strong>MUST</strong> are enforced: Task Proxy refuses a plugin that breaks one. JSON names are camelCase, and both sides ignore fields they don't know.</p>
+<p>Each tab is one version of the spec, newest first. A released version's tab is the whole spec as of that version, and a draft's tab lists what it adds to the one before it. Rules marked <strong>MUST</strong> are enforced: Task Proxy refuses a plugin that breaks one. JSON names are camelCase, and both sides ignore fields they don't know.</p>
 
+
+<p>0.1.7 (Draft)</p>
+
+<h3>Spec 0.1.7 (Draft)</h3>
+<p>Task Proxy's native app supports it, and it may still change before it is marked released. It is everything in 0.1.6, plus a server of the user's own, the header's timer started from a plugin's page, comments on tickets, and logs read from a service.</p>
+<h3>Server variables</h3>
+<p>A variable in <code>permissions.variables</code> may say <code>"server": true</code>. Its value is the address of a server of the user's own that the plugin may reach as well as its <code>hosts</code>, such as a company's own GitLab: a host name (<code>git.example.com</code>), or an https address (<code>https://git.example.com:8443/</code>).</p>
+<ul>
+<li><strong>Reached:</strong> <code>http</code> to that host, over HTTPS, on the port the value names (443 when none), only while the value is set, in the project the call runs in.</li>
+<li><strong>Never:</strong> another host, another port, plain HTTP, or an address with a user name or password in it.</li>
+<li><strong>Optional:</strong> a project is set up for the plugin without it. Left empty, the plugin uses its own <code>hosts</code>.</li>
+<li><strong>Not a secret:</strong> Task Proxy refuses a manifest whose variable is both <code>server</code> and <code>secret</code>.</li>
+<li><strong>Earlier releases</strong> ignore <code>server</code>, so a plugin that relies on it lists <code>0.1.7</code> in <code>spec</code>, and handles a refused request on releases that don't support it.</li>
+</ul>
+<h3>Time on tickets</h3>
+<table><thead><tr><th style="text-align: left">Addition</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>timer.start</code> host action</td><td style="text-align: left">Fields <code>key</code> and <code>title</code>. Starts the timer in Task Proxy's header on one of the plugin's tickets, as the Git Controller's ticket picker does. Once stopped, its time is logged through <code>ticket_time</code>. A timer already going on another ticket keeps its time with the day's entries. Needs the <code>tickets</code> contribution.</td></tr>
+<tr><td style="text-align: left"><code>ticket_time</code>'s <code>lowerRemaining</code></td><td style="text-align: left">A boolean, true unless the user turned it off. The plugin <strong>SHOULD</strong> lower the ticket's remaining estimate by the time logged when it's true, and leave it when false. Releases before 0.1.7 don't send it, which a plugin reads as true.</td></tr>
+</tbody></table>
+<h3>Comments on tickets</h3>
+<p><strong><code>ticket_comment</code></strong>, for a plugin contributing <code>tickets</code>, adds a comment to a ticket.</p>
+<ul>
+<li><strong>Input:</strong> <code>{"key", "text"}</code>: the ticket's key, and the comment as markdown.</li>
+<li><strong>When:</strong> only when the user allowed it: one of Task Proxy's agents asking, with the user's approval, or the user letting the agent comment on its own.</li>
+<li><strong>Text:</strong> the plugin <strong>MUST</strong> add it as text the service shows, never as commands the service acts on, such as GitLab's quick actions.</li>
+</ul>
+<h3>Logs from a service</h3>
+<p>The <strong><code>logSources</code></strong> contribution lets the Logs page follow and index logs the plugin reads from its service, such as a cloud's log streams, as it does files and servers.</p>
+<table><thead><tr><th style="text-align: left">Export</th><th style="text-align: left">Input</th><th style="text-align: left">Result</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>log_sources</code></td><td style="text-align: left"><code>{}</code></td><td style="text-align: left">A list of <code>{"id", "name"}</code>: the logs the signed-in account can read, for the user to choose from.</td></tr>
+<tr><td style="text-align: left"><code>log_lines</code></td><td style="text-align: left"><code>{"source", "cursor"}</code></td><td style="text-align: left"><code>{"lines": [string], "cursor": string}</code>: the log's new lines since <code>cursor</code>, oldest first, and the cursor to ask from next. The first call sends <code>""</code>, for the log's recent lines, a few hundred at most. Task Proxy asks every few seconds while the log is followed or indexed.</td></tr>
+</tbody></table>
+<p>A project's sources are read only once the project is trusted.</p>
+
+<p>0.1.6 (Draft)</p>
+
+<h3>Spec 0.1.6 (Draft)</h3>
+<p>Task Proxy's native app supports it, and it may still change before it is marked released. It is everything in 0.1.5, plus commits and time linked to a ticketing plugin's tickets: picked beside the Git Controller's commit message, named in the message the way the service links them, and noted on each ticket once the commit is pushed.</p>
+<h3>The <code>tickets</code> contribution</h3>
+<p><code>"contributes": ["tickets"]</code> adds these exports.</p>
+<table><thead><tr><th style="text-align: left">Export</th><th style="text-align: left">Input</th><th style="text-align: left">Result</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>tickets</code></td><td style="text-align: left"><code>{"search", "everyone"}</code></td><td style="text-align: left">Up to 50 <code>{"key", "title", "url", "reference"}</code>.</td></tr>
+<tr><td style="text-align: left"><code>ticket_commit</code></td><td style="text-align: left"><code>{"key", "repo", "branch", "commit", "message", "url", "moveTo"}</code></td><td style="text-align: left">Anything. It is ignored.</td></tr>
+<tr><td style="text-align: left"><code>ticket_moves</code></td><td style="text-align: left"><code>{"key"}</code></td><td style="text-align: left">A list of <code>{"id", "name"}</code>.</td></tr>
+<tr><td style="text-align: left"><code>ticket_time</code></td><td style="text-align: left"><code>{"key", "seconds", "started", "comment"}</code></td><td style="text-align: left">Anything. It is ignored.</td></tr>
+</tbody></table>
+<p><strong><code>tickets</code></strong> lists tickets for the Git Controller's picker:</p>
+<ul>
+<li><strong>Which:</strong> the user's own open tickets, newest first. <code>search</code> is <code>""</code> for all of them, and <strong>SHOULD</strong> match a ticket's text and a key typed. With <code>everyone</code>, it lists everyone's open tickets matching the search, as a part of a project does.</li>
+<li><strong><code>reference</code>:</strong> how a commit message names the ticket so the service links the commit, such as <code>PROJ-12</code> for Jira or <code>AB#12</code> for Azure Boards. Empty means the key. Task Proxy puts it in the commit message where the project's format says, at the start unless the team chose otherwise.</li>
+</ul>
+<p><strong><code>ticket_commit</code></strong> notes a pushed commit on a ticket:</p>
+<ul>
+<li><strong>Input:</strong> the ticket's key, the repo's folder relative to the project (<code>""</code> for its own), the branch, the commit's id and message, its web address when Task Proxy knows it from the repo's remote (else <code>null</code>), and <code>moveTo</code>, one of <code>ticket_moves</code>' ids, or <code>null</code> to leave the ticket where it is.</li>
+<li><strong>Moving:</strong> with <code>moveTo</code>, the plugin <strong>SHOULD</strong> move the ticket after noting the commit, and fail with a sentence when it can't.</li>
+<li><strong>When:</strong> only after a commit the user made for the ticket was committed and synced, from the open project. A failure is shown beside the commit's result, and the commit stays as it is.</li>
+</ul>
+<p><strong><code>ticket_moves</code></strong> says where a ticket can be moved now, such as a Jira issue's transitions, named by the status each goes to, or an Azure Boards work item type's other states. Task Proxy asks once the user chose the ticket for a commit. An empty list offers no choice.</p>
+<p><strong><code>ticket_time</code></strong> logs time spent on a ticket from the timer in Task Proxy's header: the ticket's key, how long in seconds (at least 60), when the work started in milliseconds since the Unix epoch, and what was done, or <code>""</code>. Task Proxy sends it only after the user stopped the timer and chose to log it, with the time they confirmed.</p>
+
+<p>0.1.5 (Draft)</p>
+
+<h3>Spec 0.1.5 (Draft)</h3>
+<p>Task Proxy's native app supports it, and it may still change before it is marked released. It is everything in 0.1.4, plus pull requests opened in many projects at once from Git Across Repos, through a git hosting plugin.</p>
+<h3>The <code>pullRequests</code> contribution</h3>
+<p><code>"contributes": ["pullRequests"]</code> adds the <code>open_pull</code> export, which opens a pull request from a repo's checked-out branch.</p>
+<table><thead><tr><th style="text-align: left">Input field</th><th style="text-align: left">Type</th><th style="text-align: left">Meaning</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>repo</code></td><td style="text-align: left">string</td><td style="text-align: left">The repo's folder relative to the project, <code>""</code> for the project's own, as <code>gitRemotes</code> names it.</td></tr>
+<tr><td style="text-align: left"><code>branch</code></td><td style="text-align: left">string</td><td style="text-align: left">Its checked-out branch: the pull request's head.</td></tr>
+<tr><td style="text-align: left"><code>base</code></td><td style="text-align: left">string or <code>null</code></td><td style="text-align: left">The branch to merge into, or <code>null</code> for the repository's default.</td></tr>
+<tr><td style="text-align: left"><code>title</code></td><td style="text-align: left">string</td><td style="text-align: left">The title, or <code>""</code> for the plugin to choose one, such as a single commit's message.</td></tr>
+<tr><td style="text-align: left"><code>body</code></td><td style="text-align: left">string</td><td style="text-align: left">The description, in markdown, or <code>""</code>.</td></tr>
+<tr><td style="text-align: left"><code>draft</code></td><td style="text-align: left">boolean</td><td style="text-align: left">Open it as a draft, where the service has drafts.</td></tr>
+</tbody></table>
+<table><thead><tr><th style="text-align: left">Result field</th><th style="text-align: left">Type</th><th style="text-align: left">Meaning</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>number</code></td><td style="text-align: left">string</td><td style="text-align: left">Its number, such as <code>"12"</code>, or the id the service shows.</td></tr>
+<tr><td style="text-align: left"><code>title</code></td><td style="text-align: left">string</td><td style="text-align: left">Its title.</td></tr>
+<tr><td style="text-align: left"><code>url</code></td><td style="text-align: left">string</td><td style="text-align: left">Its web address, which Task Proxy offers to open in the browser.</td></tr>
+<tr><td style="text-align: left"><code>existing</code></td><td style="text-align: left">boolean</td><td style="text-align: left">One was already open for the branch, and is answered rather than opening another.</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Its project:</strong> Task Proxy calls it in the project the repo belongs to, which need not be the one open. For that call, <code>gitRemotes</code>, <code>currentBranch</code>, <code>var</code>, and project files all answer for that project. A project not set up for the plugin is never sent one.</li>
+<li><strong>Only from a click:</strong> Task Proxy sends it only after the user chose the projects and confirmed.</li>
+<li><strong>Failures:</strong> an error <strong>SHOULD</strong> be a sentence the user can act on, such as that the branch isn't pushed yet. Task Proxy shows it in that project's row.</li>
+</ul>
 
 <p>0.1.4 (Draft)</p>
 
 <h3>Spec 0.1.4 (Draft)</h3>
-<p>A draft for the Task Manager plugin, which lists running processes, including stuck background ones, and closes them. No Task Proxy release supports it yet, and it may change before it is released. It is everything in 0.1.3, plus the following.</p>
-<h3>The <code>processes</code> permission</h3>
-<p><code>"processes": ["list"]</code>, or <code>["list", "stop"]</code>.</p>
+<p>Task Proxy's native app supports it, and it may still change before it is marked released. It is everything in 0.1.3, plus what the GitHub plugin needs, and a few additions to screens that older releases safely ignore.</p>
+<p>An earlier draft of 0.1.4 had a <code>processes</code> permission for a Task Manager plugin. The Task Manager is now built into Task Proxy, so that was dropped.</p>
+<h3>More <code>git</code> permissions</h3>
 <table><thead><tr><th style="text-align: left">Value</th><th style="text-align: left">Allows</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>list</code></td><td style="text-align: left">The <code>processes</code> host call.</td></tr>
-<tr><td style="text-align: left"><code>stop</code></td><td style="text-align: left">The <code>process.stop</code> and <code>process.kill</code> host actions. Needs <code>list</code> too.</td></tr>
+<tr><td style="text-align: left"><code>remotes</code></td><td style="text-align: left">The <code>gitRemotes</code> host call.</td></tr>
+<tr><td style="text-align: left"><code>commitMessage</code></td><td style="text-align: left">The <code>git.commitMessage</code> host action.</td></tr>
 </tbody></table>
-<p>A manifest that asks for <code>processes</code> <strong>MUST NOT</strong> also ask for <code>hosts</code>. Command lines and folders can hold secrets and private paths, so a plugin that reads them can't send anything off the machine.</p>
-<h3>The <code>processes</code> host call</h3>
-<p><code>{"op": "processes"}</code> answers with <code>{"processes": [...], "ownPid": number}</code>, where <code>ownPid</code> is Task Proxy's own process. It lists only the user's own processes. Each is:</p>
+<h3>The <code>gitRemotes</code> host call</h3>
+<p><code>{"op": "gitRemotes"}</code> needs <code>git: remotes</code> and an open project. It answers with the open project's repos, the project's own first, each:</p>
 <table><thead><tr><th style="text-align: left">Field</th><th style="text-align: left">Type</th><th style="text-align: left">Meaning</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>pid</code></td><td style="text-align: left">number</td><td style="text-align: left"></td></tr>
-<tr><td style="text-align: left"><code>parentPid</code></td><td style="text-align: left">number or <code>null</code></td><td style="text-align: left"></td></tr>
-<tr><td style="text-align: left"><code>name</code></td><td style="text-align: left">string</td><td style="text-align: left"></td></tr>
-<tr><td style="text-align: left"><code>command</code></td><td style="text-align: left">string[]</td><td style="text-align: left">The program and its arguments.</td></tr>
-<tr><td style="text-align: left"><code>cwd</code></td><td style="text-align: left">string or <code>null</code></td><td style="text-align: left">Its working folder, when the platform reports it.</td></tr>
-<tr><td style="text-align: left"><code>started</code></td><td style="text-align: left">number</td><td style="text-align: left">When it started, in milliseconds since the Unix epoch. With <code>pid</code>, it names one process, since pids are reused.</td></tr>
-<tr><td style="text-align: left"><code>cpu</code></td><td style="text-align: left">number</td><td style="text-align: left">Percent of one core since the last call.</td></tr>
-<tr><td style="text-align: left"><code>memory</code></td><td style="text-align: left">number</td><td style="text-align: left">Resident memory in bytes.</td></tr>
-<tr><td style="text-align: left"><code>ports</code></td><td style="text-align: left">object[]</td><td style="text-align: left">Each <code>{"port", "protocol", "address"}</code> it listens on or has bound.</td></tr>
-<tr><td style="text-align: left"><code>orphaned</code></td><td style="text-align: left">boolean</td><td style="text-align: left">Its parent exited, so it now belongs to init, <code>systemd --user</code>, or <code>launchd</code>.</td></tr>
-<tr><td style="text-align: left"><code>inProject</code></td><td style="text-align: left">boolean</td><td style="text-align: left">Its working folder is inside the open project.</td></tr>
+<tr><td style="text-align: left"><code>repo</code></td><td style="text-align: left">string</td><td style="text-align: left">The repo's folder relative to the project, <code>""</code> for the project's own.</td></tr>
+<tr><td style="text-align: left"><code>selected</code></td><td style="text-align: left">boolean</td><td style="text-align: left">It is the repo selected in the Git Controller, the one <code>currentBranch</code> and the <code>git</code> host actions use.</td></tr>
+<tr><td style="text-align: left"><code>branch</code></td><td style="text-align: left">string or <code>null</code></td><td style="text-align: left">Its checked-out branch.</td></tr>
+<tr><td style="text-align: left"><code>remotes</code></td><td style="text-align: left"><code>{"name", "url"}[]</code></td><td style="text-align: left">Its remotes, such as <code>origin</code>. Task Proxy removes any user name or password from a URL.</td></tr>
 </tbody></table>
-<h3>Stopping a process</h3>
-<p>The host actions <code>process.stop</code> and <code>process.kill</code> take <code>{"pid", "started", "tree"}</code>.</p>
+<p>It tells a plugin which of a service's repositories the project is, without reading the project's files or asking the user.</p>
+<h3>The <code>git.commitMessage</code> host action</h3>
+<p>Fields <code>{"text"}</code>, needing <code>git: commitMessage</code>. Adds <code>text</code> as a line at the end of the commit message being written for the selected repo in the Git Controller, unless the message already has that line, such as <code>Fixes #12</code>. It never commits.</p>
+<h3>The <code>ai</code> permission and the <code>aiWrite</code> host call</h3>
+<p><code>"ai": ["write"]</code> allows <code>{"op": "aiWrite", "instructions", "text"}</code>, which answers with the text the model wrote. Task Proxy shows it before installing as sending text to the user's AI provider.</p>
 <ul>
-<li><strong><code>process.stop</code></strong> asks the process to end: SIGTERM, or a close request on Windows.</li>
-<li><strong><code>process.kill</code></strong> ends it: SIGKILL, or termination on Windows.</li>
-<li><strong><code>tree: true</code></strong> also ends its child processes, children first.</li>
+<li><strong>What it does:</strong> asks the AI model the user chose for plugins to follow <code>instructions</code> with <code>text</code>, such as describing a pull request from its commits and diff. Task Proxy adds its own context and the user's instructions for plugins.</li>
+<li><strong>Only when the user turned AI on for plugins</strong> in Task Proxy's AI settings. Otherwise it answers with an error that says where to turn it on.</li>
+<li><strong>Limits:</strong> the model's own limits apply, and text past them is cut. Time waiting for the model does not count toward the call's 30 seconds.</li>
+<li><strong>A draft:</strong> a plugin <strong>SHOULD</strong> show what it wrote for the user to change, and never send it on its own.</li>
 </ul>
-<p>Task Proxy refuses:</p>
+<h3>HTTP redirects</h3>
+<p><code>redirect: "follow"</code> on an <code>http</code> request follows the redirects of a <code>GET</code>, as when a service answers a download with the address it is stored at:</p>
 <ul>
-<li>a pid whose start time is not <code>started</code></li>
-<li>its own process and the processes it was started from</li>
-<li>other users' processes</li>
+<li>at most 5, each to an HTTPS address</li>
+<li>the request's headers go only to the host the plugin named, never to the host it is sent on to</li>
+<li>the host it is sent on to need not be in <code>permissions.hosts</code>, since the plugin sends it nothing of its own</li>
+<li>the answer is the last response</li>
 </ul>
-<p>It always asks the user to confirm, naming the process, its pid, and its command.</p>
-<h3>Still to decide</h3>
-<p>Processes belong to the whole machine, but a plugin shows only in projects set up for it. This draft either keeps that rule, with the Task Manager turned on for each project and filtered to that project by default, or adds a kind of plugin that shows in every project once turned on.</p>
+<p>Without <code>redirect</code>, a redirect is answered as it is. Older hosts ignore the field.</p>
+<h3>Notes beside a file in the Git Controller</h3>
+<p>The <code>gitFileNotes</code> contribution adds the <code>file_notes</code> export, which draws notes about a file beside its diff in the Git Controller, such as a pull request's review comments on it.</p>
+<table><thead><tr><th style="text-align: left">Export</th><th style="text-align: left">Input</th><th style="text-align: left">Result</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>file_notes</code></td><td style="text-align: left"><code>{"repo", "branch", "path"}</code></td><td style="text-align: left">A node, or <code>null</code> for nothing to say about the file.</td></tr>
+</tbody></table>
+<p>Task Proxy asks when a file's diff is shown, and again after an action from the notes asks for <code>refresh</code>. An action from the notes is sent to <code>action</code> with <code>page</code> set to <code>gitFileNotes</code>, and <code>pageParams</code> to the export's input.</p>
+<h3>Pages opened from selected text</h3>
+<p>A page with <strong><code>fromText: true</code></strong> is offered where the user selects text in Task Proxy, such as a script's output in Terminals, named by the plugin and the page, such as "GitHub: New issue". Choosing it opens the page with the selection as the <code>text</code> param, up to 64 KB. Pages are offered only in projects set up for the plugin.</p>
+<h3>Screens</h3>
+<table><thead><tr><th style="text-align: left">Addition</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>navigate</code>'s <code>side</code></td><td style="text-align: left">Opens the page beside the one the action came from, in a split the user resizes, such as an issue beside the list it was picked from. In a narrow window the side page covers the other, with a button to switch. Task Proxy remembers the side page per project, and marks the table rows that open it. Older hosts open the page in place.</td></tr>
+<tr><td style="text-align: left"><code>navigate</code>'s <code>cover</code>, and results' <code>cover</code></td><td style="text-align: left">With <code>side</code>, the side page covers the page it came from at any width. A result's own <code>cover</code> changes it for the page already beside this one, such as turning a split view off. Send it only to hosts that support 0.1.4.</td></tr>
+<tr><td style="text-align: left">Table rows' <code>theme</code></td><td style="text-align: left">Tints a row, as for a bug.</td></tr>
+<tr><td style="text-align: left">Tables' <code>angled</code></td><td style="text-align: left">Leans column titles at 45 degrees, so long titles don't widen a column.</td></tr>
+<tr><td style="text-align: left"><code>clip</code>'s <code>theme</code></td><td style="text-align: left">Colors its text, as for an issue's type.</td></tr>
+<tr><td style="text-align: left">Buttons' <code>on</code></td><td style="text-align: left">Draws the button as a switch, on or off. Clicking it runs its action, which <strong>SHOULD</strong> switch the state and draw the page again. Give it a <code>theme</code> too, for older hosts.</td></tr>
+<tr><td style="text-align: left">Forms' <code>changed</code></td><td style="text-align: left">Once a field differs from the value it was drawn with, the submit button runs <code>changed</code> instead of <code>submit</code>, such as Search in place of Refresh. Older hosts always show <code>submit</code>.</td></tr>
+</tbody></table>
 
 <p>0.1.3</p>
 

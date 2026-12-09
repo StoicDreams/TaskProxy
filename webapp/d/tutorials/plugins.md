@@ -29,10 +29,10 @@ Plugins from the catalog are signed, and Task Proxy checks the signature before 
 A plugin only shows in projects you set it up for, so each project reaches only the accounts you chose for it.
 
 1. Open the project you want to use it in.
-2. In the **Plugins** panel, open the plugin's **Settings for this project**.
+2. In the **Plugins** panel, open the plugin's **Settings for This Project**.
 3. Enter what it asks for, such as your Jira site, email, and API token, and click **Save for this project**.
 
-A plugin that needs no settings has **Use in this project** in their place.
+A plugin that needs no settings has a **Use in this project** button in their place.
 
 Settings are saved encrypted on your computer, and only that plugin can read them. Other plugins, your pages, and your scripts can't.
 
@@ -46,7 +46,7 @@ Settings are saved encrypted on your computer, and only that plugin can read the
 
 The plugin's pages appear in the left menu straight away, under its own name. Jira, for example, adds **My Issues**, **All Issues**, **Create Issue**, **Views**, **Branch Names**, and **Notifications**.
 
-A plugin can also add to tools you already use. Jira shows the issue for your current branch in the **Git Controller**, under the branch.
+A plugin can also add to tools you already use. Jira shows the issue for your current branch in the **Git Controller**, under the branch, and lists your open issues under **Tickets** beside the commit message, so a commit names its issue and can log the time you spent. See [tickets for your commits](/plugins).
 
 <webui-loop-video src="/video/loops/jira/my-issues.mp4" poster="/video/loops/jira/my-issues.webp" alt="My Issues, listing issues with their status, priority, sprint, and story points"></webui-loop-video>
 
@@ -58,12 +58,12 @@ See the [Jira plugin](/plugins/issue-tracking/jira) for everything it does.
 
 <webui-page-segment elevation="10">
 
-Open the other project, then the plugin's **Settings for this project**:
+Open the other project, then the plugin's **Settings for This Project**:
 
 - **Use settings from another project** reuses what you already entered, so you type your token once.
 - **Or enter new settings for this project** suits a different account, such as a client's Jira.
 
-**Stop using them in this project** takes the plugin out of the open project only. The other projects keep it.
+**Stop using them in this project** takes the plugin out of the open project only. The other projects keep it. What a plugin saves for itself, such as your personal Jira Views, is kept apart for each project.
 
 </webui-page-segment>
 
@@ -77,5 +77,5 @@ Open the other project, then the plugin's **Settings for this project**:
 </webui-page-segment>
 
 <webui-flex justify="flex-end">
-    <webui-button href="/tutorials/ai" theme="primary" end-icon="chevrons-right">Continue to Write with AI</webui-button>
+    <webui-button href="/tutorials/team-notifications" theme="primary" end-icon="chevrons-right">Continue to Tell your team in Slack, Teams, or Discord</webui-button>
 </webui-flex>

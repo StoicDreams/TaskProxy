@@ -53,17 +53,17 @@
 	<meta name="theme-color" content="#FF2E46" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="Set up the Jira Cloud plugin to see your issues, change them without opening them, handle comments and mentions, and get notified.">
+	<meta name="description" content="Set up the Jira Cloud plugin to see your issues, change them in place, handle comments, link commits, and log your time.">
 
 	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
 	<meta property="og:title" content="Jira Plugin: Jira Cloud, without the wait">
 	<meta property="og:url" content="https://www.taskproxy.com/plugins/issue-tracking/jira">
-	<meta property="og:description" content="Set up the Jira Cloud plugin to see your issues, change them without opening them, handle comments and mentions, and get notified.">
+	<meta property="og:description" content="Set up the Jira Cloud plugin to see your issues, change them in place, handle comments, link commits, and log your time.">
 
 	<meta name="twitter:title" content="Jira Plugin: Jira Cloud, without the wait">
 	<meta name="twitter:url" content="https://www.taskproxy.com/plugins/issue-tracking/jira">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="Set up the Jira Cloud plugin to see your issues, change them without opening them, handle comments and mentions, and get notified.">
+	<meta name="twitter:description" content="Set up the Jira Cloud plugin to see your issues, change them in place, handle comments, link commits, and log your time.">
 	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
 	<link rel="canonical" href="https://www.taskproxy.com/plugins/issue-tracking/jira" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
@@ -86,7 +86,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="f503a8be54">
+	<meta name="webui-prerender" content="f7ea52942f">
 </head>
 
 <body>
@@ -95,15 +95,15 @@
 		<div data-prerendered>
 <h2>Jira inside Task Proxy</h2>
 
-<p>The Jira plugin brings the parts of Jira you use every day into Task Proxy: your issues and your team's, which you can change right in the list, each issue together with the story and epic above it, new issues, and a branch for each issue. It talks to Jira Cloud (<code>your-team.atlassian.net</code>) directly, so pages open quickly and show only what you asked for.</p>
+<p>The Jira plugin brings the parts of Jira you use every day into Task Proxy: your issues and your team's, which you can change right in the list, each issue together with the story and epic above it, new issues, a branch for each issue, and issues for your commits and the time you spend. It talks to Jira Cloud (<code>your-team.atlassian.net</code>) directly, so pages open quickly and show only what you asked for.</p>
 <h2>Set it up</h2>
 
 <ol>
 <li>Open <strong>Tools</strong>, the toolbox at the top right, choose its <strong>Plugins</strong> tab, and install <strong>Jira</strong>.</li>
 <li>Create an API token on <a href="https://id.atlassian.com/manage-profile/security/api-tokens">Atlassian's API tokens page</a>.</li>
-<li>With your project open, open Jira's <strong>Settings for this project</strong> in the same panel, and enter your Jira site, such as <code>https://your-team.atlassian.net</code>, the email you sign in with, and the token.</li>
+<li>With your project open, open Jira's <strong>Settings for This Project</strong> in the same panel, and enter your Jira site, such as <code>https://your-team.atlassian.net</code>, the email you sign in with, and the token.</li>
 </ol>
-<p>Jira is set up one project at a time, so each project only reaches the Jira account it was set up with, and Jira's pages only show in projects that have one. A project you have not set up shows no Jira menu at all. To add Jira to another project, open it, then open Jira's <strong>Settings for this project</strong> in the plugins panel, and use the settings you already entered or new ones for that project, such as a client's Jira. The token is saved encrypted on your computer, and only the Jira plugin can read it.</p>
+<p>Jira is set up one project at a time, so each project only reaches the Jira account it was set up with, and Jira's pages only show in projects that have one. A project you have not set up shows no Jira menu at all. To add Jira to another project, open it, then open Jira's <strong>Settings for This Project</strong> in the plugins panel, and use the settings you already entered or new ones for that project, such as a client's Jira. The token is saved encrypted on your computer, and only the Jira plugin can read it.</p>
 
 <h2>My Issues and All Issues</h2>
 
@@ -120,7 +120,7 @@
 
 <h2>Change issues without opening them</h2>
 
-<p>Status, priority, assignee, sprint, story points, and other fields picked from a list change right in the table. Click the value, then choose a new one. Long text is cut short in the table: point at it to read more, or click it to read all of it, and edit it there when Jira lets you. A description opens formatted, with its screenshots and other images shown small. Point at an image to see it larger, or click it to open it full size. <strong>Show raw</strong> shows the markdown as written.</p>
+<p>Status, priority, assignee, sprint, story points, and other fields picked from a list change right in the table. Click the value, then choose a new one. Time estimates show as hours and minutes, such as <code>1h 30m</code>: click one to choose from 15 minutes to 40 hours, or <strong>Other…</strong> to type your own. Long text is cut short in the table: point at it to read more, or click it to read all of it, and edit it there when Jira lets you. A description opens formatted, with its screenshots and other images shown small. Point at an image to see it larger, or click it to open it full size. <strong>Show raw</strong> shows the markdown as written.</p>
 <h2>Comments and mentions</h2>
 
 <p>The Comment column shows each issue's latest comment. Click it to read every comment and add your own. Type <strong>@</strong> and a few letters to mention someone, as in Jira, and pick them from the people who can see the issue. Mentions work on the issue page too.</p>
@@ -139,6 +139,7 @@
 <li><strong>Change its fields</strong> where they are. Click a value picked from a list, such as the status or assignee, to choose another, or click a field's name, such as <strong>Description</strong>, to edit it.</li>
 <li><strong>Move it</strong> to another status.</li>
 <li><strong>Comment</strong>, with markdown for bold, italics, code, lists, and links.</li>
+<li><strong>Start Timer</strong>, to time your work on it in Task Proxy's header.</li>
 <li><strong>Create branch</strong>, named after the issue, such as <code>ATL-142-show-ci-status-on-the-dashboard</code>. Change the name in the box first if you need to.</li>
 <li><strong>Open in Jira</strong>, for anything else.</li>
 </ul>
@@ -165,12 +166,16 @@
 <h2>Your branch's issue in the Git Controller</h2>
 
 <p>When your branch name has an issue key in it, such as <code>ATL-142-…</code> or <code>feature/atl-142-…</code>, the <strong>Git Controller</strong> shows that issue's status, summary, and who has it, under the branch. Click the key to open the issue.</p>
+<h2>Commits and time</h2>
+
+<p>In the <strong>Git Controller</strong>, <strong>Tickets</strong> beside the commit message lists your open issues. Choose one and its key goes in the message, so Jira links the commit to it. Once the commit is pushed with <strong>Sync after commit</strong> on, the issue gets a comment with the commit's id, link and message, and, if you chose a transition under <strong>Once pushed, move … to</strong>, it moves there.</p>
+<p>Time from the header's timer, started from the issue list in the Git Controller or with <strong>Start Timer</strong> on an issue, is logged as a worklog on the issue, with what you say you did as its comment. <strong>Lower the remaining estimate</strong> takes the time off the issue's remaining estimate, or turn it off to leave the estimate as it is. <a href="/plugins">Tickets for your commits</a> covers the timer and its entries.</p>
 <h2>What it can reach</h2>
 
 <ul>
 <li><strong>Websites:</strong> only <code>*.atlassian.net</code>, over HTTPS.</li>
 <li><strong>Settings:</strong> your Jira site, email, and API token.</li>
-<li><strong>Git:</strong> reading the current branch, and creating a branch when you click <strong>Create branch</strong>.</li>
+<li><strong>Git:</strong> reading the current branch, and creating a branch when you click <strong>Create branch</strong>. Commits are linked through the Git Controller, which only puts the issue's key in the message you write.</li>
 <li><strong>Your projects:</strong> only <code>.taskproxy/plugins/jira</code>, where project Views are saved.</li>
 </ul>
 <p>The screenshots use a made-up project called <strong>Atlas</strong>.</p>

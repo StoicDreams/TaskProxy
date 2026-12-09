@@ -8,10 +8,13 @@ Task Proxy is a desktop app for Windows, Mac, and Linux. You point it at a proje
 
 - **Pages** that hold your team's steps, notes, and the scripts that carry them out.
 - **Files** for browsing, searching and editing every file of the project, and running PowerShell scripts with an input for each parameter.
-- **A Terminal Manager** that shows each script's output in a real terminal.
+- **Terminals** that show each script's output in a real terminal, and **Processes** for everything still running.
+- **Logs, Servers, Services, Databases, and a project VPN** for the systems the project runs on, and **Runbooks** for when something goes wrong.
+- **Setup, Dependencies, and Triggers** to get a computer ready, keep packages current, and run scripts on their own.
+- **Tasks, Parts, and Agents** to plan the work, see everything about one part of the app, and hand recurring AI jobs off.
 - **Variables and secrets**, with environments such as dev, staging, and prod.
 - **A Git Controller** for reviewing changes, committing, syncing, and working with branches.
-- **Tools** at the top right, with the Terminals, Processes, Variables, Plugins, Theme, Accessibility, and Account tabs.
+- **Tools** at the top right, with Terminals, Processes, Variables, Alerts, Plugins, the AI Guide, Theme, Accessibility, and Account.
 - **Favorite scripts** at the bottom, and **Write with AI** wherever you write, once you set up a provider.
 
 You can add as many projects as you like and switch between them from the **Project** dropdown at the top of the navigation, which shows each project's icon and git status.
@@ -34,9 +37,12 @@ Everything personal stays on your computer, encrypted.
 | The project's navigation, in `Navigation.json` | Each environment's values |
 | Variable names, types, and default values, in `Variables.json` | Global variables and secrets, such as tokens |
 | The project's icon, in `Project.json` | Your list of projects and app settings, such as your theme |
-| | Your favorite scripts |
-| | AI providers and their API keys |
-| | Remote Connections, and the browsers you approved |
+| Tasks: problems, solutions, tasks, and stories, in `data/` | Your favorite scripts, and items you keep to yourself on the Tasks page |
+| Agents, in `agents/`, and parts, in `parts.json` | AI providers and their API keys, and agents' notes |
+| Servers, services, and database connections, in `servers.json`, `services.json`, and `databases.json` | The VPN profile and its sign-in, and port forwards |
+| Log sources, formats, and reports, in `logs/` | Log indexes, read from your sources |
+| Setup requirements and triggers, in `setup.json` and `triggers.json` | Which triggers run on this computer |
+| Runbooks' records, in `runbooks/` | Remote Connections, and the browsers you approved |
 
 Scripts are ordinary `.ps1` files, so they live wherever you keep them in the project, and are shared like any other file.
 

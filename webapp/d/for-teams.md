@@ -39,6 +39,14 @@ Release checklists, deploys, health checks, data fixes: the jobs you do rarely a
 - **Anyone can do the job**, not only the person who wrote the script.
 - **Changes are reviewed** in pull requests, like any other change.
 
+When something breaks, a **Runbook** walks whoever is on call through it step by step, with notes, a message to the team, and a record of every run. **Team Notifications** post commits, pushes, and finished runs to Slack, Teams, or Discord, and **Setup** gets a new teammate's computer ready in a click.
+
+<webui-flex gap="var(--padding)" wrap>
+    <webui-link href="/tutorials/runbooks" icon="life-ring" theme="primary">Tutorial: Walk through an incident with a runbook</webui-link>
+    <webui-link href="/tutorials/team-notifications" icon="bullhorn" theme="secondary">Tutorial: Tell your team in Slack, Teams, or Discord</webui-link>
+    <webui-link href="/tutorials/setup" icon="toolbox" theme="secondary">Tutorial: Get a computer ready for a project</webui-link>
+</webui-flex>
+
 <webui-flex align="center" justify="center">
 <video controls playsinline preload="none" poster="/video/build-a-page.webp">
     <source src="/video/build-a-page.mp4" type="video/mp4">

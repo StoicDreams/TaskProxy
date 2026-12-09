@@ -86,7 +86,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="4a3bb5966b">
+	<meta name="webui-prerender" content="0806185227">
 </head>
 
 <body>
@@ -100,8 +100,8 @@
 
 <ol>
 <li>Open <strong>Tools</strong>, the toolbox at the top right, choose its <strong>Plugins</strong> tab, and install <strong>GitHub</strong>.</li>
-<li>Create a token on <a href="https://github.com/settings/tokens">GitHub's token settings</a>. A fine-grained token needs read and write access to Issues, Pull requests, Actions and Contents for the repositories you use. A classic token needs the <code>repo</code> and <code>workflow</code> scopes, and <code>notifications</code> for your notifications.</li>
-<li>With your project open, open GitHub's <strong>Settings for this project</strong> in the same panel, and enter the token.</li>
+<li>Create a token on <a href="https://github.com/settings/personal-access-tokens">GitHub's token settings</a>. A fine-grained token needs read and write access to Issues, Pull requests, Actions and Contents for the repositories you use. A classic token needs the <code>repo</code> scope, and <code>notifications</code> for your GitHub notifications, which a fine-grained token can't read.</li>
+<li>With your project open, open GitHub's <strong>Settings for This Project</strong> in the same panel, and enter the token.</li>
 </ol>
 <p>GitHub is set up one project at a time, so a project only reaches the account it was set up with. The token is saved encrypted on your computer, and only the GitHub plugin can read it.</p>
 
@@ -135,7 +135,7 @@
 
 <h2>Notifications</h2>
 
-<p>Review requests, mentions, assignments and workflow runs in the project's repositories show in Task Proxy's alerts, on the <strong>Alerts</strong> tab of <strong>Tools</strong>. Click one to open what it's about, and close it to mark it read on GitHub.</p>
+<p>With a classic token, review requests, mentions, assignments and workflow runs in the project's repositories show in Task Proxy's alerts, on the <strong>Alerts</strong> tab of <strong>Tools</strong>. Click one to open what it's about, and close it to mark it read on GitHub.</p>
 
 <h2>What it can reach</h2>
 

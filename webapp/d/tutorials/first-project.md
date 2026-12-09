@@ -39,7 +39,7 @@ A project is a folder on your computer, usually the root of a git repository.
 
 Task Proxy creates a `.taskproxy` folder inside it for the pages and settings your team shares. If the folder already has one, because a teammate set the project up, Task Proxy loads it, and you get their pages straight away.
 
-Have several projects? Click **Add Multiple Projects** to add them all at once.
+Have several projects? Click **Add Multiple Projects** to add them all at once. Later, add more from Settings' **Projects** tab, with **Add Project** or **Add Multiple Projects**.
 
 <webui-loop-video src="/video/loops/add-first-project.mp4" poster="/video/loops/add-first-project.webp" alt="The Add Your First Project page, with Select Project Folder and Add Multiple Projects buttons"></webui-loop-video>
 
@@ -49,20 +49,21 @@ Have several projects? Click **Add Multiple Projects** to add them all at once.
 
 <webui-page-segment elevation="10">
 
-- **Left navigation:** the **Project** dropdown at the top opens a grid of your projects, each with its icon and git status, to switch between them. Below it are the project's own pages, and at the bottom are three tools: **Navigation Manager**, **Git Controller**, and **Files**.
-- **Top right:** **Save**, **Feedback**, and **Tools**, the toolbox. Tools opens a panel on the right, beside whatever you are doing, with a tab for each tool: **Terminals**, **Processes**, **Variables**, **Alerts**, **Plugins**, **Icons & Emojis**, **Theme**, **Accessibility**, and **Account**. Its button counts running scripts and new alerts.
+- **Left navigation:** the project's pages, with the **Project** picker below them, to switch between your projects. At the bottom are the Task Proxy logo and an icon for each of the project's screens: **Settings** (the gear), **Navigation Manager**, **Git Controller**, **Files**, **Logs**, **Parts**, **Tasks**, and the rest. Point at an icon to see its name.
+- **Top right:** **Search**, **Save**, **Feedback**, and **Tools**, the toolbox, with **Check for Updates** and the screen saver's moon beside them. Tools opens a panel on the right, beside whatever you are doing, with a tab for each tool: **Terminals**, **Processes**, **Variables**, **Alerts**, **Plugins**, **Icons & Emojis**, **Theme**, **Accessibility**, and **Account**. Its button counts running scripts and new alerts.
 - **Bottom:** your [favorite scripts](/tutorials/favorites), each a click away.
-- **Help:** every tool has a **Help** bubble in the corner. It opens a small window you can move and resize, and keep open while you work.
-- **Settings:** the Task Proxy logo at the top left takes you to Settings. Its tabs add, rename, and remove projects, import markdown files as pages, change your key, and set up Remote Connections, script performance, and AI. App updates are beside them.
+- **Help:** every screen has a **Help** bubble in the corner. It opens Help for what you're looking at, which you can move and resize, and keep open while you work. Click **Detach help** to put it in a window of its own, anywhere on your desktop: it stays above your other windows, and follows the page you show. **Attach help** brings it back into Task Proxy.
+- **Settings:** the gear, or the Task Proxy logo, at the bottom of the left navigation. Its tabs manage your **Projects**, **Import** markdown files as pages, set up **Team Notifications**, change your **Security Key**, set up **AI** and **Local Models**, and change your **Keymap**. Quick settings beside the tabs cover app updates, script performance, the tray icon, and the screen saver.
+- **Keys:** **Ctrl+S** saves, and **Ctrl+Shift+F** searches the project from anywhere. See [Find anything and set your keys](/tutorials/keymap-and-search) to change any shortcut.
 
 <webui-loop-video src="/video/loops/tools-drawer.mp4" poster="/video/loops/tools-drawer.webp" alt="Tools opening on the right, moving through its Terminals, Processes, Variables, and Theme tabs"></webui-loop-video>
 
 Removing a project only takes it out of Task Proxy. Your files and the `.taskproxy` folder stay where they are.
 
-<webui-loop-video src="/video/loops/settings.mp4" poster="/video/loops/settings.webp" alt="Settings, with its tabs for projects, import, the security key, Remote Connections, performance, and AI, and Check for Updates beside them"></webui-loop-video>
+<webui-loop-video src="/video/loops/settings.mp4" poster="/video/loops/settings.webp" alt="Settings, with its tabs down the left and its quick settings beside them"></webui-loop-video>
 
 </webui-page-segment>
 
 <webui-flex justify="flex-end">
-    <webui-button href="/tutorials/commit-and-sync" theme="primary" end-icon="chevrons-right">Continue to Review, commit, and sync your changes</webui-button>
+    <webui-button href="/tutorials/files" theme="primary" end-icon="chevrons-right">Continue to Edit your project's files</webui-button>
 </webui-flex>

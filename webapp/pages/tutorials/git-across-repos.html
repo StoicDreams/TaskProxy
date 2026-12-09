@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Work Across Many Repositories: Tutorial: about 5 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Pull, push, branch, commit, open pull requests, and run scripts in many of your projects at once with Git Across Repos.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Work Across Many Repositories: Tutorial: about 5 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/git-across-repos">
+	<meta property="og:description" content="Pull, push, branch, commit, open pull requests, and run scripts in many of your projects at once with Git Across Repos.">
+
+	<meta name="twitter:title" content="Work Across Many Repositories: Tutorial: about 5 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/git-across-repos">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Pull, push, branch, commit, open pull requests, and run scripts in many of your projects at once with Git Across Repos.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/git-across-repos" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="19fe691883">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What Git Across Repos is for</h2>
+
+<p>Some changes reach every repository you have: a shared header on each website, a version bump in every service, a dependency update across the board. <strong>Git Across Repos</strong> does the same git step, or runs the same script, in many of your projects at once, and shows how each one went.</p>
+<p>Open it with <strong>Git Across Repos</strong> at the right of the Git Controller's title, or beside your projects on Settings' <strong>Projects</strong> tab.</p>
+<h2>1. Choose the projects</h2>
+
+<p>Choose which projects to work on:</p>
+<table><thead><tr><th style="text-align: left">Choice</th><th style="text-align: left">Works on</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>All projects</strong></td><td style="text-align: left">Every project you've added to Task Proxy</td></tr>
+<tr><td style="text-align: left"><strong>A group</strong></td><td style="text-align: left">A group you saved, such as Websites or Services</td></tr>
+<tr><td style="text-align: left"><strong>Picked</strong></td><td style="text-align: left">The projects you tick under <strong>Choose Projects</strong></td></tr>
+</tbody></table>
+<p>To save a group, choose <strong>A group</strong>, click <strong>New Group</strong>, name it, and click <strong>Make Group</strong>. Then click <strong>Choose Projects</strong>, tick the ones it holds, and click <strong>Done Choosing</strong>. <strong>Edit Group</strong> renames a group or deletes it. Deleting a group never removes its projects.</p>
+<p>Each project is worked on in the repository its Git Controller has chosen, or its first one.</p>
+
+<h2>2. Read the table</h2>
+
+<p>A row for each project shows its <strong>Repo</strong>, <strong>Branch</strong>, <strong>Changes</strong>, the commits it is <strong>Ahead</strong> and <strong>Behind</strong>, its <strong>CI</strong> result (<strong>Passed</strong>, <strong>Failed</strong>, or <strong>Running</strong>), and the <strong>Result</strong> of the last step you ran. Each is filled in as it's read, and a column's heading sorts by it.</p>
+<p>Click a row to read its whole result, with <strong>Open in Git Controller</strong> to go to that project, and <strong>New Pull Request</strong> or <strong>Open Pull Request</strong> when a git hosting plugin is set up there.</p>
+
+<h2>3. Pick a step</h2>
+
+<p>The tabs above the table each do one job in every project chosen:</p>
+<table><thead><tr><th style="text-align: left">Tab</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Status</strong></td><td style="text-align: left"><strong>Fetch All</strong> fetches every project's remotes, and <strong>Refresh</strong> reads each project's status again. Ahead and behind compare with the last fetch</td></tr>
+<tr><td style="text-align: left"><strong>Pull &amp; Push</strong></td><td style="text-align: left"><strong>Pull All</strong> pulls each project's branch, and <strong>Push All</strong> pushes it, each with that project's own access token</td></tr>
+<tr><td style="text-align: left"><strong>Branch</strong></td><td style="text-align: left">Choose a branch the projects have, or type a new one, then <strong>Check Out in Each</strong>. Each project checks out its own branch of that name, or origin's, or makes a new one. Work you haven't committed is never overwritten: that project says so in its row instead</td></tr>
+<tr><td style="text-align: left"><strong>Commit</strong></td><td style="text-align: left">Write the message, then <strong>Review Changes</strong> to list each project's changes. Untick a project or a file to leave it out, and click <strong>Diff</strong> to see what changed. <strong>Commit in N Projects</strong> commits them</td></tr>
+<tr><td style="text-align: left"><strong>Pull Requests</strong></td><td style="text-align: left">Type a <strong>Title</strong> and <strong>Description</strong>, or leave the title blank for each to use its own. <strong>Merge into</strong> is each repository's default branch when blank, and <strong>Open as drafts</strong> opens them as drafts. Click <strong>Open N Pull Requests</strong>, then <strong>Open Them</strong></td></tr>
+<tr><td style="text-align: left"><strong>Scripts</strong></td><td style="text-align: left">Choose a <strong>Project script</strong>, such as <code>PowerShell/Build.ps1</code>, or type a <strong>Command</strong>, such as <code>dotnet build</code>, then <strong>Run in Each</strong></td></tr>
+</tbody></table>
+<p>A few things to know:</p>
+<ul>
+<li>Commits go through each project's commit queue, the same as in the Git Controller, so each one's <strong>Run Before Commit</strong> script runs first, in projects you trust.</li>
+<li>Pull requests need a git hosting plugin that opens them, such as GitHub's, set up in each project. Push the branches first. A branch that already has one open is named in its row instead of getting a second.</li>
+<li>Scripts run in a terminal of each project's own, so each one's output stays apart in <strong>Terminals</strong>. Projects you haven't trusted say so instead of running.</li>
+</ul>
+
+<h2>4. Watch it run</h2>
+
+<p>Four projects run at once, and the rest wait their turn. A bar shows how many are done. A failure in one project stops none of the others, and each one's result shows in its row as it ends.</p>
+<p><strong>Cancel</strong> stops the projects still waiting, and the scripts and commits running. A pull, push, or checkout already under way finishes.</p>
+<p>When a project's environment is marked protected, its script or Run Before Commit asks before it runs.</p>
+
+
+<p>Continue to Run scripts and answer their prompts</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Work Across Many Repositories</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 5 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

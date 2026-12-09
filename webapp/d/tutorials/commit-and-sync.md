@@ -1,4 +1,4 @@
-<webui-data data-page-title="Review, Commit, and Sync Your Changes" data-page-subtitle="Tutorial: about 5 minutes" data-page-description="See what changed, choose what goes into a commit, write the message, and sync with your team, including adding an access token."></webui-data>
+<webui-data data-page-title="Review, Commit, and Sync Your Changes" data-page-subtitle="Tutorial: about 5 minutes" data-page-description="See what changed, choose what goes into a commit, link a ticket, write the message, and sync with your team, including adding an access token."></webui-data>
 
 ## Watch it first
 
@@ -18,9 +18,9 @@
 <webui-page-segment elevation="10">
 
 - Add your project to Task Proxy. See [Set up Task Proxy and your first project](/tutorials/first-project).
-- To pull and push, Task Proxy needs a personal access token from your git host, such as GitHub. See step 5.
+- To pull and push, Task Proxy needs a personal access token from your git host, such as GitHub. See step 6.
 
-Open the **Git Controller** from the octopus icon at the bottom of the left navigation.
+Open the **Git Controller** from its icon, the git logo, at the bottom of the left navigation.
 
 </webui-page-segment>
 
@@ -30,15 +30,15 @@ Open the **Git Controller** from the octopus icon at the bottom of the left navi
 
 The top of the Git Controller shows where you are: the remote, the branch you're tracking, and how many commits you are ahead of or behind it. Below that, **Files to Commit** and **Lines Changed** add up what your next commit holds.
 
-Every changed file is listed on the left, marked **Add**, **Modify**, or **Delete**, with its size after its folder, and how much it grew or shrank since the last commit, so a file that suddenly got large stands out. Click a file to see its changes on the right, with the old version beside the new one. Use the up and down arrow keys to move through the list. Check **Show Full File** to see the whole file rather than only the changed parts.
+Every changed file is listed on the left, marked **Add**, **Modify**, or **Delete**, with its size after its folder, and how much it grew or shrank since the last commit, so a file that suddenly got large stands out. Click a file to see its changes on the right, with the old version beside the new one. Use the up and down arrow keys to move through the list. Check **Show Full File** to see the whole file rather than only the changed parts, and click **Open in Files** to edit it in [Files](/tutorials/files).
 
 Lots of files? Type part of a path in **Filter files** to narrow the list.
 
-A project with more than one repository has a **Repo** dropdown to choose between them. Each repo in it shows its changed files, the commits it is behind and ahead, and the result of CI for its last push, which keeps updating while a run is going.
+A project with more than one repository has a **Repo** dropdown to choose between them. Each repo in it shows its changed files, the commits it is behind and ahead, and the result of CI for its last push, which keeps updating while a run is going. CI results come from GitHub Actions, GitLab CI/CD, and Azure Pipelines. **Refresh**, at the right of that row, reads the changes again.
 
 <webui-loop-video src="/video/loops/git-repos.mp4" poster="/video/loops/git-repos.webp" alt="The Git Controller's Repo dropdown, with each repo's CI result, changed files, and commits behind and ahead"></webui-loop-video>
 
-For markdown, HTML, and SVG files, **Raw** and **Preview** above the changes switch between the changes as written and the file drawn as it will look. The preview runs nothing from the file.
+For markdown, HTML, SVG, and Web UI icon files, **Raw** and **Preview** above the changes switch between the changes as written and the file drawn as it will look. The preview runs nothing from the file.
 
 <webui-loop-video src="/video/loops/git-changes.mp4" poster="/video/loops/git-changes.webp" alt="The Git Controller showing four changed files, and the changes to cart.js side by side"></webui-loop-video>
 
@@ -57,7 +57,9 @@ Each file starts as **Include**. Change it to:
 
 **Toggle All** includes or excludes every file in the list, and leaves ignored files alone.
 
-To throw away your changes to one file, click its trash can. **Revert All** at the top throws away every uncommitted change, so use it with care.
+To throw away your changes to one file, click **Revert** at the end of its row, or **Delete** for a new file. Both ask first. **Revert All** at the top throws away every uncommitted change, so use it with care. It keeps the files you always leave out of commits, and any other repositories inside this one.
+
+To change what git leaves out for good, open the **Ignore** tab. It edits the repository's `.gitignore` files, makes a new one with **New .gitignore**, and **Check a path** tells you whether git ignores a file or folder.
 
 </webui-page-segment>
 
@@ -69,7 +71,7 @@ Type a **Commit Message** and click **Commit**.
 
 With AI set up, **Write with AI** under the message drafts it from the files you included, and a **Review** tab beside **Commit** reviews your changes before you commit them. See [Write with AI](/tutorials/ai).
 
-To check your work first, choose a script under **Run Before Commit**, such as your tests. It runs in the Terminal Manager each time you commit, and the commit goes ahead only if the script succeeds.
+To check your work first, choose a script under **Run Before Commit**, such as your tests. It runs in **Terminals** each time you commit, and the commit goes ahead only if the script succeeds.
 
 Task Proxy remembers the message for each project and repository until the commit succeeds. You can switch projects, or close the app, without losing what you wrote.
 
@@ -81,7 +83,32 @@ Turn on **Queue** to line commits up instead of starting them at once. Each queu
 
 </webui-page-segment>
 
-## 4. Sync with your team
+## 4. Link a ticket and time your work
+
+<webui-page-segment elevation="10">
+
+With a ticket plugin set up in the project, such as Jira, GitHub, GitLab, Azure DevOps, or TeamDynamix, **Tickets** beside the commit message lists your open tickets, with a search.
+
+1. Click **Tickets** and choose the ticket you worked on. Its key goes into the message, which is how the service links the commit, and shows as a chip beside **Tickets**. The chip's remove button leaves it out again.
+2. When the plugin can move the ticket on, such as a Jira transition, choose where it goes under **Once pushed, move … to**. **Leave It** keeps it where it is.
+3. Commit with **Sync after commit** on. Once the commit is pushed, the ticket gets a note with the commit's id, link, and message.
+
+By default the key goes at the start of the message. If your team writes it elsewhere, set **Name tickets** to **At the End** of the first line, a **Trailer Line** such as `Refs: PROJ-12`, or a **Template** such as `[{ref}] {message}`, and click **Save Format**. It's saved in the project's `.taskproxy/tickets.json`, so the whole team commits the same way.
+
+<webui-loop-video src="/video/loops/commit-ticket.mp4" poster="/video/loops/commit-ticket.webp" alt="A commit message typed, a TeamDynamix ticket chosen from Tickets, set to move to Resolved once pushed, its timer started, and the commit made and synced"></webui-loop-video>
+
+**Track your time** on a ticket with the clock beside it in the list. The timer shows in the header with the ticket's key: click it to pause or go on.
+
+- Its stop button asks for the minutes and what was done. **Log Time** logs it to the ticket, **Keep for Later** keeps it with the day's entries, **Discard** drops it, and **Keep Timing** goes back. **Lower the remaining estimate** takes the time off the ticket's estimate.
+- **Entries** in the header lists the time kept for later, to edit, remove, or send together. It also shows this week's time per ticket and day, with **Copy the Week** for your timesheet.
+- Away from the computer for 10 minutes, the timer pauses from when you left, and asks when you're back whether to **Count It** or **Leave It Out**.
+- A ticket you choose or time is linked to the branch you're on. With **Move the timer with the branch** on, checking out another ticket's branch moves the timer to that ticket.
+
+To set up a ticket plugin, see [Add a plugin](/tutorials/plugins).
+
+</webui-page-segment>
+
+## 5. Sync with your team
 
 <webui-page-segment elevation="10">
 
@@ -98,18 +125,49 @@ The other buttons give you finer control:
 
 </webui-page-segment>
 
-## 5. Add your access token
+## 6. Add your access token
 
 <webui-page-segment elevation="10">
 
 Pull and push need a personal access token. Task Proxy asks for one the first time it needs it, or you can set it in advance on the **Auth** tab:
 
-- **Project Level** uses the token for this project only.
-- **Global Level** uses it for every project.
 
-The token is encrypted and stays on your computer. It's never shown to pages or page scripts.
+1. Paste the token and click **Save Token**.
+2. Under **Scope**, choose **Project Level** to use it for this project only, or **Global Level** for every project.
+3. If your repository isn't on GitHub, set **Server** to the server the token is for, such as `gitlab.example.com`.
+
+The token is encrypted and stays on your computer. It's only ever sent to the server it's for, over https, and it's never shown to pages or page scripts. **Delete Token** removes it.
 
 <webui-loop-video src="/video/loops/git-auth.mp4" poster="/video/loops/git-auth.webp" alt="The Auth tab of the Git Controller, for entering a personal access token at project or global level"></webui-loop-video>
+
+</webui-page-segment>
+
+## Shrink a repository that grew too large
+
+<webui-page-segment elevation="10">
+
+A large file committed once stays in a repository's history, even after it's deleted. The **Maintenance** tab lists every file in the history, largest first, with how many versions it has, their size together, and whether it was deleted since.
+
+| Button | What it does |
+|:---|:---|
+| **Remove from History** | Takes the files you tick out of every commit of every local branch and tag, as if they were never added. They stay on disk, untracked, so add them to `.gitignore` |
+| **Start History Again** | Makes the branch you're on a single commit holding its files as they are now |
+| **Compact Repository** | Lets go of what no branch or tag refers to any more, so the folder shrinks. It needs git installed |
+| **Force Push** | Sends every local branch and tag over origin's |
+
+Each one asks first, and needs every change committed. These rewrite history: after a **Force Push**, everyone else working on the repository must clone it again, or reset to it. Until you compact, what each branch was is noted in `.git/taskproxy-rewrite.log`, so it can be put back.
+
+<webui-loop-video src="/video/loops/git-maintenance.mp4" poster="/video/loops/git-maintenance.webp" alt="The Git Controller's Maintenance tab listing a large deleted video in the history, ticked, with Remove from History asking before it rewrites anything"></webui-loop-video>
+
+</webui-page-segment>
+
+## Do it in many repositories at once
+
+<webui-page-segment elevation="10">
+
+**Git Across Repos**, at the right of the Git Controller's title, pulls, pushes, checks out a branch, commits, opens pull requests, or runs a script in many of your projects at once. See [Work across many repositories](/tutorials/git-across-repos).
+
+**Open in GitKraken** and **Open in VS Code** beside it open the repository or the project there, when they're installed.
 
 </webui-page-segment>
 

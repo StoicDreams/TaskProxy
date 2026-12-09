@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Get a Computer Ready for a Project: Tutorial: about 5 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="List what a project needs on a computer, see what's missing at a glance, and install it with one click from the Setup page.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Get a Computer Ready for a Project: Tutorial: about 5 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/setup">
+	<meta property="og:description" content="List what a project needs on a computer, see what's missing at a glance, and install it with one click from the Setup page.">
+
+	<meta name="twitter:title" content="Get a Computer Ready for a Project: Tutorial: about 5 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/setup">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="List what a project needs on a computer, see what's missing at a glance, and install it with one click from the Setup page.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/setup" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="6cb80561a8">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What Setup is for</h2>
+
+<p>A new teammate clones the project, runs the build, and finds out one error at a time that they need a newer Node.js, Docker, a <code>.env</code> file, and port 5432 free. <strong>Setup</strong> lists everything the project needs on a computer, checks this one, and installs what's missing.</p>
+<p>Open a project and click <strong>Setup</strong> among the project's screens at the bottom of the navigation.</p>
+<ul>
+<li>Each requirement shows as <strong>Ready</strong>, <strong>Missing</strong>, or <strong>Wrong version</strong>, with what it needs and what was found.</li>
+<li>Above them, a count says how many are ready on this computer, with <strong>Check Again</strong> and <strong>Install All</strong> at the right.</li>
+<li>Task Proxy also checks when a project opens, and says in an alert what this computer is missing.</li>
+</ul>
+<p>The list is kept in the project's <code>.taskproxy/setup.json</code> and committed with it, so everyone working on the project gets the same list.</p>
+
+<h2>1. List what the project needs</h2>
+
+<p>With nothing listed yet, the page explains requirements and offers <strong>Add Requirement</strong>.</p>
+<ol>
+<li>Click <strong>Add Requirement</strong>, at the top right.</li>
+<li>Under <strong>What the project needs</strong>, choose what kind of thing it is.</li>
+<li>Fill in the choices it shows, then click <strong>Save Requirement</strong>, at the dialog's right.</li>
+</ol>
+<table><thead><tr><th style="text-align: left">Choice</th><th style="text-align: left">What it checks</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>A tool Task Proxy knows</strong></td><td style="text-align: left">A tool chosen from Task Proxy's list: .NET, Node.js, PowerShell, Git, Docker, Python, Rust, or Go, with the oldest and newest versions the project takes, both optional</td></tr>
+<tr><td style="text-align: left"><strong>Another program</strong></td><td style="text-align: left">Any other program, by its name, its command, and the arguments that print its version</td></tr>
+<tr><td style="text-align: left"><strong>A variable with a value</strong></td><td style="text-align: left">One of the project's or global variables, which must have a value</td></tr>
+<tr><td style="text-align: left"><strong>A file</strong></td><td style="text-align: left">A file found in the project's folders, or typed by its path when it's made later, such as <code>.env</code></td></tr>
+<tr><td style="text-align: left"><strong>A free port</strong></td><td style="text-align: left">A port nothing else is using, chosen from those development servers use, or typed</td></tr>
+</tbody></table>
+<p><strong>Edit</strong> on a requirement opens the same dialog. <strong>Delete Requirement</strong>, at its left, asks first, and only changes the project's list: nothing on your computer changes.</p>
+
+<h2>2. Name the scripts that need it</h2>
+
+<p>Under <strong>Scripts that need it</strong>, find the project's <code>.ps1</code> files that won't work without this requirement. Each shows as a chip.</p>
+<p>When one of those scripts starts on a computer that's missing the requirement, its terminal says so first, in yellow, and so do the alerts, wherever the script was run from. A teammate learns what's wrong before the script fails halfway through.</p>
+
+<h2>3. Install what's missing</h2>
+
+<p>A tool that's missing or too old has a button for it:</p>
+<ul>
+<li><strong>Install …</strong> or <strong>Update …</strong> runs its install step in Terminals. Rest the pointer on it to see the command it runs. On Linux, the step uses your distribution's package manager (apt, dnf, or pacman) where Task Proxy knows the package.</li>
+<li><strong>Open … Install Page</strong> opens the tool's download page in your browser, where the install step is a web page.</li>
+</ul>
+<p><strong>Install All</strong> queues every install step at once. Each requirement is checked again once its install ends, and <strong>Check Again</strong> checks everything now.</p>
+<p>Task Proxy's own tools come with their checks and install steps. A check or install step the project wrote itself runs only once you trust the project, since it comes from the project's files.</p>
+<h2>4. Let AI build the list</h2>
+
+<p>A project often says what it needs already, in its <code>package.json</code>, <code>.nvmrc</code>, <code>Cargo.toml</code>, <code>global.json</code>, <code>pyproject.toml</code>, <code>go.mod</code>, compose files, CI workflows, scripts, and README. AI can read them and propose the list.</p>
+<ol>
+<li>In Settings' <strong>AI</strong> tab, under <strong>Use AI For</strong>, turn on <strong>Setup</strong>, and trust the project, since its files are sent to your AI provider.</li>
+<li>On the Setup page, open <strong>Tools</strong>, then its <strong>AI Guide</strong> tab, and choose <strong>Build the requirements from the project</strong>.</li>
+<li>The <strong>Update Setup with AI</strong> dialog lists each new or changed requirement, checked, with why and from which file. Requirements listed now that AI didn't find are offered for removal, unchecked.</li>
+<li>Uncheck anything you don't want, then click <strong>Apply</strong>. <strong>Cancel</strong> leaves everything as it was.</li>
+</ol>
+<p>Secret values are masked before anything is sent. AI sets a version only where a file states it.</p>
+
+<h2>Where it's kept</h2>
+
+<p><strong>Open setup.json</strong>, at the top right, opens the list in Files once it exists, if you'd rather edit it by hand. A tool Task Proxy knows needs only its name and versions:</p>
+<pre><code class="language-json">{ "tool": "node", "min": "22" }
+</code></pre>
+<p>Other needs are as short: <code>{ "variable": "API_TOKEN" }</code>, <code>{ "file": ".env" }</code>, and <code>{ "port": 5432 }</code>. Commit <code>setup.json</code> with the project, and the next person to clone it sees exactly what to install.</p>
+
+
+<p>Continue to Keep dependencies up to date</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Get a Computer Ready for a Project</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 5 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

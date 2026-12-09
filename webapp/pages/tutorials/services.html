@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Start Everything Your Project Runs: Tutorial: about 5 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="List the API, web app, worker, and database a project runs, then start, watch, and stop them together, each once those it waits for are healthy.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Start Everything Your Project Runs: Tutorial: about 5 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/services">
+	<meta property="og:description" content="List the API, web app, worker, and database a project runs, then start, watch, and stop them together, each once those it waits for are healthy.">
+
+	<meta name="twitter:title" content="Start Everything Your Project Runs: Tutorial: about 5 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/services">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="List the API, web app, worker, and database a project runs, then start, watch, and stop them together, each once those it waits for are healthy.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/services" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="0fb96c93bd">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What Services is for</h2>
+
+<p>Most projects need a few things running while you work: an API, a web app, a worker, a database. <strong>Services</strong> starts them together, in the right order, watches that each stays healthy, and stops them together when you're done.</p>
+<p>Click <strong>Services</strong> among the project's screens at the bottom of the navigation. With none listed yet, the page says what services are, with <strong>Add Service</strong>.</p>
+<p>Services are saved in the project's <code>.taskproxy/services.json</code>, committed with the project, so the whole team starts the same things the same way. <strong>Open services.json</strong>, at the top right, opens the file in Files once it exists.</p>
+
+<h2>1. Add a service</h2>
+
+<ol>
+<li>Click <strong>Add Service</strong> at the top right.</li>
+<li>Under <strong>What starts it</strong>, choose <strong>A script of the project</strong>, one of its <code>.ps1</code> files, or <strong>A command</strong>, such as <code>npm run dev</code> or <code>docker compose up db</code>. It runs in PowerShell in the project's folder.</li>
+<li>Under <strong>Port it listens on</strong>, choose none, one of the ports development servers use most (3000, 5173, 8080 and the like), or <strong>Another port</strong>.</li>
+<li>Under <strong>Healthy when</strong>, choose how Task Proxy knows it's ready:</li>
+</ol>
+<table><thead><tr><th style="text-align: left">Choice</th><th style="text-align: left">Healthy once</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Running (or its port opening)</strong></td><td style="text-align: left">It's running, or the port it listens on opens</td></tr>
+<tr><td style="text-align: left"><strong>An address answers</strong></td><td style="text-align: left">An address, such as <code>http://localhost:5173/</code>, answers</td></tr>
+<tr><td style="text-align: left"><strong>A line in its output</strong></td><td style="text-align: left">It prints a line, such as <code>Listening on</code></td></tr>
+<tr><td style="text-align: left"><strong>Another port opens</strong></td><td style="text-align: left">Some other port opens</td></tr>
+</tbody></table>
+<ol start="5">
+<li>Under <strong>Waits for</strong>, choose <strong>After …</strong> for each service that must be healthy first, such as the database before the API.</li>
+<li>Turn on <strong>Start it again when it stops on its own</strong> to restart it if it stops, up to three times a minute.</li>
+<li>Click <strong>Save Service</strong>.</li>
+</ol>
+
+<h2>2. Use the services your compose file already has</h2>
+
+<p>When the project's folder has a <code>compose.yaml</code> (or <code>docker-compose.yml</code>), its services are listed too, with nothing to set up. Each starts with <code>docker compose up</code> and its name, after those it <code>depends_on</code>, and is healthy once the first port it publishes opens.</p>
+<p>They belong to the compose file, so they have no <strong>Edit</strong>. To leave them out, add <code>"compose": false</code> beside <code>"services"</code> in <code>services.json</code>.</p>
+
+<h2>3. Start, watch, and stop them</h2>
+
+<p>Click <strong>Start All</strong> to start every service, each once those it waits for are healthy, and <strong>Stop All</strong> to stop them. Each service also has its own <strong>Start</strong> and <strong>Stop</strong> button, named for it, such as <strong>Start Web</strong>.</p>
+<p>Each shows its state:</p>
+<table><thead><tr><th style="text-align: left">State</th><th style="text-align: left">Means</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Starting</strong></td><td style="text-align: left">Started, and waiting for its health check to answer</td></tr>
+<tr><td style="text-align: left"><strong>Healthy</strong></td><td style="text-align: left">Its health check answered</td></tr>
+<tr><td style="text-align: left"><strong>Failing</strong></td><td style="text-align: left">Its check stopped answering, its port is taken (with what holds it), or it stopped on its own</td></tr>
+<tr><td style="text-align: left"><strong>Stopped</strong></td><td style="text-align: left">Stopped</td></tr>
+</tbody></table>
+<p>How many are healthy shows above them, and failing services are added to the count on the <strong>Tools</strong> button, whichever screen you're on.</p>
+<p>Click a service's <strong>Show … Output</strong> button, such as <strong>Show Web's Output</strong>, to open its terminal in <strong>Terminals</strong>. Lines that read as errors, such as <code>ERROR</code>, <code>fatal</code>, an exception, or <code>failed</code>, are marked in red so they stand out.</p>
+<h2>4. Start them when the project opens</h2>
+
+<p>Turn on <strong>Start them when this project opens</strong> to start every service whenever you open the project, and stop them when you open another. It's kept on this computer only, so it doesn't change anyone else's.</p>
+<p>Services run only once the project is trusted, as its scripts do. In a protected environment, Task Proxy asks before they start.</p>
+
+<h2>5. Let AI find them</h2>
+
+<p>Open <strong>Tools</strong>, choose the <strong>AI Guide</strong> tab while on Services, and choose <strong>Suggest the project's services</strong>. AI reads the project's compose file, <code>package.json</code> scripts, scripts, and config with ports, and proposes services with what starts them, their port, health check, and order, each saying why. Only those you leave checked are saved, when you click <strong>Apply</strong>.</p>
+
+
+<p>Continue to Query your databases from a page</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Start Everything Your Project Runs</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 5 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

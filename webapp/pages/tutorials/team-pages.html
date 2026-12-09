@@ -17,7 +17,7 @@
 			gtag('config', 'G-SV0Z2J11TB');
 		}
 	</script>
-	<title>Build a Page for Your Team: Tutorial: about 10 minutes</title>
+	<title>Build a Page for Your Team: Tutorial: about 15 minutes</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
@@ -53,17 +53,17 @@
 	<meta name="theme-color" content="#FF2E46" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="Add a page to the navigation, write it in markdown, attach runnable scripts, and share it with your team through the repository.">
+	<meta name="description" content="Add a page to the navigation, write it in markdown, add scripts, inputs, and requests that run, and share it with your team.">
 
 	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
-	<meta property="og:title" content="Build a Page for Your Team: Tutorial: about 10 minutes">
+	<meta property="og:title" content="Build a Page for Your Team: Tutorial: about 15 minutes">
 	<meta property="og:url" content="https://www.taskproxy.com/tutorials/team-pages">
-	<meta property="og:description" content="Add a page to the navigation, write it in markdown, attach runnable scripts, and share it with your team through the repository.">
+	<meta property="og:description" content="Add a page to the navigation, write it in markdown, add scripts, inputs, and requests that run, and share it with your team.">
 
-	<meta name="twitter:title" content="Build a Page for Your Team: Tutorial: about 10 minutes">
+	<meta name="twitter:title" content="Build a Page for Your Team: Tutorial: about 15 minutes">
 	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/team-pages">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="Add a page to the navigation, write it in markdown, attach runnable scripts, and share it with your team through the repository.">
+	<meta name="twitter:description" content="Add a page to the navigation, write it in markdown, add scripts, inputs, and requests that run, and share it with your team.">
 	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
 	<link rel="canonical" href="https://www.taskproxy.com/tutorials/team-pages" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="9939614bc6">
+	<meta name="webui-prerender" content="e29fc60781">
 </head>
 
 <body>
@@ -116,36 +116,45 @@ Your browser can't play this video. The steps below cover the same thing.
 </ul>
 <h2>1. Add the page to the navigation</h2>
 
-<p>The quickest way: click the <strong>New Page</strong> button (the plus) at the bottom of the left navigation, or right-click a page or folder there and choose <strong>New Page After</strong> or <strong>New Page in Folder</strong>. Type its name, and click <strong>Make Page</strong>. The new page opens with a segment ready to type in.</p>
+<p>The quickest way: right-click a page or folder in the left navigation and choose <strong>New Page After</strong> or <strong>New Page in Folder</strong>, or choose <strong>New Page</strong> from the <strong>Page</strong> menu at the top of a page. Type its name, and click <strong>Make Page</strong>. The new page opens with a segment ready to type in.</p>
 <p>The same right-click menu, and the <strong>Page</strong> menu at the top of a page, rename a page, move it up or down, or delete it. A deleted page's file goes to your system's trash, where you can restore it.</p>
 <p>To arrange many pages at once:</p>
 <ol>
-<li>Open the <strong>Navigation Manager</strong> from the compass icon at the bottom of the left navigation.</li>
+<li>Open the <strong>Navigation Manager</strong> from its icon at the bottom of the left navigation, or choose <strong>Manage Navigation</strong> from a page's <strong>Page</strong> menu.</li>
 <li>Click <strong>Add Page</strong>, or <strong>Add Folder</strong> to group pages together.</li>
-<li>Type a <strong>Name</strong>, and pick an icon from <strong>Icon Search</strong>.</li>
-<li>Drag items to reorder them, or to move a page into a folder.</li>
-<li>Click <strong>Save</strong>. <strong>Cancel</strong> throws away your changes.</li>
+<li>Type a <strong>Name</strong>, and pick an icon by searching the icons below it.</li>
+<li>Drag items to reorder them, or to move a page into a folder. Dashed boxes show where an item can land.</li>
+<li>Click <strong>Save</strong>, or press <strong>Ctrl+S</strong>. <strong>Revert</strong> undoes every change since you last saved.</li>
 </ol>
 <h2>2. Write the page</h2>
 
 <p>Open the new page from the left navigation.</p>
 <ol>
-<li>Click the header at the top to give the page a title and subtitle.</li>
+<li>Click the page title at the top of the window to give the page a title and subtitle.</li>
 <li>Click <strong>Add</strong> to add a segment. Each segment is a heading, a block of text, or a line.</li>
-<li>Click a segment's edit button to open its editor. Pick its type from the row at the top: <strong>segment</strong> for text, <strong>h1</strong> to <strong>h6</strong> for headings, or <strong>line break</strong>. Type its content in markdown, and click the edit button again to close it.</li>
-<li>Use the editor's buttons to <strong>Move Up</strong>, <strong>Move Down</strong>, <strong>Add Below</strong>, <strong>Duplicate</strong>, <strong>Split</strong> at the caret, <strong>Merge Down</strong>, or <strong>Delete</strong> a segment. <strong>Undo Delete</strong> puts a deleted segment back. You can also drag a segment by its edit button, or right-click the edit button for the same choices.</li>
+<li>Click a segment's pencil to open its editor. Pick its type from the row at the top: <strong>segment</strong> for text, <strong>h1</strong> to <strong>h6</strong> for headings, or <strong>line break</strong>. Type its content in markdown, and see the result beside it as you type. Click the pencil again to close it.</li>
+<li>Use the editor's buttons to <strong>Move Up</strong>, <strong>Move Down</strong>, <strong>Add Below</strong>, <strong>Duplicate</strong>, <strong>Split</strong> at the caret, <strong>Merge Down</strong>, or <strong>Delete</strong> a segment. <strong>Undo Delete</strong> puts a deleted segment back. You can also drag a segment by its pencil, or right-click the pencil for the same choices.</li>
 <li>Press <strong>Ctrl+S</strong> (<strong>Cmd+S</strong> on a Mac), or click <strong>Save</strong>.</li>
 </ol>
+<p>Changes you haven't saved are kept until you save or revert them, even when you leave the page or close Task Proxy. The arrow under a segment's pencil puts that segment back as saved, and <strong>Revert</strong> beside <strong>Save</strong> discards every change to the page. Following a link away from a page with changes asks whether to save them first.</p>
 <p>A few shortcuts:</p>
 <ul>
 <li><strong>Write with AI</strong> in a segment's editor drafts it from what you describe, for you to read and change. See <a href="/tutorials/ai">Write with AI</a>.</li>
-<li><strong>Import</strong> at the top of the page brings in one of the project's markdown files, before or after what is there. To turn a whole folder of docs into pages, see <a href="/tutorials/docs">Edit your project's docs</a>.</li>
-<li>Images and videos from the project show by their address relative to the page's file in <code>.taskproxy/pages</code>, such as <code>![Setup](../../docs/images/setup.png)</code>, as they would beside the file in your repository. Right-clicking an image offers <strong>Copy image</strong>.</li>
-<li><strong>Paste a screenshot</strong> into a segment's editor with Ctrl+V, or <strong>drop pictures and videos</strong> onto a segment from your file manager. Task Proxy copies them into the project's <code>.taskproxy/media</code> folder, so they're committed with the page, and adds them to the segment. Pictures show in the page, and videos in VP8, VP9 or AV1 (as WebM, MP4, MOV or Matroska files) play right in it.</li>
+<li><strong>Import</strong> at the top of the page brings in a <strong>Markdown File</strong> of the project, before or after what is there, or an <strong>API Description</strong>, one of the project's OpenAPI or Swagger files, as a segment with a request for each operation (see step 5). To turn a whole folder of docs into pages, see <a href="/tutorials/docs">Edit your project's docs</a>.</li>
 </ul>
-<h2>3. Add scripts</h2>
+<h2>3. Add pictures and videos</h2>
 
-<p>A fenced code block marked <code>pwsh</code>, <code>powershell</code>, or <code>ps1</code> becomes a script with a run button:</p>
+<ul>
+<li><strong>Paste a screenshot</strong> into a segment's editor with <strong>Ctrl+V</strong>, or <strong>drop pictures and videos</strong> onto a segment from your file manager. Task Proxy copies them into the project's <code>.taskproxy/media</code> folder, so they're committed with the page, and adds them to the segment.</li>
+<li>Pictures and videos already in the project show by their address from the page's file in <code>.taskproxy/pages</code>, such as <code>![Setup](../../docs/images/setup.png)</code>, as they would beside the file in your repository.</li>
+<li>A picture or video on a line of its own shows in the page. Click a picture to open it larger, or right-click it to copy it. Videos play right in the page, with their sound: WebM, MP4, MOV, and Matroska files in VP8, VP9, AV1, H.264, or HEVC. H.264 and HEVC use your computer's own decoders, so on Linux they need FFmpeg installed.</li>
+<li>Pictures and videos on lines next to each other, with no blank line between them, show as a <strong>gallery</strong> of thumbnails.</li>
+<li>Set a picture's largest width, or the picture a video shows until it plays, after its address: <code>![Chart](chart.png "width: 960")</code> or <code>![Demo](demo.mp4 "poster: demo.jpg")</code>.</li>
+<li><strong>From the web:</strong> <code>![Name](https://...)</code> on a line of its own shows a picture or plays a video from a web address. Loading one tells its server your computer's address, so in a project you haven't trusted it waits, with <strong>Load from the Web</strong>. <strong>Show Web Pictures</strong> and <strong>Hide Web Pictures</strong>, in the <strong>Page</strong> menu, turn it on or off for the project.</li>
+</ul>
+<h2>4. Add scripts</h2>
+
+<p>A fenced code block marked <code>pwsh</code>, <code>powershell</code>, <code>ps1</code>, or <code>ps</code> becomes a script with a run button:</p>
 <pre><code class="language-markdown">Drops and reseeds the local database. Your data is lost.
 
 ```pwsh
@@ -153,14 +162,75 @@ $databaseName = 'acme_dev'
 npm run db:reset -- --database $databaseName
 ```
 </code></pre>
+<p>Give the block a title after a colon on its opening line, such as <code>pwsh:Reset the database</code>, and its run button and its terminal are named by the title. Any code block can have a title, and every code block has a copy button. Without one, the line just above the block names them.</p>
 <p>If a variable called <strong>databaseName</strong> is set, Task Proxy puts its value into the script in place of <code>'acme_dev'</code> when it runs. Each teammate can then use their own value without editing the page. See <a href="/tutorials/variables-and-environments">Use variables, secrets, and environments</a>.</p>
 <p>You can also show a variable's value in the page text. Write its name in capitals inside braces, so a variable named <code>api_url</code> shows as <code>{API_URL}</code>.</p>
 
-<h2>4. Run a step</h2>
+<h2>5. Ask for values, call APIs, and reuse steps</h2>
 
-<p>Click the run button on a script. The first time you run a script from a project, Task Proxy shows you the script, with long values masked, and asks whether you trust the project. Scripts can do anything your user account can, so only trust projects you know.</p>
-<p>The script runs in the Terminal Manager, which opens to show its output.</p>
-<h2>5. Share it</h2>
+<p>A few special code blocks make a page do more. They work in your project's pages.</p>
+<p><strong>Ask for a value.</strong> A <code>taskproxy-input</code> block shows an input that sets a page variable, so a page reads as steps: fill this in, then run that. Here, what you type replaces the default in <code>$Version = '1.0.0'</code> in the page's scripts. <code>kind</code> can be <code>text</code>, <code>message</code> for several lines, <code>choice</code> with <code>options: a, b, c</code>, or <code>file</code> with <code>filter: *.ps1</code> to choose one of the project's files.</p>
+<pre><code class="language-markdown">```taskproxy-input
+variable: Version
+label: Version
+kind: text
+```
+</code></pre>
+<p><strong>Call an API.</strong> A <code>taskproxy-request</code> block holds the method and address, then a header on each line, then a blank line and the body. <code>Task Proxy</code> is filled from your variables, so the active environment picks Dev or Prod. <strong>Send Request</strong> sends it from your computer and shows the answer under it: its status, time, size, headers, and body, with JSON as a tree that folds (<strong>Tree</strong>, or <strong>Raw</strong> as it came). An <code>@save</code> line keeps a value from the answer as a page variable, for the next request or script. You can also paste a <code>curl</code> command as the block, and <strong>Copy as curl</strong> and <strong>Copy as PowerShell</strong> copy it back out, with secrets hidden. Requests are only sent in a project you trust.</p>
+<pre><code class="language-markdown">```taskproxy-request:Sign in
+@save TOKEN = data.token
+POST {API_URL}/login
+Content-Type: application/json
+
+{ "user": "{USER}" }
+```
+</code></pre>
+<p><strong>Reuse steps.</strong> A <code>taskproxy-include</code> block shows a markdown file in its place, so steps you share between pages are written once: a file of the project, by its address from the page's file, or one of Web UI's documents at <code>https://cdn.myfi.ws/d/</code>.</p>
+<pre><code class="language-markdown">```taskproxy-include
+src: ../../docs/steps.md
+```
+</code></pre>
+<p><strong>Show steps per computer.</strong> Tabs show parts of a segment one at a time. A tab with <code>(os: windows)</code>, <code>(os: macos)</code>, or <code>(os: linux)</code> after its name opens on that kind of computer, and the tab you choose is kept for the page.</p>
+<pre><code class="language-markdown">&lt;!-- tabs --&gt;
+&lt;!-- tab: Windows (os: windows) --&gt;
+Install with winget.
+&lt;!-- tab: Linux (os: linux) --&gt;
+Install with your package manager.
+&lt;!-- /tabs --&gt;
+</code></pre>
+<p><strong>Call out what matters.</strong> A quote whose first line is <code>[!NOTE]</code>, <code>[!TIP]</code>, <code>[!IMPORTANT]</code>, <code>[!WARNING]</code>, or <code>[!CAUTION]</code> shows as a callout, the way GitHub shows them, in pages and in Files' preview.</p>
+<pre><code class="language-markdown">&gt; [!WARNING]
+&gt; Pushing to main releases.
+</code></pre>
+<p>Pages can also arrange content in splits, columns, cards, and sections that open when clicked. The <strong>Help</strong> bubble on any page has a guide to everything a page can show, with examples to copy.</p>
+
+<h2>6. Run a step</h2>
+
+<p>Click the run button on a script. The first time you run a script from a project, Task Proxy shows you the script, with long values masked, and asks whether you trust the project, with <strong>Trust Project &amp; Run</strong>. Scripts can do anything your user account can, so only trust projects you know.</p>
+<p>The script runs in the <strong>Terminals</strong> tab of <strong>Tools</strong>, which opens to show its output.</p>
+<h2>7. Open pages side by side</h2>
+
+<p>Drag a page, or a screen such as Files or the Git Controller, from the left navigation onto the page area. Dropped near a pane's edge, it opens in a new pane on that side. Dropped in a pane's middle, it opens in a new tab there. A page's right-click menu in the navigation also has <strong>Open in a New Tab</strong> and <strong>Open to the Side</strong>.</p>
+<ul>
+<li>The pane you last clicked has focus, and links in the navigation, <strong>Search</strong>, <strong>Help</strong>, and <strong>Ctrl+S</strong> go with it.</li>
+<li>Drag the line between panes to size them, or click <strong>Even Out Panes</strong> in the header to make them even.</li>
+<li>Right-click a tab for <strong>Close</strong>, <strong>Close Others</strong>, <strong>Split Right</strong>, and <strong>Split Down</strong>.</li>
+<li>Your panes and tabs come back the next time you open the project on this computer.</li>
+</ul>
+
+<h2>8. Export it</h2>
+
+<p>To send a page to someone who doesn't use Task Proxy, choose <strong>Export</strong> at the top of the page, then save or copy it as:</p>
+<table><thead><tr><th style="text-align: left">Format</th><th style="text-align: left">Gives you</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>PDF</strong></td><td style="text-align: left">A document to print or send. Copied, it pastes as a file</td></tr>
+<tr><td style="text-align: left"><strong>HTML</strong></td><td style="text-align: left">A web page that opens in any browser. Copied, it pastes formatted</td></tr>
+<tr><td style="text-align: left"><strong>Markdown</strong></td><td style="text-align: left">Markdown any editor reads, without Task Proxy's components</td></tr>
+<tr><td style="text-align: left"><strong>Web UI Markdown</strong></td><td style="text-align: left">The page's own file as it is saved, for another project or a Web UI site</td></tr>
+<tr><td style="text-align: left"><strong>Plain Text</strong></td><td style="text-align: left">Just the text, for an email or a chat</td></tr>
+</tbody></table>
+<p>Variables are exported as their <code>Task Proxy</code>, never their values.</p>
+
+<h2>9. Share it</h2>
 
 <p>Commit the new files in <code>.taskproxy</code>, the page and <code>Navigation.json</code>, and push. Teammates get the page the next time they pull.</p>
 
@@ -184,7 +254,7 @@ npm run db:reset -- --database $databaseName
 				<webui-icon icon="hamburger"></webui-icon>
 			</button>
 			<h1 data-subscribe="page-title:innerHTML">Build a Page for Your Team</h1>
-			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 10 minutes</h2>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 15 minutes</h2>
 			<webui-flex grow></webui-flex>
 			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
 				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>

@@ -1,10 +1,10 @@
-<webui-data data-page-title="Jira Plugin" data-page-subtitle="Jira Cloud, without the wait" data-page-description="Set up the Jira Cloud plugin to see your issues, change them without opening them, handle comments and mentions, and get notified."></webui-data>
+<webui-data data-page-title="Jira Plugin" data-page-subtitle="Jira Cloud, without the wait" data-page-description="Set up the Jira Cloud plugin to see your issues, change them in place, handle comments, link commits, and log your time."></webui-data>
 
 ## Jira inside Task Proxy
 
 <webui-page-segment elevation="10">
 
-The Jira plugin brings the parts of Jira you use every day into Task Proxy: your issues and your team's, which you can change right in the list, each issue together with the story and epic above it, new issues, and a branch for each issue. It talks to Jira Cloud (`your-team.atlassian.net`) directly, so pages open quickly and show only what you asked for.
+The Jira plugin brings the parts of Jira you use every day into Task Proxy: your issues and your team's, which you can change right in the list, each issue together with the story and epic above it, new issues, a branch for each issue, and issues for your commits and the time you spend. It talks to Jira Cloud (`your-team.atlassian.net`) directly, so pages open quickly and show only what you asked for.
 
 <webui-loop-video src="/video/loops/jira/my-issues.mp4" poster="/video/loops/jira/my-issues.webp" alt="My Issues, listing issues with their status, priority, sprint, and story points"></webui-loop-video>
 
@@ -16,9 +16,9 @@ The Jira plugin brings the parts of Jira you use every day into Task Proxy: your
 
 1. Open **Tools**, the toolbox at the top right, choose its **Plugins** tab, and install **Jira**.
 2. Create an API token on [Atlassian's API tokens page](https://id.atlassian.com/manage-profile/security/api-tokens).
-3. With your project open, open Jira's **Settings for this project** in the same panel, and enter your Jira site, such as `https://your-team.atlassian.net`, the email you sign in with, and the token.
+3. With your project open, open Jira's **Settings for This Project** in the same panel, and enter your Jira site, such as `https://your-team.atlassian.net`, the email you sign in with, and the token.
 
-Jira is set up one project at a time, so each project only reaches the Jira account it was set up with, and Jira's pages only show in projects that have one. A project you have not set up shows no Jira menu at all. To add Jira to another project, open it, then open Jira's **Settings for this project** in the plugins panel, and use the settings you already entered or new ones for that project, such as a client's Jira. The token is saved encrypted on your computer, and only the Jira plugin can read it.
+Jira is set up one project at a time, so each project only reaches the Jira account it was set up with, and Jira's pages only show in projects that have one. A project you have not set up shows no Jira menu at all. To add Jira to another project, open it, then open Jira's **Settings for This Project** in the plugins panel, and use the settings you already entered or new ones for that project, such as a client's Jira. The token is saved encrypted on your computer, and only the Jira plugin can read it.
 
 </webui-page-segment>
 
@@ -44,7 +44,7 @@ Click an issue's key to open it beside the list, in a split you can resize by dr
 
 <webui-page-segment elevation="10">
 
-Status, priority, assignee, sprint, story points, and other fields picked from a list change right in the table. Click the value, then choose a new one. Long text is cut short in the table: point at it to read more, or click it to read all of it, and edit it there when Jira lets you. A description opens formatted, with its screenshots and other images shown small. Point at an image to see it larger, or click it to open it full size. **Show raw** shows the markdown as written.
+Status, priority, assignee, sprint, story points, and other fields picked from a list change right in the table. Click the value, then choose a new one. Time estimates show as hours and minutes, such as `1h 30m`: click one to choose from 15 minutes to 40 hours, or **Other…** to type your own. Long text is cut short in the table: point at it to read more, or click it to read all of it, and edit it there when Jira lets you. A description opens formatted, with its screenshots and other images shown small. Point at an image to see it larger, or click it to open it full size. **Show raw** shows the markdown as written.
 
 <webui-loop-video src="/video/loops/jira/change-in-place.mp4" poster="/video/loops/jira/change-in-place.webp" alt="Changing an issue's status from the My Issues table"></webui-loop-video>
 
@@ -91,6 +91,7 @@ From the issue you can:
 - **Change its fields** where they are. Click a value picked from a list, such as the status or assignee, to choose another, or click a field's name, such as **Description**, to edit it.
 - **Move it** to another status.
 - **Comment**, with markdown for bold, italics, code, lists, and links.
+- **Start Timer**, to time your work on it in Task Proxy's header.
 - **Create branch**, named after the issue, such as `ATL-142-show-ci-status-on-the-dashboard`. Change the name in the box first if you need to.
 - **Open in Jira**, for anything else.
 
@@ -148,13 +149,25 @@ When your branch name has an issue key in it, such as `ATL-142-…` or `feature/
 
 </webui-page-segment>
 
+## Commits and time
+
+<webui-page-segment elevation="10">
+
+In the **Git Controller**, **Tickets** beside the commit message lists your open issues. Choose one and its key goes in the message, so Jira links the commit to it. Once the commit is pushed with **Sync after commit** on, the issue gets a comment with the commit's id, link and message, and, if you chose a transition under **Once pushed, move … to**, it moves there.
+
+Time from the header's timer, started from the issue list in the Git Controller or with **Start Timer** on an issue, is logged as a worklog on the issue, with what you say you did as its comment. **Lower the remaining estimate** takes the time off the issue's remaining estimate, or turn it off to leave the estimate as it is. [Tickets for your commits](/plugins) covers the timer and its entries.
+
+<webui-loop-video src="/video/loops/jira/start-timer.mp4" poster="/video/loops/jira/start-timer.webp" alt="Start Timer on Jira issue ATL-142 in Task Proxy, the header's timer running, then stopped and 25 minutes logged with the remaining estimate lowered"></webui-loop-video>
+
+</webui-page-segment>
+
 ## What it can reach
 
 <webui-page-segment elevation="10">
 
 - **Websites:** only `*.atlassian.net`, over HTTPS.
 - **Settings:** your Jira site, email, and API token.
-- **Git:** reading the current branch, and creating a branch when you click **Create branch**.
+- **Git:** reading the current branch, and creating a branch when you click **Create branch**. Commits are linked through the Git Controller, which only puts the issue's key in the message you write.
 - **Your projects:** only `.taskproxy/plugins/jira`, where project Views are saved.
 
 The screenshots use a made-up project called **Atlas**.

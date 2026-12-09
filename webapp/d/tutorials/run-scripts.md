@@ -17,9 +17,9 @@
 
 <webui-page-segment elevation="10">
 
-Task Proxy runs PowerShell scripts (`.ps1` files), from your project's root folder. PowerShell 7 runs on Windows, Mac, and Linux. If Task Proxy can't find it, the Terminal Manager explains how to install it, and can install it for you on some systems.
+Task Proxy runs PowerShell scripts (`.ps1` files), from your project's root folder. PowerShell 7 runs on Windows, Mac, and Linux. If Task Proxy can't find it, **Terminals** explains how to install it, with **Install PowerShell** where it can install it for you.
 
-Open **Files** from the folder icon at the bottom of the left navigation.
+Open **Files** from its icon, the folder tree, at the bottom of the left navigation. [Edit your project's files](/tutorials/files) covers the rest of what it does.
 
 </webui-page-segment>
 
@@ -27,7 +27,9 @@ Open **Files** from the folder icon at the bottom of the left navigation.
 
 <webui-page-segment elevation="10">
 
-Click any `.ps1` file in the tree to open it. You can change it there, then **Save** it, or **Revert** it to what's on disk. **New File** makes a new one in the folder that's selected.
+Click any `.ps1` file in the tree to open it, or type part of its name in **Find files by name**. You can change it there, then **Save** it, or **Revert** it to what's on disk. **New File** makes a new one in the folder that's selected.
+
+With AI set up, **Write with AI** writes or changes the script from what you describe, for you to check before saving. See [Write with AI](/tutorials/ai).
 
 </webui-page-segment>
 
@@ -56,11 +58,11 @@ Below them is the exact command that will run, with your values in it. Turn on *
 
 <webui-page-segment elevation="10">
 
-Click **Run**. The **Terminals** tab of **Tools**, the toolbox at the top right, opens on the new run, as it does for scripts run from a page or a favorite. With changes not saved, the button reads **Save and Run**, and saves them first, since the saved file is what runs.
+Click **Run**. The **Terminals** tab of **Tools**, the toolbox at the top right, opens on the new run, as it does for scripts run from a page or a favorite. With changes not saved, the button reads **Save and Run**, and saves them first, since the saved file is what runs. The first time you run a script in a project, Task Proxy asks whether you trust it, with **Trust Project and Run**.
 
 Choose the script in the **Script** dropdown to see its output. Scripts run in a real terminal, so colors, progress bars, and lines that redraw look the way they do in your own terminal window. Output is kept after a script finishes, so you can come back to it later.
 
-<webui-loop-video src="/video/loops/terminal-output.mp4" poster="/video/loops/terminal-output.webp" alt="The Terminal Manager showing a test run with green check marks for each passing test"></webui-loop-video>
+<webui-loop-video src="/video/loops/terminal-output.mp4" poster="/video/loops/terminal-output.webp" alt="Terminals showing a test run with green check marks for each passing test"></webui-loop-video>
 
 </webui-page-segment>
 
@@ -81,7 +83,7 @@ When a script asks a question, for example with `Read-Host` or a "Continue? [Y/N
 
 <webui-page-segment elevation="10">
 
-The switches at the top of the Terminal Manager choose what its **Script** dropdown lists. Each one adds its scripts, so turn on as many as you like:
+The switches at the top of **Terminals** choose what its **Script** dropdown lists. Each one adds its scripts, so turn on as many as you like:
 
 | Switch | Adds |
 |:---|:---|
@@ -94,9 +96,9 @@ The switches at the top of the Terminal Manager choose what its **Script** dropd
 
 **Running** and **All Running** are never on together: turning one on turns the other off.
 
-Run a script while another is running, and it waits its turn, then runs. **Remove** takes a finished page script off the list, and **Remove Finished Page Scripts** clears them all. **Select All** copies the whole output.
+Turn on **Queue**, above the script, and a script run while another is running in the project waits its turn, then runs. **Separate Window** runs scripts in a terminal window of their own instead. **Remove** takes a finished page script off the list, and **Remove Finished Page Scripts** clears them all. **Select All** copies the whole output.
 
-<webui-loop-video src="/video/loops/terminal-finished.mp4" poster="/video/loops/terminal-finished.webp" alt="The Terminal Manager with Finished turned on, showing a finished test run and its output"></webui-loop-video>
+<webui-loop-video src="/video/loops/terminal-finished.mp4" poster="/video/loops/terminal-finished.webp" alt="Terminals with Finished turned on, showing a finished test run and its output"></webui-loop-video>
 
 A script can start something that outlives it, such as a dev server. To open those as terminals here, rather than windows of their own, see the next tutorial, [Open terminals from your scripts](/tutorials/script-terminals). To find and stop processes still running, see [Find and stop what is still running](/tutorials/processes).
 
@@ -106,14 +108,14 @@ A script can start something that outlives it, such as a dev server. To open tho
 
 <webui-page-segment elevation="10">
 
-A big build or test run can take every core and leave the rest of your computer sluggish. Open **Settings** from the Task Proxy logo, and choose the **Performance** tab:
+A big build or test run can take every core and leave the rest of your computer sluggish. Open **Settings**, the gear at the bottom of the left navigation, and find the **Performance** card in the quick settings beside the tabs:
 
 - **Priority:** **Low** runs scripts below your other programs. **Lowest** gives them only the CPU time nothing else wants.
 - **CPU threads:** keeps scripts to some of your computer's threads. Tools that size themselves to the computer, such as cargo, start fewer jobs.
 
-The limits cover the scripts Task Proxy runs, from the Terminal Manager, pages, and favorites, along with everything they start. They apply to scripts started after a change, so a script already running keeps the limits it started with. Scripts opened in a separate terminal window are not limited, and macOS can only lower priority.
+The limits cover the scripts Task Proxy runs, from Terminals, pages, and favorites, along with everything they start. They apply to scripts started after a change, so a script already running keeps the limits it started with. Scripts opened in a separate terminal window are not limited, and macOS can only lower priority.
 
-<webui-loop-video src="/video/loops/script-performance.mp4" poster="/video/loops/script-performance.webp" alt="Settings' Performance tab, choosing a lower priority and fewer CPU threads for scripts"></webui-loop-video>
+<webui-loop-video src="/video/loops/script-performance.mp4" poster="/video/loops/script-performance.webp" alt="Settings' Performance card, choosing a lower priority and fewer CPU threads for scripts"></webui-loop-video>
 
 Run the same script many times a day? Make it a [favorite](/tutorials/favorites), and run it in one click from any page.
 

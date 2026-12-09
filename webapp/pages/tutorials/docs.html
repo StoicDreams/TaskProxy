@@ -53,17 +53,17 @@
 	<meta name="theme-color" content="#FF2E46" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="Edit your project's markdown docs with a live preview, and turn a folder of markdown files into Task Proxy pages.">
+	<meta name="description" content="Edit your project's markdown docs with a live preview, turn them into Task Proxy pages, and catch pages that fall out of date.">
 
 	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
 	<meta property="og:title" content="Edit Your Project's Docs: Tutorial: about 5 minutes">
 	<meta property="og:url" content="https://www.taskproxy.com/tutorials/docs">
-	<meta property="og:description" content="Edit your project's markdown docs with a live preview, and turn a folder of markdown files into Task Proxy pages.">
+	<meta property="og:description" content="Edit your project's markdown docs with a live preview, turn them into Task Proxy pages, and catch pages that fall out of date.">
 
 	<meta name="twitter:title" content="Edit Your Project's Docs: Tutorial: about 5 minutes">
 	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/docs">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="Edit your project's markdown docs with a live preview, and turn a folder of markdown files into Task Proxy pages.">
+	<meta name="twitter:description" content="Edit your project's markdown docs with a live preview, turn them into Task Proxy pages, and catch pages that fall out of date.">
 	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
 	<link rel="canonical" href="https://www.taskproxy.com/tutorials/docs" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="bb32042310">
+	<meta name="webui-prerender" content="ead953c046">
 </head>
 
 <body>
@@ -96,18 +96,19 @@
 		<div data-prerendered>
 <h2>Edit markdown with a live preview</h2>
 
-<p><strong>Files</strong> edits every file in your project, the markdown ones such as <code>README.md</code> or the files in a <code>docs</code> folder included. Open it from the folder icon at the bottom of the left navigation.</p>
+<p><strong>Files</strong> edits every file in your project, the markdown ones such as <code>README.md</code> or the files in a <code>docs</code> folder included. Open it from its icon, the folder tree, at the bottom of the left navigation.</p>
 <ol>
 <li>Click the file in the tree. Folders open as you click them, and <strong>Find files by name</strong> finds a file anywhere in the project.</li>
 <li>Edit the markdown. <strong>Preview</strong> shows it drawn, and <strong>Raw</strong> goes back to the text.</li>
 <li>Click <strong>Save</strong>, or press <strong>Ctrl+S</strong>, to write the file, or <strong>Revert</strong> to throw away your changes.</li>
 </ol>
 <p>Changes you haven't saved are kept with the project, even when you leave the page or close Task Proxy, until you save or revert them.</p>
+<p>With AI set up, <strong>Write with AI</strong> changes the file from what you describe, for you to check before saving. <a href="/tutorials/files">Edit your project's files</a> covers the rest of Files: tabs, split views, search, and more.</p>
 <h2>Turn your docs into pages</h2>
 
 <p>Already have a <code>docs</code> folder? Task Proxy can turn its markdown files into pages, nested in the navigation the way the files are nested in their folders.</p>
 <ol>
-<li>Open <strong>Settings</strong> from the Task Proxy logo at the top left, and choose the <strong>Import</strong> tab.</li>
+<li>Open <strong>Settings</strong>, the gear at the bottom of the left navigation, and choose the <strong>Import</strong> tab.</li>
 <li>Pick the <strong>Folder</strong> to import, or <strong>The whole project</strong>.</li>
 <li>Under <strong>Place the pages</strong>, choose <strong>In a new folder</strong>, and give it a <strong>Folder name</strong>, or <strong>At the top of the navigation</strong>.</li>
 <li>Click <strong>Import Pages</strong>.</li>
@@ -118,6 +119,22 @@
 
 <p>To add a single file to a page you already have, click <strong>Import</strong> at the top of the page, choose the <strong>Markdown file</strong>, and whether it goes <strong>Before this page's content</strong> or <strong>After this page's content</strong>. An empty page takes the file as its content.</p>
 
+<h2>Show a doc inside a page</h2>
+
+<p>To keep shared steps in one file and show them on several pages, include the file in a page with a <code>taskproxy-include</code> block. Its address is from the page's own file in <code>.taskproxy/pages</code>:</p>
+<pre><code class="language-markdown">```taskproxy-include
+src: ../../docs/steps.md
+```
+</code></pre>
+<p>The page shows the file's content in the block's place, so a change to the file shows on every page that includes it. See <a href="/tutorials/team-pages">Build a page for your team</a>.</p>
+
+<h2>Know when a page is out of date</h2>
+
+<p>A page that names files of the project, in code, links, or paths, can fall behind when those files change. When git shows such a file changed after the page last did, a warning above the page names it.</p>
+<ul>
+<li>Edit what's no longer right and save. With AI set up, <strong>Suggest an Edit</strong> reads what changed in those files and drafts the page's update, for you to check, then save or revert.</li>
+<li>If the page is still right, click <strong>It's Still Right</strong>. It notes the day in the page's front matter, so the warning goes away, for the whole team once you commit it.</li>
+</ul>
 <h2>Then commit it</h2>
 
 <p>Your edits, and imported pages, are ordinary file changes, so they show up in the <strong>Git Controller</strong>, ready to review and commit. See <a href="/tutorials/commit-and-sync">Review, commit, and sync your changes</a>.</p>

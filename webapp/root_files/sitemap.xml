@@ -37,11 +37,19 @@
 		<lastmod>2026-12-09</lastmod>
 	</url>
 	<url>
+		<loc>https://www.taskproxy.com/tutorials/files</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
 		<loc>https://www.taskproxy.com/tutorials/commit-and-sync</loc>
 		<lastmod>2026-12-09</lastmod>
 	</url>
 	<url>
 		<loc>https://www.taskproxy.com/tutorials/branches</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/git-across-repos</loc>
 		<lastmod>2026-12-09</lastmod>
 	</url>
 	<url>
@@ -77,11 +85,67 @@
 		<lastmod>2026-12-09</lastmod>
 	</url>
 	<url>
+		<loc>https://www.taskproxy.com/tutorials/team-notifications</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
 		<loc>https://www.taskproxy.com/tutorials/ai</loc>
 		<lastmod>2026-12-09</lastmod>
 	</url>
 	<url>
+		<loc>https://www.taskproxy.com/tutorials/ai-guide</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/agents</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/parts</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/logs</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/servers</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/services</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/databases</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/vpn</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/setup</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/dependencies</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/triggers</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/runbooks</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
 		<loc>https://www.taskproxy.com/tutorials/favorites</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/tutorials/keymap-and-search</loc>
 		<lastmod>2026-12-09</lastmod>
 	</url>
 	<url>
@@ -105,7 +169,19 @@
 		<lastmod>2026-12-09</lastmod>
 	</url>
 	<url>
+		<loc>https://www.taskproxy.com/plugins/issue-tracking/teamdynamix</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
 		<loc>https://www.taskproxy.com/plugins/source-control/github</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/plugins/source-control/gitlab</loc>
+		<lastmod>2026-12-09</lastmod>
+	</url>
+	<url>
+		<loc>https://www.taskproxy.com/plugins/source-control/azure-devops</loc>
 		<lastmod>2026-12-09</lastmod>
 	</url>
 	<url>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Run Scripts on Their Own with Triggers: Tutorial: about 5 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Run a project's scripts, commands, or agents on a schedule, after a pull, when files change, or when an error or ticket comes in.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Run Scripts on Their Own with Triggers: Tutorial: about 5 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/triggers">
+	<meta property="og:description" content="Run a project's scripts, commands, or agents on a schedule, after a pull, when files change, or when an error or ticket comes in.">
+
+	<meta name="twitter:title" content="Run Scripts on Their Own with Triggers: Tutorial: about 5 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/triggers">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Run a project's scripts, commands, or agents on a schedule, after a pull, when files change, or when an error or ticket comes in.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/triggers" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="47a4fe8a19">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What triggers are for</h2>
+
+<p>Some scripts should run without anyone remembering to: installing packages after a pull changes the lock file, building styles when they change, or a morning job at 8:30. <strong>Triggers</strong> runs a project's scripts, commands, and agents on their own, when something happens.</p>
+<p>Open a project and click <strong>Triggers</strong> among the project's screens at the bottom of the navigation. With none yet, the page explains triggers and offers <strong>Add Trigger</strong>.</p>
+<p>Triggers are kept in the project's <code>.taskproxy/triggers.json</code> and committed with it, so the team shares them. But each one runs on a computer only once it's turned on there, so a teammate's triggers never run on your computer unasked.</p>
+
+<h2>1. Add a trigger</h2>
+
+<ol>
+<li>Click <strong>Add Trigger</strong>, at the top right.</li>
+<li>Under <strong>What it runs</strong>, choose <strong>A script of the project</strong> (found among its <code>.ps1</code> files, and named after it until you name it), <strong>An agent</strong> (one of the project's agents), or <strong>A command</strong>, typed, such as <code>npm ci</code>.</li>
+<li>Under <strong>When it runs</strong>, choose one or more of the choices below.</li>
+<li>Click <strong>Save Trigger</strong>, at the dialog's right. Until it can be saved, the dialog says what's missing.</li>
+</ol>
+<table><thead><tr><th style="text-align: left">When it runs</th><th style="text-align: left">Runs</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Each day at</strong> a time, or repeating every so often</td><td style="text-align: left">On a schedule, with <strong>Weekdays only</strong> for Monday to Friday</td></tr>
+<tr><td style="text-align: left"><strong>When the project opens</strong></td><td style="text-align: left">Each time you open the project</td></tr>
+<tr><td style="text-align: left"><strong>After a</strong> pull, checkout, or commit</td><td style="text-align: left">After that git action, and with <strong>Only when these files changed</strong>, only when matching files changed in it, such as <code>package-lock.json</code></td></tr>
+<tr><td style="text-align: left"><strong>When files change</strong></td><td style="text-align: left">When matching project files change, such as <code>src/**/*.scss</code></td></tr>
+<tr><td style="text-align: left"><strong>For new log entries matching</strong></td><td style="text-align: left">When a search of the project's logs, saved on the Logs page or typed under <strong>Or a log search of your own</strong>, finds new entries</td></tr>
+<tr><td style="text-align: left"><strong>When a pipeline is</strong></td><td style="text-align: left">When the project's CI is <strong>Failing</strong>, <strong>Passing</strong>, or <strong>Finishing either way</strong> for its pushed commit</td></tr>
+<tr><td style="text-align: left"><strong>New tickets</strong></td><td style="text-align: left">For <strong>Every new ticket</strong> from the project's ticket plugins, or <strong>Those matching a search</strong>, with <strong>Everyone's, not only yours</strong></td></tr>
+</tbody></table>
+<p>Files are chosen from the project's folders: a folder stands for everything in it, a file for itself, and you can narrow the pattern by typing. With an agent, an error in the logs or a new ticket can start the agent's job to look into it, told what started it.</p>
+<p><strong>Edit</strong> on a trigger opens the same dialog. <strong>Delete Trigger</strong>, at its left, asks first, and leaves what it runs as it is.</p>
+
+<h2>2. Turn it on here</h2>
+
+<p>A new trigger doesn't run anywhere until it's switched on.</p>
+<ol>
+<li>Turn on the trigger's <strong>On here</strong> switch. It runs on this computer only.</li>
+<li>Each trigger shows when it runs, its last run, and what started it.</li>
+</ol>
+<p><strong>Run Now</strong> runs one at once, to try it. <strong>Pause every trigger</strong> stops them all until you switch it off again, which is handy while you're in the middle of something.</p>
+<p>Triggers run only once the project is trusted, as its scripts do. When a protected environment is active, <strong>Run Now</strong> asks first.</p>
+<h2>3. Watch it run</h2>
+
+<p>A trigger runs in Terminals as "Trigger: " and its name, saying what started it. Its runs queue rather than overlap, so a burst of file changes never starts the same build three times at once. A failed run says so in an alert.</p>
+
+<h2>4. Let AI suggest triggers</h2>
+
+<ol>
+<li>On the Triggers page, open <strong>Tools</strong>, then its <strong>AI Guide</strong> tab, and choose <strong>Suggest triggers</strong>.</li>
+<li>AI reads the project's scripts, <code>package.json</code> scripts, CI workflows, and services, with secret values masked, and proposes triggers, such as installing packages after a pull or building styles when they change.</li>
+<li>A dialog lists them, new and changed ones checked, each with why. Uncheck any you don't want, then click <strong>Apply</strong>.</li>
+</ol>
+<p>Only the ones you leave checked are saved, and none runs on this computer until you turn it on.</p>
+
+<h2>Where it's kept</h2>
+
+<p><strong>Open triggers.json</strong>, at the top right, opens the list in Files once it exists. Each trigger has an <code>id</code>, a <code>name</code>, and what it runs, either <code>run</code> (a <code>.ps1</code> of the project or a command, run in PowerShell in the project's folder) or <code>agent</code>, plus when it runs:</p>
+<pre><code class="language-json">{ "id": "deps", "name": "Packages", "run": "scripts/Install.ps1", "git": ["pull"], "changed": "package-lock.json" }
+</code></pre>
+<p>Whether a trigger is on is never in this file: that choice is kept on each computer, with the project's values there.</p>
+
+
+<p>Continue to Walk through an incident with a runbook</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Run Scripts on Their Own with Triggers</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 5 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

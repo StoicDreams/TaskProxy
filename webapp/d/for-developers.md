@@ -126,4 +126,26 @@ A change to a shared library usually means the same steps in every app that uses
 
 <webui-loop-video src="/video/loops/git-across-repos.mp4" poster="/video/loops/git-across-repos.webp" alt="Git Across Repos checking out the same branch in four projects, reviewing each one's changes and committing them with one message, then opening a pull request in each"></webui-loop-video>
 
+<webui-flex gap="var(--padding)" wrap>
+    <webui-link href="/tutorials/git-across-repos" icon="code-merge" theme="primary">Tutorial: Work across many repositories</webui-link>
+</webui-flex>
+
 </webui-page-segment>
+
+## Everything your app runs on
+
+<webui-page-segment elevation="10">
+
+Start the web app, the API, and the database in order with **Services**, and see when each is healthy. Follow and search their **Logs**, on this computer or a server over SSH, with alerts when a pattern shows up. Run a server's commands from **Servers**, query a database from a page with **Databases**, and reach what's private through the project's **VPN**. **Setup** gets a new computer ready, **Dependencies** keeps packages current, and **Triggers** run scripts after a pull or on a schedule.
+
+<webui-loop-video src="/video/loops/logs-search.mp4" poster="/video/loops/logs-search.webp" alt="Searching an indexed log in Task Proxy and counting the matches over time"></webui-loop-video>
+
+<webui-flex gap="var(--padding)" wrap>
+    <webui-link href="/tutorials/services" icon="heartbeat" theme="primary">Tutorial: Start everything your project runs</webui-link>
+    <webui-link href="/tutorials/logs" icon="scroll" theme="secondary">Tutorial: Follow, search, and watch your logs</webui-link>
+    <webui-link href="/tutorials/databases" icon="database" theme="secondary">Tutorial: Query your databases from a page</webui-link>
+    <webui-link href="/tutorials/triggers" icon="bolt" theme="secondary">Tutorial: Run scripts on their own with triggers</webui-link>
+</webui-flex>
+
+</webui-page-segment>
+

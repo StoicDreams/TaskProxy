@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Edit Your Project's Files: Tutorial: about 10 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Browse, edit, search, and run your project's files in Task Proxy's Files, with tabs, split views, language support, and Write with AI.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Edit Your Project's Files: Tutorial: about 10 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/files">
+	<meta property="og:description" content="Browse, edit, search, and run your project's files in Task Proxy's Files, with tabs, split views, language support, and Write with AI.">
+
+	<meta name="twitter:title" content="Edit Your Project's Files: Tutorial: about 10 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/files">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Browse, edit, search, and run your project's files in Task Proxy's Files, with tabs, split views, language support, and Write with AI.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/files" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="0ac7327585">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What Files is for</h2>
+
+<p><strong>Files</strong> shows every file and folder in your project, and edits them in a code editor built into Task Proxy. You can read a README, fix a config file, run a script, or follow a function to where it's defined, without leaving the app.</p>
+<p>Open it from the <strong>Files</strong> icon, the folder tree, at the bottom of the left navigation.</p>
+<ul>
+<li>Files changed since the last commit are marked <strong>M</strong> (changed), <strong>A</strong> (new), or <strong>D</strong> (deleted), and so are the folders that hold them.</li>
+<li>Text files open in the editor, with line numbers and colors for the file's language. Images, video, audio, and PDFs are shown as they are.</li>
+<li>Task Proxy never changes anything inside a <code>.git</code> folder, and never reaches outside the project.</li>
+</ul>
+<h2>1. Find a file</h2>
+
+<ol>
+<li>Click a folder in the tree to open it, and a file to open it in a tab. The arrow keys move through the tree too: Right and Left open and close folders, and Enter opens what is selected.</li>
+<li>To find a file anywhere in the project, type part of its name in <strong>Find files by name</strong>. <code>*</code> and <code>?</code> work as wildcards.</li>
+<li>Files that <code>.gitignore</code> leaves out, such as <code>node_modules</code> and build output, are shown dimmed. Turn on <strong>Hide ignored</strong> to leave them out of the tree.</li>
+</ol>
+<p>Changed files outside Task Proxy? <strong>Refresh</strong>, above the tree beside <strong>New File</strong> and <strong>New Folder</strong>, lists the open folders again. They are also checked whenever you come back to the window.</p>
+
+<h2>2. Work in tabs and side by side</h2>
+
+<p>Each file you open gets a tab. Choosing a tab shows its file in the tree, opening its folders.</p>
+<p>Right-click a tab, or press <strong>Shift+F10</strong> on it, for <strong>Close</strong>, <strong>Close Others</strong>, <strong>Close to the Left</strong>, <strong>Close to the Right</strong>, and <strong>Close All</strong>.</p>
+<p>To see two files at once, drag a tab near the top, right, bottom, or left edge of the file shown. That side splits off, with the tab's file in the new half. A tab's menu also has <strong>Split Right</strong> and <strong>Split Down</strong>. Drag the edge between panes to size them.</p>
+<ul>
+<li>The pane you last clicked has focus: Find, Save, and the editor's other tools work on its file.</li>
+<li>A pane closes with its last tab.</li>
+<li>Your tabs and panes are kept with the project, so they're there the next time you open it.</li>
+</ul>
+
+<h2>3. Edit and save</h2>
+
+<p>Click in the file and type. <strong>Tab</strong> and <strong>Shift+Tab</strong> indent and outdent the selected lines, and <strong>Enter</strong> keeps the line's indent. The file's own tabs or spaces, and its line endings, are kept.</p>
+<p>The editor does what you'd expect from a code editor:</p>
+<table><thead><tr><th style="text-align: left">To</th><th style="text-align: left">Press</th></tr></thead><tbody>
+<tr><td style="text-align: left">Undo, redo</td><td style="text-align: left"><strong>Ctrl+Z</strong>, <strong>Ctrl+Y</strong></td></tr>
+<tr><td style="text-align: left">Find, or find and replace</td><td style="text-align: left"><strong>Ctrl+F</strong>, <strong>Ctrl+H</strong> (with <strong>Match Case</strong>, <strong>Whole Word</strong>, and <strong>Pattern</strong>)</td></tr>
+<tr><td style="text-align: left">Go to a line, or <code>line:column</code></td><td style="text-align: left"><strong>Ctrl+G</strong></td></tr>
+<tr><td style="text-align: left">Add a cursor</td><td style="text-align: left"><strong>Alt+Click</strong>, or <strong>Ctrl+Alt+Up</strong> and <strong>Ctrl+Alt+Down</strong></td></tr>
+<tr><td style="text-align: left">Select the next match of a word, or every match</td><td style="text-align: left"><strong>Ctrl+D</strong>, <strong>Ctrl+Shift+L</strong></td></tr>
+<tr><td style="text-align: left">Fold or open the block at the cursor</td><td style="text-align: left"><strong>Ctrl+Shift+[</strong>, <strong>Ctrl+Shift+]</strong></td></tr>
+<tr><td style="text-align: left">Turn word wrap off or on</td><td style="text-align: left"><strong>Alt+Z</strong>, or <strong>Word Wrap</strong> beside the file's path</td></tr>
+</tbody></table>
+<p>On a Mac, use <strong>Cmd</strong> for <strong>Ctrl</strong>. Every one of these can be changed on Settings' <strong>Keymap</strong> tab. See <a href="/tutorials/keymap-and-search">Find anything and set your keys</a>.</p>
+<p>To keep your changes, click <strong>Save</strong>, above the file at the right, or press <strong>Ctrl+S</strong>. <strong>Revert</strong> drops them and shows the file as it is on disk.</p>
+<ul>
+<li><strong>Changes you haven't saved</strong> show as a dot on the file's tab and in the tree. They're kept with the project, even when you close the tab, leave Files, or restart Task Proxy, until you save or revert them.</li>
+<li><strong>Changed on disk:</strong> if the file changed outside Task Proxy after you started changing it, saving says so. <strong>Reload</strong> shows it as it is on disk now, and <strong>Overwrite</strong> saves yours over it.</li>
+<li><strong>Markdown, HTML, and SVG</strong> files can also be shown drawn: <strong>Preview</strong> shows them, and <strong>Raw</strong> goes back to the text. See <a href="/tutorials/docs">Edit your project's docs</a>.</li>
+<li>Text files of 5 MB or more open read-only.</li>
+</ul>
+
+<h2>4. Search every file</h2>
+
+<p>Click <strong>Search Every File</strong> above the tree, or press <strong>Ctrl+Shift+F</strong>. Task Proxy's <strong>Search</strong> opens on <strong>All Files</strong>, with whatever you had selected in the editor ready to search for.</p>
+<p>Results show as you type, grouped by file. Click one, and the file opens with the match chosen and every other match in it marked.</p>
+<p>Search can also look through your pages and your pending git changes. See <a href="/tutorials/keymap-and-search">Find anything and set your keys</a>.</p>
+
+<h2>5. Add language support</h2>
+
+<p>With a language pack, the editor understands your code: it suggests names as you type, underlines errors, and finds definitions.</p>
+<ol>
+<li>Open <strong>Tools</strong>, the toolbox at the top right, choose <strong>Plugins</strong>, then its <strong>Languages</strong> tab.</li>
+<li>Install the pack for your language. Each pack says whether its language server is installed, and its install steps run in the <strong>Terminals</strong> tab, where you can watch them. Task Proxy never installs a server by itself.</li>
+<li>Open a file in that language. A language server reads the project and can run its code, so it only starts in a project you trust. In one you haven't trusted yet, the editor offers <strong>Trust and Start</strong>. If the server isn't installed, or doesn't start, <strong>Open Languages</strong> takes you back to the Languages tab.</li>
+</ol>
+<p>Once it runs:</p>
+<table><thead><tr><th style="text-align: left">To</th><th style="text-align: left">Do</th></tr></thead><tbody>
+<tr><td style="text-align: left">See suggestions</td><td style="text-align: left">Type a <code>.</code> or part of a name, or press <strong>Ctrl+Space</strong>. <strong>Enter</strong> or <strong>Tab</strong> puts one in</td></tr>
+<tr><td style="text-align: left">Read an error or warning</td><td style="text-align: left">Point at its underline. Every one is listed under <strong>Problems</strong>, below the file</td></tr>
+<tr><td style="text-align: left">Go to where something is defined</td><td style="text-align: left"><strong>F12</strong>, then <strong>Alt+Left</strong> to go back and <strong>Alt+Right</strong> to go forward</td></tr>
+<tr><td style="text-align: left">List where it is used</td><td style="text-align: left"><strong>Shift+F12</strong></td></tr>
+<tr><td style="text-align: left">Rename it everywhere</td><td style="text-align: left"><strong>F2</strong>, or <strong>Rename Symbol</strong>. Other files open in tabs with the change, for you to check and save</td></tr>
+<tr><td style="text-align: left">Format the file</td><td style="text-align: left"><strong>Shift+Alt+F</strong></td></tr>
+<tr><td style="text-align: left">List what the file defines</td><td style="text-align: left"><strong>Ctrl+Shift+O</strong>. This one works without a language pack too</td></tr>
+</tbody></table>
+<p>Right-click in the editor for all of these, along with <strong>Cut</strong>, <strong>Copy</strong>, and <strong>Paste</strong>.</p>
+<h2>6. Run a PowerShell script</h2>
+
+<p>Open a <code>.ps1</code> file, and Files shows an input for each parameter of its <code>param()</code> block, the command it will run, and <strong>Run</strong>. With changes not saved, the button reads <strong>Save and Run</strong>, since the saved file is what runs. The output shows in the <strong>Terminals</strong> tab of <strong>Tools</strong>.</p>
+<p><a href="/tutorials/run-scripts">Run scripts and answer their prompts</a> walks through it.</p>
+
+<h2>7. Write with AI</h2>
+
+<p>With AI set up, any text file can be written or changed by describing what you want.</p>
+<ol>
+<li>Open <strong>Settings</strong>, choose the <strong>AI</strong> tab, then <strong>Use AI For</strong>, and turn on <strong>Files</strong>, and <strong>Scripts</strong> for PowerShell scripts.</li>
+<li>In Files, click <strong>Write with AI</strong> and say what to change.</li>
+<li>The answer replaces the file's text as a change you haven't saved. Check it, then <strong>Save</strong> it, undo it with <strong>Ctrl+Z</strong>, or <strong>Revert</strong> it.</li>
+</ol>
+<p>With a language pack running, each item under <strong>Problems</strong> has <strong>Fix with AI</strong>, which opens its file and asks AI to fix that problem, for you to check.</p>
+<p>See <a href="/tutorials/ai">Write with AI</a> to set up a provider.</p>
+
+<h2>8. Make, rename, move, and delete</h2>
+
+<ul>
+<li><strong>New File</strong> and <strong>New Folder</strong>, above the tree, make one in the selected folder. A name with <code>/</code> in it makes the folders it names too.</li>
+<li>Right-click a file or folder for <strong>New File</strong>, <strong>New Folder</strong>, <strong>Rename</strong>, <strong>Delete</strong>, <strong>Copy Path</strong>, <strong>Reveal in File Manager</strong>, <strong>Open Terminal Here</strong>, which opens a terminal in that folder in <strong>Terminals</strong>, and <strong>Open in VS Code</strong>.</li>
+<li><strong>F2</strong> renames what's selected in the tree, and <strong>Delete</strong> deletes it.</li>
+<li>Drag a file or folder onto a folder to move it there. Its tab and unsaved changes move with it.</li>
+<li>Deleting asks first, then moves the file or folder to your computer's trash, so you can restore it from there.</li>
+</ul>
+<p>Your edits are ordinary file changes, so they show up in the <strong>Git Controller</strong>, ready to commit. See <a href="/tutorials/commit-and-sync">Review, commit, and sync your changes</a>.</p>
+
+
+<p>Continue to Review, commit, and sync your changes</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Edit Your Project's Files</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 10 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Remote Connections</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
+						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

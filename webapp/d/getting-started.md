@@ -25,7 +25,7 @@ Once your security key is saved, you can add your first project.
 With your project loaded, explore the primary management tools located in the left navigation drawer:
 
 - **Files:** Browse, search and edit every file of your project, with markdown shown drawn and any PowerShell script ready to run.
-- **Script & Terminal Manager:** Write `.ps1` scripts, automatically generate input parameters, and execute them in live terminal views directly from the app.
+- **Script & Terminals:** Write `.ps1` scripts, automatically generate input parameters, and execute them in live terminal views directly from the app.
 - **Git Controller:** Use the built-in Git interface to commit your work, switch branches, sync with remote repositories, and view line-by-line diffs.
 - **Tools:** The toolbox at the top right opens a panel with a tab for each tool:
     - **Variables:** define Page, Project, and Global variables for easy injection into your scripts and documentation.

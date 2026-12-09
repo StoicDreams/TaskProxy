@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="4f3cb66a45">
+	<meta name="webui-prerender" content="e9c2ab4ffe">
 </head>
 
 <body>
@@ -100,11 +100,13 @@
 <p>In the <strong>Git Controller</strong>, open the <strong>Branches</strong> tab. It lists your local branches and the remote ones, such as <code>origin/main</code>, with when each was last updated. A star marks the branch you're on.</p>
 <h2>Start a new branch</h2>
 
+<p>To branch off the branch you're on, click <strong>New Branch</strong> at the right of the Branches title. To start from another branch:</p>
 <ol>
 <li>Find the branch to start from, usually <code>main</code> or <code>origin/main</code>, and click <strong>New</strong> on its row.</li>
-<li>Name the new branch, for example <code>feature/cart-discounts</code> or <code>bug/checkout-rounding</code>.</li>
+<li>Name the new branch in the dialog, for example <code>feature/cart-discounts</code> or <code>bug/checkout-rounding</code>, and click <strong>Create</strong>.</li>
 </ol>
-<p>Starting from <code>origin/main</code> gives you your team's latest work, if you fetched recently.</p>
+<p>Task Proxy checks out the new branch for you. Starting from <code>origin/main</code> gives you your team's latest work, if you fetched recently.</p>
+<p>Working on a ticket? Choose it from <strong>Tickets</strong> on the Commit tab, or start its timer, and it's linked to the branch you're on. With <strong>Move the timer with the branch</strong> on, switching to another ticket's branch moves the timer to that ticket. See <a href="/tutorials/commit-and-sync">Review, commit, and sync your changes</a>.</p>
 
 <h2>Switch branches</h2>
 
@@ -122,19 +124,21 @@
 
 <h2>Merge a branch</h2>
 
-<p>Click <strong>Merge</strong> on a branch to bring its commits into the branch you're on. For example, to update your feature branch with your team's latest work, switch to the feature branch and merge <code>origin/main</code> into it.</p>
-<p>If both branches changed the same lines, Task Proxy tells you the merge has conflicts and leaves conflict markers (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>) in those files. Fix each file in your editor, then commit. Task Proxy won't commit a file that still has conflict markers in it.</p>
+<p>Click <strong>Merge</strong> on a branch, and confirm, to bring its commits into the branch you're on. For example, to update your feature branch with your team's latest work, switch to the feature branch and merge <code>origin/main</code> into it.</p>
+<p>If both branches changed the same lines, Task Proxy tells you the merge has conflicts and leaves conflict markers (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>) in those files. Fix each file, in <a href="/tutorials/files">Files</a> or your own editor, then commit. Task Proxy won't commit a file that still has conflict markers in it.</p>
 
 <h2>Clean up</h2>
 
 <p>Click <strong>Delete</strong> to remove a branch you no longer need. This removes your local copy only. The branch stays on the remote.</p>
+<p>If the branch has commits no other branch has, Task Proxy asks again first, since deleting it would lose them.</p>
+<p>Need the same branch in several repositories, such as one feature that touches each website? <strong>Check Out in Each</strong>, in Git Across Repos, checks it out or makes it in every project at once. See <a href="/tutorials/git-across-repos">Work across many repositories</a>.</p>
 
 <h2>See also</h2>
 
 <p><a href="/for-teams">Task Proxy for teams</a></p>
 
 
-<p>Continue to Run scripts and answer their prompts</p>
+<p>Continue to Work across many repositories</p>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
 			<webui-flex justify="center" slot="header">

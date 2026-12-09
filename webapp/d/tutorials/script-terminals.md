@@ -6,13 +6,13 @@
 
 Some scripts start other scripts: one that launches a dev server for each of your sites, or a build watcher beside an API. Run from a terminal, they usually open a window for each one.
 
-Run from Task Proxy, the same script can open each one as a terminal in the **Terminal Manager** instead. Each has its own name, output, and **Stop** button, and you can answer its prompts there. Run the script again, and it can stop the old ones before it starts new ones.
+Run from Task Proxy, the same script can open each one as a terminal in **Terminals** instead. Each has its own name, output, and **Stop** button, and you can answer its prompts there. Run the script again, and it can stop the old ones before it starts new ones.
 
 Every script Task Proxy runs gets a `TaskProxy` PowerShell module with two commands:
 
 | Command | What it does |
 |:---|:---|
-| `Start-TaskProxyTerminal` | Opens a terminal in the Terminal Manager that runs a command. It returns once the command has started, and the terminal keeps running after your script ends. |
+| `Start-TaskProxyTerminal` | Opens a terminal in Terminals that runs a command. It returns once the command has started, and the terminal keeps running after your script ends. |
 | `Test-TaskProxy` | Says whether the script was started by Task Proxy. |
 
 </webui-page-segment>
@@ -27,11 +27,11 @@ Give the terminal a name and the PowerShell to run:
 Start-TaskProxyTerminal -Name 'api' -Command "& './scripts/run-api.ps1'"
 ```
 
-Run the script from **Files** or a page, then open the **Terminal Manager** and choose **api** in the **Script** dropdown. The terminal opens in the same project as the script.
+Run the script from **Files** or a page, then open **Terminals** and choose **api** in the **Script** dropdown. The terminal opens in the same project as the script.
 
 | Parameter | What it does |
 |:---|:---|
-| `-Name` | The terminal's name in the Terminal Manager. Required. |
+| `-Name` | The terminal's name in Terminals. Required. |
 | `-Command` | The PowerShell to run, as you would pass to `pwsh -Command`. Required. |
 | `-WorkingDirectory` | The folder the command starts in. Defaults to the script's current folder. |
 | `-Replace` | Stops what is still running in a terminal of that name, and waits for it to end, before starting the command. Without it, the call fails while that terminal runs. |
@@ -75,7 +75,7 @@ foreach ($site in $Sites) {
     if ($Watch) { $command += ' -Watch' }
     Start-TaskProxyTerminal -Name $site -Command $command -WorkingDirectory "$PSScriptRoot/sites/$site" -Replace | Out-Null
 }
-Write-Host "Started $($Sites -join ', ') in the Terminal Manager." -ForegroundColor Green
+Write-Host "Started $($Sites -join ', ') in Terminals." -ForegroundColor Green
 ```
 
 Because the script has a `param()` block, Files gives you an input for **Sites** and a switch for **Watch**.
@@ -102,7 +102,7 @@ To do something only when Task Proxy runs the script, check with `Test-TaskProxy
 ```pwsh
 $inTaskProxy = [bool](Get-Command Test-TaskProxy -ErrorAction SilentlyContinue) -and (Test-TaskProxy)
 if ($inTaskProxy) {
-    Write-Host 'Opening each site in the Terminal Manager.'
+    Write-Host 'Opening each site in Terminals.'
 }
 ```
 

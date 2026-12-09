@@ -52,5 +52,5 @@ Under **Show in**, choose **Every project**, or **Only these projects** and tick
 </webui-page-segment>
 
 <webui-flex justify="flex-end">
-    <webui-button href="/tutorials/make-it-yours" theme="primary" end-icon="chevrons-right">Continue to Make Task Proxy yours</webui-button>
+    <webui-button href="/tutorials/keymap-and-search" theme="primary" end-icon="chevrons-right">Continue to Find anything and set your keys</webui-button>
 </webui-flex>

@@ -15,8 +15,8 @@ The GitHub plugin brings your repository's issues, pull requests, Actions runs a
 <webui-page-segment elevation="10">
 
 1. Open **Tools**, the toolbox at the top right, choose its **Plugins** tab, and install **GitHub**.
-2. Create a token on [GitHub's token settings](https://github.com/settings/tokens). A fine-grained token needs read and write access to Issues, Pull requests, Actions and Contents for the repositories you use. A classic token needs the `repo` and `workflow` scopes, and `notifications` for your notifications.
-3. With your project open, open GitHub's **Settings for this project** in the same panel, and enter the token.
+2. Create a token on [GitHub's token settings](https://github.com/settings/personal-access-tokens). A fine-grained token needs read and write access to Issues, Pull requests, Actions and Contents for the repositories you use. A classic token needs the `repo` scope, and `notifications` for your GitHub notifications, which a fine-grained token can't read.
+3. With your project open, open GitHub's **Settings for This Project** in the same panel, and enter the token.
 
 GitHub is set up one project at a time, so a project only reaches the account it was set up with. The token is saved encrypted on your computer, and only the GitHub plugin can read it.
 
@@ -90,7 +90,7 @@ The **Git Controller** shows your branch's pull request under the branch, with i
 
 <webui-page-segment elevation="10">
 
-Review requests, mentions, assignments and workflow runs in the project's repositories show in Task Proxy's alerts, on the **Alerts** tab of **Tools**. Click one to open what it's about, and close it to mark it read on GitHub.
+With a classic token, review requests, mentions, assignments and workflow runs in the project's repositories show in Task Proxy's alerts, on the **Alerts** tab of **Tools**. Click one to open what it's about, and close it to mark it read on GitHub.
 
 </webui-page-segment>
 

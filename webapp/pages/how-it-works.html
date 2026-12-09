@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="6de525faca">
+	<meta name="webui-prerender" content="b4c5c9e72a">
 </head>
 
 <body>
@@ -100,10 +100,13 @@
 <ul>
 <li><strong>Pages</strong> that hold your team's steps, notes, and the scripts that carry them out.</li>
 <li><strong>Files</strong> for browsing, searching and editing every file of the project, and running PowerShell scripts with an input for each parameter.</li>
-<li><strong>A Terminal Manager</strong> that shows each script's output in a real terminal.</li>
+<li><strong>Terminals</strong> that show each script's output in a real terminal, and <strong>Processes</strong> for everything still running.</li>
+<li><strong>Logs, Servers, Services, Databases, and a project VPN</strong> for the systems the project runs on, and <strong>Runbooks</strong> for when something goes wrong.</li>
+<li><strong>Setup, Dependencies, and Triggers</strong> to get a computer ready, keep packages current, and run scripts on their own.</li>
+<li><strong>Tasks, Parts, and Agents</strong> to plan the work, see everything about one part of the app, and hand recurring AI jobs off.</li>
 <li><strong>Variables and secrets</strong>, with environments such as dev, staging, and prod.</li>
 <li><strong>A Git Controller</strong> for reviewing changes, committing, syncing, and working with branches.</li>
-<li><strong>Tools</strong> at the top right, with the Terminals, Processes, Variables, Plugins, Theme, Accessibility, and Account tabs.</li>
+<li><strong>Tools</strong> at the top right, with Terminals, Processes, Variables, Alerts, Plugins, the AI Guide, Theme, Accessibility, and Account.</li>
 <li><strong>Favorite scripts</strong> at the bottom, and <strong>Write with AI</strong> wherever you write, once you set up a provider.</li>
 </ul>
 <p>You can add as many projects as you like and switch between them from the <strong>Project</strong> dropdown at the top of the navigation, which shows each project's icon and git status.</p>
@@ -116,9 +119,12 @@
 <tr><td style="text-align: left">The project's navigation, in <code>Navigation.json</code></td><td style="text-align: left">Each environment's values</td></tr>
 <tr><td style="text-align: left">Variable names, types, and default values, in <code>Variables.json</code></td><td style="text-align: left">Global variables and secrets, such as tokens</td></tr>
 <tr><td style="text-align: left">The project's icon, in <code>Project.json</code></td><td style="text-align: left">Your list of projects and app settings, such as your theme</td></tr>
-<tr><td style="text-align: left"></td><td style="text-align: left">Your favorite scripts</td></tr>
-<tr><td style="text-align: left"></td><td style="text-align: left">AI providers and their API keys</td></tr>
-<tr><td style="text-align: left"></td><td style="text-align: left">Remote Connections, and the browsers you approved</td></tr>
+<tr><td style="text-align: left">Tasks: problems, solutions, tasks, and stories, in <code>data/</code></td><td style="text-align: left">Your favorite scripts, and items you keep to yourself on the Tasks page</td></tr>
+<tr><td style="text-align: left">Agents, in <code>agents/</code>, and parts, in <code>parts.json</code></td><td style="text-align: left">AI providers and their API keys, and agents' notes</td></tr>
+<tr><td style="text-align: left">Servers, services, and database connections, in <code>servers.json</code>, <code>services.json</code>, and <code>databases.json</code></td><td style="text-align: left">The VPN profile and its sign-in, and port forwards</td></tr>
+<tr><td style="text-align: left">Log sources, formats, and reports, in <code>logs/</code></td><td style="text-align: left">Log indexes, read from your sources</td></tr>
+<tr><td style="text-align: left">Setup requirements and triggers, in <code>setup.json</code> and <code>triggers.json</code></td><td style="text-align: left">Which triggers run on this computer</td></tr>
+<tr><td style="text-align: left">Runbooks' records, in <code>runbooks/</code></td><td style="text-align: left">Remote Connections, and the browsers you approved</td></tr>
 </tbody></table>
 <p>Scripts are ordinary <code>.ps1</code> files, so they live wherever you keep them in the project, and are shared like any other file.</p>
 
