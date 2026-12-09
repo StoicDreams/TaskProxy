@@ -106,6 +106,7 @@ impl Viewer {
         let config = wgpu::SurfaceConfiguration {
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
             format,
+            color_space: wgpu::SurfaceColorSpace::Auto,
             width,
             height,
             present_mode: wgpu::PresentMode::Fifo,
@@ -172,7 +173,7 @@ impl Viewer {
             self.renderer.paint(&mut pass, [self.config.width, self.config.height]);
         }
         self.queue.submit([encoder.finish()]);
-        frame.present();
+        self.queue.present(frame);
     }
 }
 

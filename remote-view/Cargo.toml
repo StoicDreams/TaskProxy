@@ -8,7 +8,7 @@
 # Its own workspace, built for wasm32 only (.cargo/config.toml), so the site's builds never resolve it.
 [package]
 name = "taskproxy-remote-view"
-version = "0.1.74"
+version = "0.1.75"
 description = "Stoic Dreams Task Proxy's remote viewer"
 license = "MIT OR Apache-2.0"
 repository = "https://www.github.com/StoicDreams/TaskProxy"
@@ -22,7 +22,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 fabric_ui = { version = "0.1", default-features = false }
-wgpu = { version = "29.0", default-features = false, features = ["std", "wgsl", "webgpu", "webgl"] }
+wgpu = { version = "31.0.1", default-features = false, features = ["std", "wgsl", "webgpu", "webgl"] }
 wasm-bindgen = "0.2.100"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
