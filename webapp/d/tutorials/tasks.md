@@ -1,4 +1,4 @@
-<webui-data data-page-title="Plan Work on the Tasks Page" data-page-subtitle="Tutorial: about 5 minutes" data-page-description="Keep a project's features, problems, solutions and tasks in one list, filter it with a click, put it in order by dragging, and publish a solved problem as a story."></webui-data>
+<webui-data data-page-title="Plan Work on the Tasks Page" data-page-subtitle="Tutorial: about 5 minutes" data-page-description="Keep a project's problems, solutions and tasks in one list, filter it with a click, order it by dragging, and publish a solved problem as a story."></webui-data>
 
 ## What the Tasks page is for
 
