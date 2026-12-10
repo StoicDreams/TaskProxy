@@ -8,7 +8,7 @@
 # Its own workspace, built for wasm32 only (.cargo/config.toml), so the site's builds never resolve it.
 [package]
 name = "taskproxy-remote-view"
-version = "0.1.76"
+version = "0.1.77"
 description = "Stoic Dreams Task Proxy's remote viewer"
 license = "MIT OR Apache-2.0"
 repository = "https://www.github.com/StoicDreams/TaskProxy"
