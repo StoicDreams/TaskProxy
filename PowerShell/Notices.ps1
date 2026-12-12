@@ -69,9 +69,9 @@ foreach ($s in $shipping) {
     $cargoArgs = @('metadata', '--format-version', '1', '--manifest-path', $manifest)
     if (Test-Path (Join-Path (Split-Path $manifest -Parent) 'Cargo.lock')) { $cargoArgs += '--locked' }
     # From the manifest's folder, where cargo finds its .cargo/config.toml (a local patch, such as the Fabric checkouts)
-    Push-Location (Split-Path $manifest -Parent)
+    $startedIn = (Get-Location).ProviderPath; Set-Location -LiteralPath (Split-Path $manifest -Parent)
     try { $metadata = cargo @cargoArgs }
-    finally { Pop-Location }
+    finally { Set-Location -LiteralPath $startedIn }
     if ($LASTEXITCODE) { throw "cargo metadata for $($s.Manifest) failed with exit code $LASTEXITCODE." }
     $metadata = $metadata | ConvertFrom-Json -Depth 100 -AsHashtable
     foreach ($p in $metadata.packages) { $packages[$p.id] = $p }

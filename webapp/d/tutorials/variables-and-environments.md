@@ -84,7 +84,31 @@ When Task Proxy shows a script before running it, values longer than six charact
 
 </webui-page-segment>
 
-## 5. Sync them with your other computers
+## 5. Pass them to programs as environment variables
+
+<webui-page-segment elevation="10">
+
+Some tools read their settings from environment variables rather than from a script, such as a `nuget.config` whose private feed signs in with `%GH_USER%` and `%GH_PAT%`:
+
+```xml
+<packageSourceCredentials>
+  <github>
+    <add key="Username" value="%GH_USER%" />
+    <add key="ClearTextPassword" value="%GH_PAT%" />
+  </github>
+</packageSourceCredentials>
+```
+
+Rather than setting them on your computer, keep them as project variables:
+
+1. Add `GH_USER` and `GH_PAT` on the **Project** tab, and enter their values.
+2. Tick **Env** in each of their rows.
+
+Every program Task Proxy runs for the project then gets them as environment variables, with the values of the active environment: scripts and terminals, the Tests page finding and running tests, language servers, Setup's checks, AI commands, and VS Code opened from Task Proxy. So `dotnet restore`, the Tests page and the C# language server sign in to the feed. Only the names you tick are saved with the project, in `.taskproxy/Project.json`; the values stay encrypted on your computer, and only trusted projects get them.
+
+</webui-page-segment>
+
+## 6. Sync them with your other computers
 
 <webui-page-segment elevation="10">
 

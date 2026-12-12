@@ -256,8 +256,59 @@
                         "url": "/plugins/source-control/azure-devops"
                     }
                 ]
+            },
+            {
+                "name": "Themes",
+                "icon": "palette",
+                "children": [
+                    {
+                        "name": "All Theme Packages",
+                        "icon": "palette",
+                        "url": "/plugins/themes"
+                    },
+                    {
+                        "name": "Arcade",
+                        "icon": "gamepad",
+                        "url": "/plugins/themes/arcade"
+                    },
+                    {
+                        "name": "Developer Palettes",
+                        "icon": "code",
+                        "url": "/plugins/themes/developer"
+                    },
+                    {
+                        "name": "Art Movements",
+                        "icon": "paintbrush",
+                        "url": "/plugins/themes/art"
+                    },
+                    {
+                        "name": "Seasons & Holidays",
+                        "icon": "sun",
+                        "url": "/plugins/themes/seasons"
+                    },
+                    {
+                        "name": "Workspace",
+                        "icon": "briefcase",
+                        "url": "/plugins/themes/workspace"
+                    },
+                    {
+                        "name": "Gems & Metals",
+                        "icon": "gem",
+                        "url": "/plugins/themes/gems"
+                    },
+                    {
+                        "name": "Biomes",
+                        "icon": "tree",
+                        "url": "/plugins/themes/biomes"
+                    }
+                ]
             }
         ]
+    },
+    {
+        "name": "Proxy Terminal",
+        "icon": "window_terminal",
+        "url": "/proxy-terminal"
     },
     {
         "name": "Versions",

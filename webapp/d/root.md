@@ -73,6 +73,7 @@ Want to learn more? The [tutorials](/tutorials) walk through each task step by s
 - **Favorite Scripts:** Keep the scripts you run most in a row at the bottom of the app, each one click away from any project.
 - **Write with AI:** Draft commit messages, code reviews, pages, and scripts with Claude, a local model through Ollama or LM Studio, or your own API key, and check every draft before it is used.
 - **Remote Connections:** Open your computer's Task Proxy from a browser anywhere, approved once and limited to what you allow.
+- **Proxy Terminal:** Task Proxy's terminals are becoming an app of their own. See [Proxy Terminal](/proxy-terminal).
 - **Yours to shape:** 48 themes, accessibility choices such as larger text and reduced motion, and an icon for each project.
 </webui-page-segment>
 

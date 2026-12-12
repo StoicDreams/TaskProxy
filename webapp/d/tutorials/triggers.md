@@ -37,13 +37,13 @@ Files are chosen from the project's folders: a folder stands for everything in i
 
 </webui-page-segment>
 
-## 2. Turn it on here
+## 2. On here
 
 <webui-page-segment elevation="10">
 
-A new trigger doesn't run anywhere until it's switched on.
+A trigger runs only on the computers where it's switched on, so a teammate's triggers never run on your computer unasked.
 
-1. Turn on the trigger's **On here** switch. It runs on this computer only.
+1. A trigger you make here starts **On here**, as the dialog's **On here** box shows. One that came with the project from a teammate starts off: turn on its **On here** switch to run it on this computer.
 2. Each trigger shows when it runs, its last run, and what started it.
 
 **Run Now** runs one at once, to try it. **Pause every trigger** stops them all until you switch it off again, which is handy while you're in the middle of something.

@@ -114,3 +114,35 @@ Plugins are WebAssembly, written in Rust with the [Task Proxy plugin kit](https:
 [Plugin Development](/plugins/development) walks through building one, and has the plugin spec for every version.
 
 </webui-page-segment>
+
+<webui-page-segment elevation="10">
+
+### Themes
+
+[Theme packages](/plugins/themes) add themes to the Theme tool, from the Plugins tool's **Themes** tab.
+
+</webui-page-segment>
+
+<webui-cards card-width="300">
+    <webui-card name="Arcade" avatar="gamepad" link="/plugins/themes/arcade">
+        Arcade themes in neon on black, and Retro themes from phosphor screens, amber terminals and handheld LCDs, with a starfighter for Space and a power-up for Electric.
+    </webui-card>
+    <webui-card name="Developer Palettes" avatar="code" link="/plugins/themes/developer">
+        Six well-loved, open-licensed editor palettes, each in light and dark, credited to their authors.
+    </webui-card>
+    <webui-card name="Art Movements" avatar="paintbrush" link="/plugins/themes/art">
+        Themes drawn from art movements and design styles, from Bauhaus primaries to Vaporwave pastels.
+    </webui-card>
+    <webui-card name="Seasons & Holidays" avatar="sun" link="/plugins/themes/seasons">
+        The four seasons, the harvest, and holidays through the year.
+    </webui-card>
+    <webui-card name="Workspace" avatar="briefcase" link="/plugins/themes/workspace">
+        Paper, chalk and whiteboard themes, added to the Classic category.
+    </webui-card>
+    <webui-card name="Gems & Metals" avatar="gem" link="/plugins/themes/gems">
+        Rich jewel tones and warm metals.
+    </webui-card>
+    <webui-card name="Biomes" avatar="tree" link="/plugins/themes/biomes">
+        Five landscapes, each added to the Organic, Earth, Electric or Ocean category.
+    </webui-card>
+</webui-cards>
