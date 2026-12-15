@@ -17,7 +17,7 @@
 			gtag('config', 'G-SV0Z2J11TB');
 		}
 	</script>
-	<title>Proxy Terminal: Task Proxy's terminals, as an app of their own</title>
+	<title>Proxy Terminal: Run PowerShell scripts without PowerShell</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="index, follow">
@@ -53,17 +53,17 @@
 	<meta name="theme-color" content="#FF2E46" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="Proxy Terminal is a desktop terminal app from Stoic Dreams, built from Task Proxy's terminals for Windows, Mac, and Linux.">
+	<meta name="description" content="Proxy Terminal is a fast shell for Windows, Mac, and Linux. Task Proxy has it built in, so your scripts run where PowerShell isn't installed.">
 
 	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
-	<meta property="og:title" content="Proxy Terminal: Task Proxy's terminals, as an app of their own">
+	<meta property="og:title" content="Proxy Terminal: Run PowerShell scripts without PowerShell">
 	<meta property="og:url" content="https://www.taskproxy.com/proxy-terminal">
-	<meta property="og:description" content="Proxy Terminal is a desktop terminal app from Stoic Dreams, built from Task Proxy's terminals for Windows, Mac, and Linux.">
+	<meta property="og:description" content="Proxy Terminal is a fast shell for Windows, Mac, and Linux. Task Proxy has it built in, so your scripts run where PowerShell isn't installed.">
 
-	<meta name="twitter:title" content="Proxy Terminal: Task Proxy's terminals, as an app of their own">
+	<meta name="twitter:title" content="Proxy Terminal: Run PowerShell scripts without PowerShell">
 	<meta name="twitter:url" content="https://www.taskproxy.com/proxy-terminal">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="Proxy Terminal is a desktop terminal app from Stoic Dreams, built from Task Proxy's terminals for Windows, Mac, and Linux.">
+	<meta name="twitter:description" content="Proxy Terminal is a fast shell for Windows, Mac, and Linux. Task Proxy has it built in, so your scripts run where PowerShell isn't installed.">
 	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
 	<link rel="canonical" href="https://www.taskproxy.com/proxy-terminal" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
@@ -88,29 +88,33 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="9641fe52df">
+	<meta name="webui-prerender" content="b17ab65dcf">
 </head>
 
 <body>
 	<webui-app-config src="appConfig.json"></webui-app-config>
 	<webui-app data-removeclass=".nav|open;.shared|open">
 		<div data-prerendered>
-<p>Proxy Terminal takes the terminals Task Proxy runs your scripts in and makes them an app of their own, for when you want a terminal without the rest of Task Proxy. Its home is <a href="https://www.stoicdreams.com/products/proxy-terminal">stoicdreams.com</a>, where its documentation lives.</p>
+<p>Task Proxy has Proxy Terminal built in. When PowerShell isn't installed, it runs your project's PowerShell scripts and page blocks with Proxy Terminal, and you can write pages' code in Proxy Terminal's own language too. It is also a shell you can install and use anywhere, with its documentation on stoicdreams.com.</p>
 
-<p>Proxy Terminal on Stoic Dreams
+<p>Read the documentation
 Getting Started
 View on GitHub</p>
 
 
 <h2>What it is</h2>
 
-<h2>What it does</h2>
-<h2>Terminals in Task Proxy</h2>
+<h2>Why use it</h2>
+<h2>Use it in Task Proxy</h2>
 
-<p>Task Proxy keeps its own terminals too, where your project's scripts run, and where scripts can open more terminals of their own.</p>
+<p>Start a code block on a page with <code>proxsh</code> to run it with Proxy Terminal:</p>
+<pre><code class="language-markdown">```proxsh
+ls --files | sort --by size -r | first 3
+```
+</code></pre>
 
 <p>Run Scripts tutorial
-Scripts That Open Terminals tutorial</p>
+What PowerShell it covers</p>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
 			<webui-flex justify="center" slot="header">
@@ -125,7 +129,7 @@ Scripts That Open Terminals tutorial</p>
 				<webui-icon icon="hamburger"></webui-icon>
 			</button>
 			<h1 data-subscribe="page-title:innerHTML">Proxy Terminal</h1>
-			<h2 data-subscribe="page-subtitle:innerHTML">Task Proxy's terminals, as an app of their own</h2>
+			<h2 data-subscribe="page-subtitle:innerHTML">Run PowerShell scripts without PowerShell</h2>
 			<webui-flex grow></webui-flex>
 			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
 				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
