@@ -5,7 +5,7 @@
 Proxy Terminal takes the terminals Task Proxy runs your scripts in and makes them an app of their own, for when you want a terminal without the rest of Task Proxy. Its home is [stoicdreams.com](https://www.stoicdreams.com/products/proxy-terminal), where its documentation lives.
 
 <webui-flex gap="var(--padding)" wrap>
-<webui-button theme="primary" start-icon="window_terminal" href="https://www.stoicdreams.com/products/proxy-terminal">Proxy Terminal on Stoic Dreams</webui-button>
+<webui-button theme="primary" start-icon="window_terminal|bordered" href="https://www.stoicdreams.com/products/proxy-terminal">Proxy Terminal on Stoic Dreams</webui-button>
 <webui-button theme="secondary" start-icon="rocket" href="https://www.stoicdreams.com/products/proxy-terminal/getting-started">Getting Started</webui-button>
 <webui-button theme="shade" start-icon="github" href="https://github.com/StoicDreams/Terminal">View on GitHub</webui-button>
 </webui-flex>

@@ -307,7 +307,7 @@
     },
     {
         "name": "Proxy Terminal",
-        "icon": "window_terminal",
+        "icon": "window_terminal|bordered",
         "url": "/proxy-terminal"
     },
     {
