@@ -5,11 +5,11 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveSiteFile, serveLiveCdn } from './site.mjs';
+import { resolveSiteFile, serveLiveCdn, servedHtml } from './site.mjs';
 
 // Remote Connections needs real service workers and real WebRTC, so these tests serve the site from a local server
 // rather than answering requests in the page as the other site tests do. A second page plays Task Proxy on a
-// computer (fixtures/remote/desktop.js), and api.myfi.ws's remote endpoints are mocked in `mockApi`.
+// computer (fixtures/remote/desktop.js), and api.myfi.ws's sign-in check and remote endpoints are mocked in `mockApi`.
 const FIXTURES = fileURLToPath(new URL('../fixtures/remote', import.meta.url));
 const MIME = {
     '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.html': 'text/html',
@@ -47,7 +47,7 @@ function fixtureFile(pathname) {
     return file.startsWith(FIXTURES + sep) && existsSync(file) && statSync(file).isFile() ? file : null;
 }
 
-/** Serves the site as IIS does, with /remote/ as its own page, and the test fixtures under /__fixtures/. */
+/** Serves the site as IIS does, its pages as their prerendered files, and the test fixtures under /__fixtures/. */
 function startServer() {
     const requests = [];
     const server = http.createServer((request, response) => {
@@ -63,19 +63,19 @@ function startServer() {
             const file = fixtureFile(name);
             return file ? send(200, MIME[extname(file)] || 'application/octet-stream', readFileSync(file)) : send(404, 'text/plain', 'Not Found');
         }
-        // web.config rewrites /remote/ to the Remote Connections page, which resolveSiteFile does for any folder.
-        const file = resolveSiteFile(pathname);
+        // The remote viewer's folder is served its index.html, as IIS does for any folder.
+        const file = pathname === '/' ? null : resolveSiteFile(pathname);
         if (file) return send(200, MIME[extname(file)] || 'application/octet-stream', readFileSync(file));
         if (extname(pathname)) return send(404, 'text/plain', 'Not Found');
-        // Every other page route is the site itself, which the app in the frame must never reach.
-        return send(200, 'text/html', '<!DOCTYPE html><html><body><h1 id="website">TaskProxy.com</h1></body></html>');
+        // Every other address is one of the site's pages (web.config's Remote page rule serves /remote/ as /remote).
+        return send(200, 'text/html', servedHtml(pathname.replace(/^\/remote\/$/, '/remote')));
     });
     return new Promise(resolve => server.listen(0, 'localhost', () => resolve({ server, requests, origin: `http://localhost:${server.address().port}` })));
 }
 
 /**
- * api.myfi.ws as Remote Connections uses it: sign-in, the signed-in account's computers, and the one offer and one
- * answer it passes between a browser and a computer (Apis/Databases' api_*remote* functions).
+ * api.myfi.ws as Remote Connections uses it: whether the site is signed in, the signed-in account's computers, and
+ * the one offer and one answer it passes between a browser and a computer.
  */
 export function mockApi() {
     const state = {
@@ -101,11 +101,13 @@ export function mockApi() {
         const headers = {
             'access-control-allow-origin': request.headers().origin || '*',
             'access-control-allow-credentials': 'true',
-            'access-control-allow-headers': 'content-type',
+            // The Web UI loader's fetchApi sends both.
+            'access-control-allow-headers': 'content-type, x-cookie-age',
             'access-control-allow-methods': 'GET, POST, DELETE',
         };
         if (method === 'OPTIONS') return route.fulfill({ status: 204, headers });
-        const body = request.postData() ? JSON.parse(request.postData()) : {};
+        let body = {};
+        try { body = request.postData() ? JSON.parse(request.postData()) : {}; } catch { }
         state.calls.push({ method, path, body });
         const reply = (status, value) => route.fulfill({
             status, headers: { ...headers, 'content-type': typeof value === 'string' ? 'text/plain' : 'application/json' },
@@ -113,13 +115,6 @@ export function mockApi() {
         });
         const desktop = id => state.desktops.find(item => item.desktopId === id);
         switch (`${method} ${path}`) {
-            case 'POST user/signin/code':
-                // As when a browser blocks api.myfi.ws's cookie: the code is accepted, and no session is kept.
-                // The API answers a sign-in in plain text, not JSON.
-                if (body.code === 'cookie-blocked-code') return reply(200, 'Signin Successful');
-                if (body.code !== 'good-code') return reply(400, 'That sign-in code was refused.');
-                state.signedIn = true;
-                return reply(200, 'Signin Successful');
             case 'GET user/roles':
                 return reply(200, state.signedIn ? '1' : '0');
             case 'GET remote/desktops':
@@ -148,10 +143,6 @@ export function mockApi() {
                 state.answersGiven++;
                 return reply(200, { answer: connection.answer });
             }
-            case 'DELETE remote/desktop':
-                if (!state.signedIn) return reply(401, '');
-                state.desktops = state.desktops.filter(item => item.desktopId !== body.desktopId);
-                return reply(200, {});
             // The computer's side, signed in with its app session.
             case 'POST remote/desktop/connections': {
                 const waiting = [...state.connections].filter(([, item]) => item.desktopId === body.desktopId && !item.taken);
@@ -172,11 +163,14 @@ export function mockApi() {
     return state;
 }
 
-/** Routes a browser context's requests to the mocked API and the framework's real stylesheet. */
+/** Routes a browser context's requests to the mocked API and the framework, and blocks every other site. */
 async function routeContext(context, api) {
+    // Analytics and every other outside request are blocked, so tests never count as real visits.
+    await context.route(url => url.hostname !== 'localhost', route => route.abort());
     await context.route('https://api.myfi.ws/**', api.handle);
-    // Web UI's real stylesheet, as the live page loads it, since its rules for the app shell reach this page too.
+    // The framework, which the site loads from the local MyFiCDN server on localhost, from the live CDN.
     await context.route('https://cdn.myfi.ws/**', route => serveLiveCdn(route));
+    await context.route('http://localhost:3180/**', route => serveLiveCdn(route, { 'access-control-allow-origin': '*' }));
     // The page is given the API's servers, which the tests record. The connection itself is made without them, so no
     // test asks a server outside this computer for its address.
     await context.addInitScript(() => {
@@ -213,20 +207,12 @@ export const test = base.extend({
         await use(page);
         await page.evaluate(() => { window.desktop.running = false; }).catch(() => { });
     },
-    /** A page in a second browser, with its own storage and so its own key, signed in to the same account. */
-    otherPage: async ({ browser, api }, use) => {
-        const context = await browser.newContext({ serviceWorkers: 'allow' });
-        await routeContext(context, api);
-        const page = await context.newPage();
-        const errors = [];
-        page.on('pageerror', error => errors.push(error.stack || error.message));
-        await use(page);
-        expect(errors, 'Uncaught errors happened in the second browser while this test ran').toEqual([]);
-        await context.close();
-    },
     page: async ({ page }, use) => {
         const errors = [];
-        page.on('pageerror', error => errors.push(error.stack || error.message));
+        page.on('pageerror', error => {
+            // Outside requests are blocked here, so the site's own requests to them fail.
+            if (error.message !== 'Failed to fetch') errors.push(error.stack || error.message);
+        });
         await use(page);
         expect(errors, 'Uncaught errors happened while this test ran').toEqual([]);
     },
@@ -234,5 +220,5 @@ export const test = base.extend({
 
 export { expect };
 
-/** The frame the app runs in on the Remote Connections page. */
-export const appFrame = page => page.frameLocator('#app');
+/** The frame the computer's screen shows in on the /remote page. */
+export const appFrame = page => page.frameLocator('app-remote iframe#app');

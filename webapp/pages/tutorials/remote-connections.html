@@ -53,17 +53,17 @@
 	<meta name="theme-color" content="#FF2E46" />
 
 	<meta name="author" content="Erik Gassler">
-	<meta name="description" content="Turn on Remote Connections, then open your computer's Task Proxy in a browser anywhere, approved once and limited to what you allow.">
+	<meta name="description" content="Turn on Remote Connections, then open your computer's Task Proxy from www.taskproxy.com in a browser anywhere, signed in to your account.">
 
 	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
 	<meta property="og:title" content="Use Task Proxy from Another Computer: Tutorial: about 5 minutes">
 	<meta property="og:url" content="https://www.taskproxy.com/tutorials/remote-connections">
-	<meta property="og:description" content="Turn on Remote Connections, then open your computer's Task Proxy in a browser anywhere, approved once and limited to what you allow.">
+	<meta property="og:description" content="Turn on Remote Connections, then open your computer's Task Proxy from www.taskproxy.com in a browser anywhere, signed in to your account.">
 
 	<meta name="twitter:title" content="Use Task Proxy from Another Computer: Tutorial: about 5 minutes">
 	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/remote-connections">
 	<meta name="twitter:site" content="@stoicdreamsllc">
-	<meta name="twitter:description" content="Turn on Remote Connections, then open your computer's Task Proxy in a browser anywhere, approved once and limited to what you allow.">
+	<meta name="twitter:description" content="Turn on Remote Connections, then open your computer's Task Proxy from www.taskproxy.com in a browser anywhere, signed in to your account.">
 	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
 	<link rel="canonical" href="https://www.taskproxy.com/tutorials/remote-connections" />
 	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
@@ -84,11 +84,10 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
-	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="a13f199c7e">
+	<meta name="webui-prerender" content="fe5b36b9d6">
 </head>
 
 <body>
@@ -97,9 +96,9 @@
 		<div data-prerendered>
 <h2>What Remote Connections does</h2>
 
-<p><strong>Remote Connections</strong> lets you use Task Proxy on your computer from a browser somewhere else, such as a laptop or phone, at <a href="/remote/">www.taskproxy.com/remote/</a>. The browser shows your computer's own Task Proxy, running your computer's projects and scripts, so you can check on a build or a test run while you are away from your desk.</p>
+<p><strong>Remote Connections</strong> lets you use Task Proxy on your computer from a browser somewhere else, such as a laptop or phone, on www.taskproxy.com. The browser shows your computer's own Task Proxy, running your computer's projects and scripts, so you can check on a build or a test run while you are away from your desk.</p>
 <p>The browser connects straight to your computer. Your projects, files, and secrets stay on it.</p>
-<p>You'll need a Stoic Dreams account, signed in to in both places.</p>
+<p>You'll need a Stoic Dreams account, signed in to in both places: in Task Proxy on your computer, and with <strong>Sign In</strong> at the top of www.taskproxy.com.</p>
 
 <h2>1. Sign in on your computer</h2>
 
@@ -115,50 +114,49 @@
 <h2>3. Connect from a browser</h2>
 
 <ol>
-<li>On the other device, open <a href="/remote/">www.taskproxy.com/remote/</a> and sign in with the same account.</li>
-<li><strong>Your Computers</strong> lists each computer with Remote Connections on. Click <strong>Connect</strong> on yours.</li>
-<li>The first time, the browser shows a code and waits. On your computer, the browser shows under <strong>Waiting for Approval</strong>. Check its code matches the one on the browser, choose what it may do, and click <strong>Approve</strong>. If you don't recognize it, click <strong>Refuse</strong>.</li>
+<li>On the other device, open <a href="/">www.taskproxy.com</a> and click <strong>Sign In</strong> at the top right, with the same account.</li>
+<li>Click the account button at the top right. Its panel has <strong>Connect to Your Computers</strong>, a table of each computer with Remote Connections on. Click <strong>Connect</strong> on yours.</li>
+<li>The site opens its <a href="/remote">Remote Connections</a> page, which says <strong>Connecting</strong> while it takes a moment, then shows your computer's Task Proxy, filling the page.</li>
 </ol>
-<p>From then on, that browser connects straight away. Reloading the page connects again, and <strong>Disconnect</strong> closes the connection.</p>
-
-<p>Approve a browser only when its code matches the one it shows. A refused browser can't ask again until you choose <strong>Allow to Ask Again</strong>.</p>
-
+<p>A browser signed in to your account connects straight away: nobody has to approve it on the computer. If it can't connect, you're taken back to the table, where an alert under that computer says why.</p>
+<p>Reloading the page connects again. <strong>Disconnect</strong>, or leaving the page, closes the connection, and the page then says <strong>Not Connected</strong>.</p>
 
 <h2>4. Choose what each browser may do</h2>
 
-<p>Each approved browser has its own level, which you can change at any time under <strong>Approved Browsers</strong>:</p>
+<p>A browser that connects is listed under <strong>Browsers</strong> in Task Proxy on your computer, and may do everything there. You can lower its level at any time:</p>
 <table><thead><tr><th style="text-align: left">Level</th><th style="text-align: left">It may</th></tr></thead><tbody>
 <tr><td style="text-align: left"><strong>View</strong></td><td style="text-align: left">Look at projects, changes, and runs</td></tr>
 <tr><td style="text-align: left"><strong>Work</strong></td><td style="text-align: left">Also edit, set variables, and run trusted scripts</td></tr>
 <tr><td style="text-align: left"><strong>Commit</strong></td><td style="text-align: left">Also commit, pull, push, and change branches</td></tr>
 </tbody></table>
-<p><strong>Remove</strong> takes its approval away and disconnects it. <strong>Show Activity</strong> lists what each browser did, without what it sent.</p>
+<p><strong>Disconnect</strong> ends its connection. <strong>Remove</strong> disconnects it and keeps it out for 10 minutes; <strong>Let It Connect</strong> lets it back sooner. <strong>Show Activity</strong> lists what each browser did, without what it sent.</p>
 <p>A browser opens the app on a page of its own, so it never moves what you see on the computer. Turning Remote Connections on or off, and changing what a browser may do, can only be done on the computer itself.</p>
 
 <h2>5. Connect your computers to each other</h2>
 
 <p>Task Proxy on one of your computers can use Task Proxy on another, signed in to the same account, just as a browser does. Turn on Remote Connections on both, then:</p>
 <ol>
-<li>In <strong>Tools</strong>, <strong>Account</strong>, under <strong>Remote Connections</strong>, <strong>Your Computers</strong> lists your other computers. Click <strong>Connect</strong> on one.</li>
-<li>On that computer, this one shows under <strong>Waiting for Approval</strong> with a computer's icon. Approve it when its code matches the one shown on this computer, and choose what it may do there.</li>
-<li>Once connected, <strong>Open Screen</strong> shows that computer's Task Proxy here: its projects, Files, Git Controller and Terminals, working on that computer. While its screen has focus, your keys go to it, Tab included; press <strong>Shift+Escape</strong> to take them back.</li>
+<li>In <strong>Tools</strong>, <strong>Account</strong>, under <strong>Remote Connections</strong>, <strong>Your Computers</strong> is a table of your other computers. On the computer you want to use, turn on <strong>Allow</strong> for this one.</li>
+<li>Back on this computer, click <strong>Connect</strong> in that computer's row. Until it's allowed there, its row says <strong>Not allowed there</strong>, and connects as soon as <strong>Allow</strong> is turned on.</li>
+<li>Once connected, the screen button in its row shows that computer's Task Proxy here: its projects, Files, Git Controller and Terminals, working on that computer. While its screen has focus, your keys go to it, Tab included; press <strong>Shift+Escape</strong> to take them back.</li>
 </ol>
-<p><strong>One way or both ways.</strong> Approving a computer lets it use the one that approved it, and nothing more: it gets nothing on its own computer in return. For two computers to use each other, approve each on the other.</p>
+<p><strong>One way or both ways.</strong> Allowing a computer lets it use the one that allowed it, and nothing more: it gets nothing on its own computer in return. For two computers to use each other, allow each on the other.</p>
 <p><strong>Spreading the work:</strong></p>
 <ul>
 <li><strong>Run on:</strong> when a connected computer has the open project too (the same git remote), page scripts, favorites, and scripts in Terminals offer a <strong>Run on</strong> choice. The script runs there, from that computer's own copy of the project, and its output shows in Terminals here.</li>
 <li><strong>AI on another computer:</strong> on the <strong>AI</strong> tab, add <strong>A provider on another of your computers</strong> to write commit messages, reviews, and drafts with a model running there, such as its Ollama. Its keys stay on it.</li>
-<li><strong>Synced variables:</strong> approve your computers for sync under <strong>Sync Variables</strong> on the <strong>Remote Connections</strong> tab, and the tokens and other variables you choose stay the same on all of them (<a href="/tutorials/variables-and-environments">Variables and environments</a>). Values go straight between your computers, never through our servers.</li>
-<li><strong>Three computers:</strong> open one computer's screen from another, and its Write with AI can use a model on a third. Each step is a connection you approved, at the level you chose, and Task Proxy stops any command that would go round in a loop.</li>
+<li><strong>Synced variables:</strong> your computers that allow each other sync the tokens and other variables you choose while they're connected, so they stay the same on all of them (<a href="/tutorials/variables-and-environments">Variables and environments</a>). Values go straight between your computers, never through our servers.</li>
+<li><strong>Three computers:</strong> open one computer's screen from another, and its Write with AI can use a model on a third. Each step is a connection you allowed, and Task Proxy stops any command that would go round in a loop.</li>
 </ul>
-<p>Task Proxy remembers each computer the first time it connects. If that computer's key changes, as after installing Task Proxy there again, it warns you and connects only once you choose <strong>Trust New Key</strong>.</p>
+<p>Task Proxy remembers each computer the first time it connects. If that computer's key changes, as after installing Task Proxy there again, its row says <strong>Key changed</strong>, and it connects only once you choose <strong>Trust New Key</strong>. A browser does the same: the alert under that computer says its key has changed, and it connects only once you choose <strong>Trust the New Key</strong> there.</p>
 
 <h2>If it won't connect</h2>
 
 <ul>
 <li><strong>None of your computers show:</strong> check Task Proxy is open on the computer, signed in to the same account, with Remote Connections on. Your Computers lists only the other computers, never the one you're on.</li>
 <li><strong>The computer answered, but no connection could be made:</strong> some networks don't allow a direct connection. Try from the same Wi-Fi, or over a VPN.</li>
-<li><strong>Different versions:</strong> update Task Proxy on the computer, or reload the page.</li>
+<li><strong>Different versions:</strong> update Task Proxy on the computer, or reload the page. A computer on an older version of Task Proxy, from before browsers connected without approval, can't be connected to until it's updated.</li>
+<li><strong>The browser was refused:</strong> it was removed in Task Proxy on that computer in the last 10 minutes, or this device's clock is more than 2 minutes off.</li>
 <li><strong>Signing in doesn't stick:</strong> your browser may be blocking the sign-in cookie. Allow cookies for the site, then sign in again.</li>
 </ul>
 
@@ -187,10 +185,10 @@
 			<webui-myfi-info sign-in-label="Sign In">
 				<template slot="panel-content">
 					<webui-flex column gap="0.5rem" class="account-remote">
-						<strong>Remote Connections</strong>
+						<strong>Connect to Your Computers</strong>
 						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
-						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
-						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+						<!-- Connect opens /remote, one of the site's pages, which shows the computer's screen. -->
+						<app-remote-computers></app-remote-computers>
 					</webui-flex>
 				</template>
 			</webui-myfi-info>

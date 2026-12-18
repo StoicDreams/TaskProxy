@@ -94,7 +94,7 @@ If another action already uses those keys in the same place, Task Proxy says so 
 Your keys belong to you, not to a project, so they work the same in every project.
 
 - **Export**, at the top right of the tab, saves them as a file, and **Import** beside it reads one in. Ctrl is Cmd on a Mac, so a file from either works on both.
-- **Sync this keymap with your computers** carries it to your other computers approved for sync, once it's turned on there too. See [Use Task Proxy from another computer](/tutorials/remote-connections).
+- **Sync this keymap with your computers** carries it to your other computers allowed under Remote Connections, once it's turned on there too. See [Use Task Proxy from another computer](/tutorials/remote-connections).
 
 </webui-page-segment>
 

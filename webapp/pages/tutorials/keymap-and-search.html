@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="6878d49e3a">
+	<meta name="webui-prerender" content="c812b1d453">
 </head>
 
 <body>
@@ -150,7 +150,7 @@
 <p>Your keys belong to you, not to a project, so they work the same in every project.</p>
 <ul>
 <li><strong>Export</strong>, at the top right of the tab, saves them as a file, and <strong>Import</strong> beside it reads one in. Ctrl is Cmd on a Mac, so a file from either works on both.</li>
-<li><strong>Sync this keymap with your computers</strong> carries it to your other computers approved for sync, once it's turned on there too. See <a href="/tutorials/remote-connections">Use Task Proxy from another computer</a>.</li>
+<li><strong>Sync this keymap with your computers</strong> carries it to your other computers allowed under Remote Connections, once it's turned on there too. See <a href="/tutorials/remote-connections">Use Task Proxy from another computer</a>.</li>
 </ul>
 
 <h2>Shortcuts to start with</h2>
@@ -196,10 +196,10 @@
 			<webui-myfi-info sign-in-label="Sign In">
 				<template slot="panel-content">
 					<webui-flex column gap="0.5rem" class="account-remote">
-						<strong>Remote Connections</strong>
+						<strong>Connect to Your Computers</strong>
 						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
-						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
-						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+						<!-- Connect opens /remote, one of the site's pages, which shows the computer's screen. -->
+						<app-remote-computers></app-remote-computers>
 					</webui-flex>
 				</template>
 			</webui-myfi-info>

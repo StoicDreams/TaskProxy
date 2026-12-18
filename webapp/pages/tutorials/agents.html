@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="4e9dc9a70e">
+	<meta name="webui-prerender" content="3d8ec235b3">
 </head>
 
 <body>
@@ -231,10 +231,10 @@
 			<webui-myfi-info sign-in-label="Sign In">
 				<template slot="panel-content">
 					<webui-flex column gap="0.5rem" class="account-remote">
-						<strong>Remote Connections</strong>
+						<strong>Connect to Your Computers</strong>
 						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
-						<!-- /remote/ is a page of its own, outside the site, so it is opened in place of the site rather than as one of its pages. -->
-						<webui-link href="/remote/" target="_top" icon="circle_desktop|backing|bordered">Connect to Your Computers</webui-link>
+						<!-- Connect opens /remote, one of the site's pages, which shows the computer's screen. -->
+						<app-remote-computers></app-remote-computers>
 					</webui-flex>
 				</template>
 			</webui-myfi-info>

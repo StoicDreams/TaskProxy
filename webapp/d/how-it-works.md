@@ -42,7 +42,7 @@ Everything personal stays on your computer, encrypted.
 | Servers, services, and database connections, in `servers.json`, `services.json`, and `databases.json` | The VPN profile and its sign-in, and port forwards |
 | Log sources, formats, and reports, in `logs/` | Log indexes, read from your sources |
 | Setup requirements and triggers, in `setup.json` and `triggers.json` | Which triggers run on this computer |
-| Runbooks' records, in `runbooks/` | Remote Connections, and the browsers you approved |
+| Runbooks' records, in `runbooks/` | Remote Connections, the browsers that connected, and the computers you allowed |
 
 Scripts are ordinary `.ps1` files, so they live wherever you keep them in the project, and are shared like any other file.
 

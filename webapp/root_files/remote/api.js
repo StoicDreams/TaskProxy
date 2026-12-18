@@ -1,5 +1,6 @@
-// The calls the Remote Connections page makes to api.myfi.ws, signed in with this site's own session cookie, as the
-// Web UI loader makes them (fetchApi in MyFiCDN's loader.js). The cookie is HttpOnly, so this page never reads it.
+// The calls Remote Connections makes to api.myfi.ws, signed in with the site's own session cookie from the site's
+// sign-in, as the Web UI loader makes them (fetchApi in MyFiCDN's loader.js). The cookie is HttpOnly, so nothing here
+// reads it.
 export const API = 'https://api.myfi.ws';
 
 /** A failed call, with the API's status and its reason when it gave one. */
@@ -35,7 +36,7 @@ async function call(path, body, method = 'POST') {
     return parsed(text);
 }
 
-/** An answer's JSON, or its text when it isn't JSON, as the sign-in's "Signin Successful". */
+/** An answer's JSON, or its text when it isn't JSON. */
 function parsed(text) {
     if (!text) return null;
     try {
@@ -46,18 +47,6 @@ function parsed(text) {
 }
 
 export const api = {
-    /** Exchanges the code stoicdreams.com sends back after signing in for this site's session. */
-    async signIn(code) {
-        await call('user/signin/code', { code });
-    },
-    /** Whether this browser is signed in on this site. */
-    async isSignedIn() {
-        try {
-            return Number(await call('user/roles', undefined, 'GET')) > 0;
-        } catch {
-            return false;
-        }
-    },
     /** This account's computers with Remote Connections on: `{desktopId, name, publicKey, active, lastSeen}`. */
     async desktops() {
         return (await call('remote/desktops', undefined, 'GET'))?.desktops || [];
@@ -78,13 +67,5 @@ export const api = {
         if (!response.ok) throw failure(response.status, text);
         return JSON.parse(text).answer;
     },
-    /** Turns Remote Connections off for a computer. */
-    async turnOff(desktopId) {
-        await call('remote/desktop', { desktopId }, 'DELETE');
-    },
 };
 
-/** The address that signs this site in on www.stoicdreams.com and comes back to `path`. */
-export function signInUrl(path = '/remote/') {
-    return `https://www.stoicdreams.com/signin?domain=${encodeURIComponent(location.hostname)}&return=${encodeURIComponent(path)}`;
-}

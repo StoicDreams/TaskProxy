@@ -25,27 +25,24 @@ const call = (path, body) => fetch(`https://api.myfi.ws/${path}`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
 }).then(response => response.json());
 
-/** The code people compare, worked out from a browser's key. */
-async function codeOf(key) {
-    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', fromBase64url(key)));
-    const letters = Array.from(hash.subarray(0, 6), byte => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[byte % 32]).join('');
-    return `${letters.substring(0, 3)}-${letters.substring(3)}`;
-}
-
 const desktop = window.desktop = {
     id: crypto.randomUUID(),
     name: 'Test Desktop',
     version: 3,
     privateKey: null,
     publicKey: publicOf(FIXED_KEY),
-    /** Approves the first browser that asks, as when someone approved it on the computer. */
-    approveFirst: false,
+    /**
+     * How it answers a browser it hasn't refused: `ok`, as Task Proxy does now for a browser signed in to the
+     * account, or `approval`, as an older Task Proxy that kept each new browser waiting for someone to approve it.
+     */
+    answers: 'ok',
     /** 'wrong' signs answers with a key that isn't the computer's, and 'none' leaves the signature out. */
     signing: 'own',
     /** Answers `ok` and then never connects, as a computer on a network this browser can't reach. */
     unreachable: false,
-    approved: [],
-    waiting: [],
+    /** The browsers that connected, as the computer lists them: `{key, name, added}`. */
+    browsers: [],
+    /** The keys of browsers removed on the computer, which it refuses for a while. */
     refused: [],
     /** Each offer read, with why it was refused when it was: `{offer, problem}`. */
     offers: [],
@@ -72,27 +69,12 @@ const desktop = window.desktop = {
         this.publicKey = toBase64url(await crypto.subtle.exportKey('raw', keys.publicKey));
         return this.publicKey;
     },
-    /** Approves a waiting browser on the computer, by its key. */
-    approve(key) {
-        const asked = this.waiting.find(item => item.key === key);
-        if (!asked) return false;
-        this.waiting = this.waiting.filter(item => item !== asked);
-        this.approved.push({ key, name: asked.name, added: Date.now() });
-        return true;
-    },
-    /** Removes an approved browser, ending its connection, or refuses a waiting one. */
+    /** Removes a browser on the computer, ending its connection and refusing it from then on. */
     remove(key) {
-        if (this.waiting.some(item => item.key === key)) this.refused.push(key);
-        this.waiting = this.waiting.filter(item => item.key !== key);
-        this.approved = this.approved.filter(item => item.key !== key);
+        this.refused.push(key);
+        this.browsers = this.browsers.filter(item => item.key !== key);
         for (const connection of this.connections.filter(item => item.key === key)) connection.peer.close();
         this.connections = this.connections.filter(item => item.key !== key);
-    },
-    async browsers(asking) {
-        return {
-            approved: await Promise.all(this.approved.map(async item => ({ ...item, code: await codeOf(item.key), current: item.key === asking }))),
-            waiting: await Promise.all(this.waiting.map(async item => ({ ...item, code: await codeOf(item.key) }))),
-        };
     },
     /** Why an offer isn't accepted, or '' (the protocol page's checks 1 to 3). */
     async problemWith(offer) {
@@ -115,14 +97,10 @@ const desktop = window.desktop = {
         const problem = await this.problemWith(offer);
         this.offers.push({ offer, problem });
         let status = 'refused';
-        if (!problem && !this.refused.includes(offer.browserKey)) {
-            if (this.approveFirst && !this.approved.length) this.approved.push({ key: offer.browserKey, name: offer.browserName, added: Date.now() });
-            status = this.approved.some(item => item.key === offer.browserKey) ? 'ok' : 'approval';
-        }
-        if (status === 'approval') {
-            const asked = this.waiting.find(item => item.key === offer.browserKey);
-            if (asked) asked.asked = Date.now();
-            else if (this.waiting.length < 10) this.waiting.push({ key: offer.browserKey, name: offer.browserName, asked: Date.now() });
+        if (!problem && !this.refused.includes(offer.browserKey)) status = this.answers === 'approval' ? 'approval' : 'ok';
+        // A browser signed in to the account connects at once, and is listed from then on.
+        if (status === 'ok' && !this.browsers.some(item => item.key === offer.browserKey)) {
+            this.browsers.push({ key: offer.browserKey, name: offer.browserName, added: Date.now() });
         }
         let peer, opened, sdp;
         if (status === 'ok') {
@@ -171,21 +149,7 @@ const desktop = window.desktop = {
             if ('ping' in message) return sendMessage({ pong: message.ping });
             this.log.push(message.cmd);
             try {
-                let value;
-                switch (message.cmd) {
-                    case 'remote_browsers': value = await this.browsers(key); break;
-                    case 'remote_browser_approve':
-                        this.approve(message.args.key);
-                        value = await this.browsers(key);
-                        break;
-                    case 'remote_browser_remove':
-                        // Answered first, since removing the browser that asked ends its connection.
-                        if (message.args.key === key) return this.remove(key);
-                        this.remove(message.args.key);
-                        value = await this.browsers(key);
-                        break;
-                    default: value = await this.commands[message.cmd](message.args);
-                }
+                const value = await this.commands[message.cmd](message.args);
                 sendMessage({ id: message.id, ok: true, value });
             } catch (error) {
                 sendMessage({ id: message.id, ok: false, error: `${error?.message || error}` });
