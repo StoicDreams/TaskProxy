@@ -163,6 +163,10 @@ test.describe('connecting', () => {
         await connectLaptop(page);
         await page.evaluate(() => remoteStandIn.fail({ kind: 'key-changed', message: 'Laptop\'s key has changed.', detail: 'Don\'t trust the new key unless you know why.' }));
         await expect(list(page).locator('tr.failure')).toContainText('Laptop\'s key has changed.');
+        // Back on the page it came from, once /remote has gone: leaving it then never ends the new try (it ended it
+        // when /about loaded after the failure showed, 2026-12-18)
+        await expect.poll(() => page.evaluate(() => location.pathname)).toBe('/about');
+        await expect(page.locator('app-remote')).toHaveCount(0);
         await list(page).getByRole('button', { name: 'Trust the New Key' }).click();
         await expect.poll(() => page.evaluate(() => location.pathname)).toBe('/remote');
         expect((await standIn(page)).calls).toEqual([['connect', 'd-1', false], ['connect', 'd-1', true]]);

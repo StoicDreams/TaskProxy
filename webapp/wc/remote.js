@@ -68,7 +68,11 @@
         },
         disconnected() {
             const t = this;
-            // Moving the element fires this too, and then reconnected: only leaving the page ends the connection.
+            // Moving the element fires this too, and then reconnected: only leaving the page ends the connection, and
+            // only one going when it was left. A failed one returns to the page it came from, which takes this page's
+            // place only once it loads: by then a try started from the Account panel (Trust the New Key) is the
+            // panel's, and ending it would cancel it.
+            const ending = t._session && t._session.status !== 'idle';
             setTimeout(() => {
                 if (t.isConnected) return;
                 t._unwatch?.();
@@ -77,6 +81,7 @@
                 const session = t._session;
                 if (!session) return;
                 session.hide();
+                if (!ending) return;
                 session.cancel();
                 session.disconnect('Disconnected.');
             });
