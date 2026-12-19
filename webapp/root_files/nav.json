@@ -311,6 +311,11 @@
         "url": "/proxy-terminal"
     },
     {
+        "name": "Feature Requests",
+        "icon": "lightbulb|bordered",
+        "url": "/feature-requests"
+    },
+    {
         "name": "Versions",
         "icon": "history",
         "url": "/versions"
