@@ -50,7 +50,7 @@ export function failureText(name, error) {
         case 'approval':
             return [`Couldn't connect to ${name}.`, 'Task Proxy on that computer is an older version, which waits for each browser to be approved. Update Task Proxy on that computer, then connect again.'];
         case 'unreachable':
-            return [`This browser and ${name} couldn't reach each other.`, 'The computer answered, but its network and this one don\'t allow a direct connection, and there is no relay. Try from another network, such as the same Wi-Fi or a VPN.'];
+            return [`This browser and ${name} couldn't reach each other.`, 'The computer answered, but no way through was found, directly or through Task Proxy\'s relay. Update Task Proxy on that computer, so it can use the relay too, then try again. If it still fails, this network may block the relay: try another, such as mobile data.'];
         case 'version':
             return [`Couldn't connect to ${name}.`, 'This page and Task Proxy on the computer are different versions. Update Task Proxy on the computer, or reload this page.'];
         case 'key-changed':

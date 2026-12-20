@@ -98,7 +98,7 @@ Task Proxy remembers each computer the first time it connects. If that computer'
 <webui-page-segment elevation="10">
 
 - **None of your computers show:** check Task Proxy is open on the computer, signed in to the same account, with Remote Connections on. Your Computers lists only the other computers, never the one you're on.
-- **The computer answered, but no connection could be made:** some networks don't allow a direct connection. Try from the same Wi-Fi, or over a VPN.
+- **The computer answered, but no connection could be made:** when a direct connection isn't possible, as behind a firewall or between networks that hide their addresses, the connection goes through Task Proxy's relay, still encrypted end to end. If even that fails, update Task Proxy on the computer, or try another network, such as mobile data, in case this one blocks the relay.
 - **Different versions:** update Task Proxy on the computer, or reload the page. A computer on an older version of Task Proxy, from before browsers connected without approval, can't be connected to until it's updated.
 - **The browser was refused:** it was removed in Task Proxy on that computer in the last 10 minutes, or this device's clock is more than 2 minutes off.
 - **Signing in doesn't stick:** your browser may be blocking the sign-in cookie. Allow cookies for the site, then sign in again.
