@@ -16,5 +16,11 @@
     "icon": "rocket",
     "url": "/c526df71-b5a8-4eb1-944b-2b66797b4b0e",
     "children": null
+  },
+  {
+    "name": "Previews",
+    "icon": "grid|theme:warning|shade:tri|fill",
+    "url": "/8b2b95e7-038a-47db-8ce4-1e138fcd403b",
+    "children": null
   }
 ]
