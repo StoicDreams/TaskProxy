@@ -169,7 +169,7 @@ test('each way a connection isn\'t made is said in words a person can act on', (
     expect(failureText('Laptop', new ConnectError('off', 'Remote Connections is off on it.'))).toEqual(['Couldn\'t connect to Laptop.', 'Remote Connections is off on it.']);
     expect(failureText('Laptop', new ConnectError('refused'))[0]).toBe('Laptop refused this browser.');
     expect(failureText('Laptop', new ConnectError('refused'))[1]).not.toMatch(/approv/i);
-    expect(failureText('Laptop', new ConnectError('unreachable'))[1]).toContain('there is no relay');
+    expect(failureText('Laptop', new ConnectError('unreachable'))[1]).toContain('Update Task Proxy on that computer, so it can use the relay');
     expect(failureText('Laptop', new ConnectError('version'))[1]).toBe('This page and Task Proxy on the computer are different versions. Update Task Proxy on the computer, or reload this page.');
     expect(failureText('Laptop', new Error('You are signed out. Sign in again.'))).toEqual(['Couldn\'t connect to Laptop.', 'You are signed out. Sign in again.']);
 });

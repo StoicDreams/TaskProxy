@@ -308,7 +308,7 @@ test.describe('connecting', () => {
         await expect.poll(() => api.answersGiven).toBe(1);
         await expect(remote(page).getByRole('heading', { name: 'Connecting to Test Desktop' })).toBeVisible();
         await page.clock.fastForward(30000);
-        await failedWith(page, 'This browser and Test Desktop couldn\'t reach each other.', 'there is no relay');
+        await failedWith(page, 'This browser and Test Desktop couldn\'t reach each other.', 'Update Task Proxy on that computer, so it can use the relay');
     });
 
     test('a computer on another version of the protocol says to update', async ({ page, site, api, desktop }) => {

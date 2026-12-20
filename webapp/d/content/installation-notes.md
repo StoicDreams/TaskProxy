@@ -6,6 +6,7 @@
         <webui-paper>
             Use the EXE installer to install for the current user - installs in the `C:/Users/*` folder.
             Use the MSI installer to install for all users - installs in the `Program Files` folder.
+            Each copy updates itself with the installer it came from. Keep only one of them on a computer: with both, a shortcut may start the other copy.
         </webui-paper>
     </webui-flex>
     <webui-button slot="tabs" style="--theme-color: var(--color-null); --theme-color-offset: var(--color-null-offset);">Mac</webui-button>
