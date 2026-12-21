@@ -11,24 +11,24 @@
     function sortVersions(items) {
         // sort items by version
         items.sort((a, b) => {
-            let aVersion = a.version.split('.');
-            let bVersion = b.version.split('.');
-            if (parseInt(aVersion[0]) > parseInt(bVersion[0])) {
+            const aVersion = a.version.split('.');
+            const bVersion = b.version.split('.');
+            if (parseInt(aVersion[0], 10) > parseInt(bVersion[0], 10)) {
                 return -1;
             }
-            if (parseInt(aVersion[0]) < parseInt(bVersion[0])) {
+            if (parseInt(aVersion[0], 10) < parseInt(bVersion[0], 10)) {
                 return 1;
             }
-            if (parseInt(aVersion[1]) > parseInt(bVersion[1])) {
+            if (parseInt(aVersion[1], 10) > parseInt(bVersion[1], 10)) {
                 return -1;
             }
-            if (parseInt(aVersion[1]) < parseInt(bVersion[1])) {
+            if (parseInt(aVersion[1], 10) < parseInt(bVersion[1], 10)) {
                 return 1;
             }
-            if (parseInt(aVersion[2]) > parseInt(bVersion[2])) {
+            if (parseInt(aVersion[2], 10) > parseInt(bVersion[2], 10)) {
                 return -1;
             }
-            if (parseInt(aVersion[2]) < parseInt(bVersion[2])) {
+            if (parseInt(aVersion[2], 10) < parseInt(bVersion[2], 10)) {
                 return 1;
             }
             return 0;
@@ -40,22 +40,14 @@
             t._title = webui.create('h2', { html: 'Task Proxy Desktop Releases' });
             t._tabs = webui.create('webui-tabs', { html: template, theme: 'secondary', index: '1', 'transition-timing': '200', 'data-subscribe': 'session-platform-tab-index:setTab' });
         },
-        attr: ['example'],
-        attrChanged(property, value) {
-            const t = this;
-            switch (property) {
-                case 'example':
-                    break;
-            }
-        },
         connected() {
             const t = this;
             t.parentNode.insertBefore(t._title, t);
             t.parentNode.insertBefore(t._tabs, t);
             t.remove();
-            let tabWin = t._tabs.querySelector('#latest-windows');
-            let tabMac = t._tabs.querySelector('#latest-mac');
-            let tabUbuntu = t._tabs.querySelector('#latest-ubuntu');
+            const tabWin = t._tabs.querySelector('#latest-windows');
+            const tabMac = t._tabs.querySelector('#latest-mac');
+            const tabUbuntu = t._tabs.querySelector('#latest-ubuntu');
             // Names, versions, and links in apps.json are data, so they are set as text and attributes, never as HTML.
             function fileName(name) {
                 return name.endsWith('.msi') ? "Windows x64 MSI Installer" : name.endsWith('.exe') ? "Windows x64 EXE Installer" : name.endsWith('.dmg') ? "Mac DMG" : name.endsWith('.deb') ? "Linux amd64 DEB" : name.endsWith('.AppImage') ? "Linux amd64 AppImage" : name;
@@ -66,7 +58,7 @@
                     return;
                 }
                 sortVersions(items);
-                let tabs = webui.create('webui-tabs', { theme: 'tertiary', vertical: '' });
+                const tabs = webui.create('webui-tabs', { theme: 'tertiary', vertical: '' });
                 let version = null;
                 let files = null;
                 let notes = null;
@@ -75,8 +67,8 @@
                         // Release notes of every version but the last listed stack their content in a column.
                         if (notes) notes.className = 'd-flex gap-0 flex-column';
                         version = item.version;
-                        let notesFile = versions && versions[version];
-                        let grid = webui.create('webui-grid', { columns: `${(notesFile ? "max-content " : "")}1fr`, gap: '20', class: 'pa-3', slot: 'content', theme: 'inherit' });
+                        const notesFile = versions?.[version];
+                        const grid = webui.create('webui-grid', { columns: `${(notesFile ? "max-content " : "")}1fr`, gap: '20', class: 'pa-3', slot: 'content', theme: 'inherit' });
                         files = webui.create('webui-flex', { column: '', gap: '20' });
                         grid.appendChild(files);
                         notes = notesFile ? webui.create('webui-content', { nest: '', cache: '', src: `https://cdn.myfi.ws/apps/task-proxy/${notesFile}` }) : null;

@@ -285,13 +285,13 @@ test.describe('connecting', () => {
         await expect(failure(page)).toContainText('removed in Task Proxy on that computer');
     });
 
-    test('a computer that never answers says so', async ({ page, site, api, desktop }) => {
+    test('a computer that never answers says so', async ({ page, site, api, desktop: _desktop }) => {
         api.requestsEnd = true;
         await connectFromList(page, site, api);
         await failedWith(page, 'Test Desktop didn\'t answer.', 'Check that Task Proxy is open on it and signed in, then try again.');
     });
 
-    test('a computer turned off since it was listed says so, with the API\'s reason, above the list', async ({ page, site, api, desktop }) => {
+    test('a computer turned off since it was listed says so, with the API\'s reason, above the list', async ({ page, site, api, desktop: _desktop }) => {
         await openList(page, site, api);
         api.desktops = [];
         await computer(page).getByRole('button', { name: 'Connect' }).click();
@@ -360,7 +360,7 @@ test.describe('connected', () => {
         await expect.poll(() => desktop.evaluate(() => window.desktop.connections.length)).toBe(0);
     });
 
-    test('with the website\'s service worker, the screen still shows, and the one the app\'s frame used before is removed', async ({ page, site, api, desktop }) => {
+    test('with the website\'s service worker, the screen still shows, and the one the app\'s frame used before is removed', async ({ page, site, api, desktop: _desktop }) => {
         // A visitor who has been to the site has its service worker, which controls every page under /, and one who
         // used Remote Connections before the viewer has the worker that served the app's files at /remote/app/.
         await page.goto(`${site.origin}/__fixtures/blank.html`);

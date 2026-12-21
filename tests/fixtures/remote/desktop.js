@@ -25,7 +25,7 @@ const call = (path, body) => fetch(`https://api.myfi.ws/${path}`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
 }).then(response => response.json());
 
-const desktop = window.desktop = {
+const desktop = {
     id: crypto.randomUUID(),
     name: 'Test Desktop',
     version: 3,
@@ -188,6 +188,7 @@ const desktop = window.desktop = {
         }
     },
 };
+window.desktop = desktop;
 
 desktop.privateKey = await crypto.subtle.importKey('jwk', FIXED_KEY, KEY, false, ['sign']);
 window.desktopReady = true;

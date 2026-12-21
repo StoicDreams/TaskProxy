@@ -43,7 +43,7 @@ function sessionWith({ answer = 'ok', remembered = null, desktops = [laptop] } =
         storage: () => ({ getItem: key => items.get(key) ?? null, setItem: (key, value) => items.set(key, `${value}`), removeItem: key => items.delete(key) }),
         openApp: async (frame, connection, remote) => { frame.showing = { connection, remote }; },
         closeApp: frame => { frame.showing = null; },
-        async connect(desktop, key, own, api, options) {
+        async connect(desktop, key, own, _api, options) {
             asked.push({ desktopId: desktop.desktopId, key, own: own.publicKey, browserName: options.browserName });
             if (answer instanceof Error) throw answer;
             if (answer === 'wait') {

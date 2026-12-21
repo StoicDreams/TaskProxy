@@ -176,6 +176,7 @@ async function routeContext(context, api) {
     await context.addInitScript(() => {
         const Native = window.RTCPeerConnection;
         window.peerSettings = [];
+        // biome-ignore lint/complexity/useArrowFunction: it's called with `new`, which an arrow function can't be.
         window.RTCPeerConnection = function (settings) {
             window.peerSettings.push(JSON.parse(JSON.stringify(settings ?? null)));
             return new Native({ ...settings, iceServers: [] });
@@ -185,6 +186,7 @@ async function routeContext(context, api) {
 }
 
 export const test = base.extend({
+    // biome-ignore lint/correctness/noEmptyPattern: Playwright only takes a destructured object here.
     site: [async ({}, use) => {
         const site = await startServer();
         await use(site);

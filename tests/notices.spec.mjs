@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join('webapp', 'root_files', 'remote', 'THIRD-PARTY-NOTICES.txt');
 const temps = [];
-test.afterAll(() => temps.forEach(dir => rmSync(dir, { recursive: true, force: true })));
+test.afterAll(() => temps.forEach(dir => { rmSync(dir, { recursive: true, force: true }); }));
 
 function write(dir, path, text) {
     mkdirSync(dirname(join(dir, path)), { recursive: true });

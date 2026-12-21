@@ -9,32 +9,32 @@
     <webui-button slot="tabs">Linux / Ubuntu</webui-button>
     <webui-flex gap="20" class="pa-3" slot="content" theme="inherit" id="latest-ubuntu">Loading Linux release data...</webui-flex>`;
     function getLatest(items) {
-        let results = [];
+        const results = [];
         // sort items by version
         items.sort((a, b) => {
-            let aVersion = a.version.split('.');
-            let bVersion = b.version.split('.');
-            if (parseInt(aVersion[0]) > parseInt(bVersion[0])) {
+            const aVersion = a.version.split('.');
+            const bVersion = b.version.split('.');
+            if (parseInt(aVersion[0], 10) > parseInt(bVersion[0], 10)) {
                 return -1;
             }
-            if (parseInt(aVersion[0]) < parseInt(bVersion[0])) {
+            if (parseInt(aVersion[0], 10) < parseInt(bVersion[0], 10)) {
                 return 1;
             }
-            if (parseInt(aVersion[1]) > parseInt(bVersion[1])) {
+            if (parseInt(aVersion[1], 10) > parseInt(bVersion[1], 10)) {
                 return -1;
             }
-            if (parseInt(aVersion[1]) < parseInt(bVersion[1])) {
+            if (parseInt(aVersion[1], 10) < parseInt(bVersion[1], 10)) {
                 return 1;
             }
-            if (parseInt(aVersion[2]) > parseInt(bVersion[2])) {
+            if (parseInt(aVersion[2], 10) > parseInt(bVersion[2], 10)) {
                 return -1;
             }
-            if (parseInt(aVersion[2]) < parseInt(bVersion[2])) {
+            if (parseInt(aVersion[2], 10) < parseInt(bVersion[2], 10)) {
                 return 1;
             }
             return 0;
         });
-        let useVersion = items[0].version;
+        const useVersion = items[0].version;
         items.forEach(item => {
             if (item.version === useVersion) {
                 results.push(item);
@@ -53,20 +53,20 @@
             t.parentNode.insertBefore(t._title, t);
             t.parentNode.insertBefore(t._tabs, t);
             // Names, versions, and links in apps.json are data, so they are set as text and attributes, never as HTML.
-            let rnp = document.createTextNode("");
+            const rnp = document.createTextNode("");
             t.parentNode.insertBefore(rnp, t);
             t.remove();
-            let tabWin = t._tabs.querySelector('#latest-windows');
-            let tabMac = t._tabs.querySelector('#latest-mac');
-            let tabUbuntu = t._tabs.querySelector('#latest-ubuntu');
+            const tabWin = t._tabs.querySelector('#latest-windows');
+            const tabMac = t._tabs.querySelector('#latest-mac');
+            const tabUbuntu = t._tabs.querySelector('#latest-ubuntu');
             webui.fetchWithCache('https://cdn.myfi.ws/apps/task-proxy/apps.json', true).then(json => {
                 if (json.win && json.win.length > 0) {
-                    let latest = getLatest(json.win);
-                    let version = `${latest[0].version}`;
+                    const latest = getLatest(json.win);
+                    const version = `${latest[0].version}`;
                     t._title.innerText = `Latest Release (Version ${version})`;
                     tabWin.innerHTML = ``;
                     latest.forEach(item => {
-                        let name = item.name.endsWith('.msi') ? "Windows x64 MSI Installer" : item.name.endsWith('.exe') ? "Windows x64 EXE Installer" : item.name;
+                        const name = item.name.endsWith('.msi') ? "Windows x64 MSI Installer" : item.name.endsWith('.exe') ? "Windows x64 EXE Installer" : item.name;
                         tabWin.appendChild(webui.create('a', { 'text': name, 'href': item.file }));
                     });
                     if (json.versions[version]) {
@@ -76,10 +76,10 @@
                     tabWin.innerHTML = `There are currently no releases available for Windows.`;
                 }
                 if (json.mac && json.mac.length > 0) {
-                    let latest = getLatest(json.mac);
+                    const latest = getLatest(json.mac);
                     tabMac.innerHTML = ``;
                     latest.forEach(item => {
-                        let name = item.name.endsWith('.dmg') ? "Mac DMG" : item.name;
+                        const name = item.name.endsWith('.dmg') ? "Mac DMG" : item.name;
                         tabMac.appendChild(webui.create('a', { 'text': name, 'href': item.file }));
                     });
 
@@ -87,10 +87,10 @@
                     tabMac.innerHTML = `There are currently no releases available for Mac.`;
                 }
                 if (json.ubu && json.ubu.length > 0) {
-                    let latest = getLatest(json.ubu);
+                    const latest = getLatest(json.ubu);
                     tabUbuntu.innerHTML = ``;
                     latest.forEach(item => {
-                        let name = item.name.endsWith('.deb') ? "Linux amd64 DEB" : item.name.endsWith('.AppImage') ? "Linux amd64 AppImage" : item.name;
+                        const name = item.name.endsWith('.deb') ? "Linux amd64 DEB" : item.name.endsWith('.AppImage') ? "Linux amd64 AppImage" : item.name;
                         tabUbuntu.appendChild(webui.create('a', { 'text': name, 'href': item.file }));
                     });
                 } else {

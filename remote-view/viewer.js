@@ -125,12 +125,12 @@ async function start() {
     const bindings = window.wasmBindings || await new Promise(resolve =>
         addEventListener('TrunkApplicationStarted', () => resolve(window.wasmBindings), { once: true }));
     const size = () => ({ width: innerWidth, height: innerHeight, ppp: devicePixelRatio || 1 });
-    const fit = () => {
+    const fitScreen = () => {
         const { width, height, ppp } = size();
         screen.width = Math.max(1, Math.round(width * ppp));
         screen.height = Math.max(1, Math.round(height * ppp));
     };
-    fit();
+    fitScreen();
     let viewer;
     try {
         viewer = await bindings.Viewer.create(screen);
@@ -140,7 +140,7 @@ async function start() {
     }
     let id = null;
     let seq = 0;
-    let sendBatch = async events => {
+    const sendBatch = async events => {
         if (id === null) return;
         const { width, height, ppp } = size();
         await connection.request('remote_screen_input', { id, input: { size: [width, height], ppp, events } });
@@ -227,7 +227,7 @@ async function start() {
     // The screen ends with the page, rather than waiting a minute for nobody
     addEventListener('pagehide', () => id !== null && connection.request('remote_screen_close', { id }).catch(() => { }));
     addEventListener('resize', () => {
-        fit();
+        fitScreen();
         viewer.resize(screen.width, screen.height);
         send({ t: 'size' });
     });

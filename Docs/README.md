@@ -1,6 +1,6 @@
 # Task Proxy
 
-[Version: 0.1.89](https://github.com/StoicDreams/TaskProxy)
+[Version: 0.1.90](https://github.com/StoicDreams/TaskProxy)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 

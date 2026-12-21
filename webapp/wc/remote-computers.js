@@ -20,7 +20,7 @@
 
     function when(time) {
         const date = new Date(Number(time));
-        return Number(time) > 0 && !isNaN(date) ? date.toLocaleString() : '';
+        return Number(time) > 0 && !Number.isNaN(date.getTime()) ? date.toLocaleString() : '';
     }
 
     async function listDesktops() {
