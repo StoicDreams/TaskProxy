@@ -77,11 +77,11 @@ The **Project** dropdown at the top of the left navigation opens a grid of tiles
 
 <webui-page-segment elevation="10">
 
-Settings' **Screen Saver** card blanks every monitor while you're away, made for OLED and HDR screens: dim, nearly all true black, and nothing kept in one place, so nothing burns in. Choose **Rainbow Shimmer**, **Drifting Stars**, **Drifting Clock** or **Pure Black**, watch it in the preview, and choose how long this computer is idle before it starts, or start it with **Start Now**. Any key, click or move of the mouse brings your screens back. It never locks your computer.
+The **Screen Saver** card on Tools' **Settings** tab blanks every monitor while you're away, made for OLED and HDR screens: dim, nearly all true black, and nothing kept in one place, so nothing burns in. Choose **Rainbow Shimmer**, **Drifting Stars**, **Drifting Clock** or **Pure Black**, watch it in the preview, and choose how long this computer is idle before it starts, or start it with **Start Now**. Any key, click or move of the mouse brings your screens back. It never locks your computer.
 
 Keeping a computer on to work on it from another? Turn on **Start while another computer or browser has screens open here**: once nobody has used that computer for 30 seconds its screens go dark, while its Task Proxy keeps working for you over [Remote Connections](/tutorials/remote-connections).
 
-<webui-loop-video src="/video/loops/screen-saver.mp4" poster="/video/loops/screen-saver.webp" alt="Settings' Screen Saver card, previewing Rainbow Shimmer, Drifting Stars and Drifting Clock, then turning on its idle timer"></webui-loop-video>
+<webui-loop-video src="/video/loops/screen-saver.mp4" poster="/video/loops/screen-saver.webp" alt="The Screen Saver card on Tools' Settings tab, previewing Rainbow Shimmer, Drifting Stars and Drifting Clock, then turning on its idle timer"></webui-loop-video>
 
 </webui-page-segment>
 

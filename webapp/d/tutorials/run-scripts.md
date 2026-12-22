@@ -108,14 +108,14 @@ A script can start something that outlives it, such as a dev server. To open tho
 
 <webui-page-segment elevation="10">
 
-A big build or test run can take every core and leave the rest of your computer sluggish. Open **Settings**, the gear at the bottom of the left navigation, and find the **Performance** card in the quick settings beside the tabs:
+A big build or test run can take every core and leave the rest of your computer sluggish. Open **Tools**, choose its **Settings** tab, and find the **Performance** card:
 
 - **Priority:** **Low** runs scripts below your other programs. **Lowest** gives them only the CPU time nothing else wants.
 - **CPU threads:** keeps scripts to some of your computer's threads. Tools that size themselves to the computer, such as cargo, start fewer jobs.
 
 The limits cover the scripts Task Proxy runs, from Terminals, pages, and favorites, along with everything they start. They apply to scripts started after a change, so a script already running keeps the limits it started with. Scripts opened in a separate terminal window are not limited, and macOS can only lower priority.
 
-<webui-loop-video src="/video/loops/script-performance.mp4" poster="/video/loops/script-performance.webp" alt="Settings' Performance card, choosing a lower priority and fewer CPU threads for scripts"></webui-loop-video>
+<webui-loop-video src="/video/loops/script-performance.mp4" poster="/video/loops/script-performance.webp" alt="The Performance card on Tools' Settings tab, choosing a lower priority and fewer CPU threads for scripts"></webui-loop-video>
 
 Run the same script many times a day? Make it a [favorite](/tutorials/favorites), and run it in one click from any page.
 

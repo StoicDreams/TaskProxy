@@ -50,17 +50,17 @@ Have several projects? Click **Add Multiple Projects** to add them all at once. 
 <webui-page-segment elevation="10">
 
 - **Left navigation:** the project's pages, with the **Project** picker below them, to switch between your projects. At the bottom are the Task Proxy logo and an icon for each of the project's screens: **Settings** (the gear), **Navigation Manager**, **Git Controller**, **Files**, **Logs**, **Parts**, **Tasks**, and the rest. Point at an icon to see its name.
-- **Top right:** **Search**, **Save**, **Feedback**, and **Tools**, the toolbox, with **Check for Updates** and the screen saver's moon beside them. Tools opens a panel on the right, beside whatever you are doing, with a tab for each tool: **Terminals**, **Processes**, **Variables**, **Alerts**, **Plugins**, **Icons & Emojis**, **Theme**, **Accessibility**, and **Account**. Its button counts running scripts and new alerts.
+- **Top right:** **Search**, **Save**, **Feedback**, and **Tools**, the toolbox, with **Check for Updates** and the screen saver's moon beside them. Tools opens a panel on the right, beside whatever you are doing, with a tab for each tool: **Terminals**, **Processes**, **Variables**, **Alerts**, **AI**, **Plugins**, **Settings**, **Theme**, **Accessibility**, and **Account**. Its button counts running scripts and new alerts.
 - **Bottom:** your [favorite scripts](/tutorials/favorites), each a click away.
 - **Help:** every screen has a **Help** bubble in the corner. It opens Help for what you're looking at, which you can move and resize, and keep open while you work. Click **Detach help** to put it in a window of its own, anywhere on your desktop: it stays above your other windows, and follows the page you show. **Attach help** brings it back into Task Proxy.
-- **Settings:** the gear, or the Task Proxy logo, at the bottom of the left navigation. Its tabs manage your **Projects**, **Import** markdown files as pages, set up **Team Notifications**, change your **Security Key**, set up **AI** and **Local Models**, and change your **Keymap**. Quick settings beside the tabs cover app updates, script performance, the tray icon, and the screen saver.
+- **Settings:** the gear, or the Task Proxy logo, at the bottom of the left navigation. Its tabs manage your **Projects**, **Import** markdown files as pages, set up **Team Notifications**, change your **Security Key**, set up **AI** and **Local Models**, and change your **Keymap**. The quick settings, for app updates, script performance, the tray icon, and the screen saver, are on Tools' **Settings** tab.
 - **Keys:** **Ctrl+S** saves, and **Ctrl+Shift+F** searches the project from anywhere. See [Find anything and set your keys](/tutorials/keymap-and-search) to change any shortcut.
 
 <webui-loop-video src="/video/loops/tools-drawer.mp4" poster="/video/loops/tools-drawer.webp" alt="Tools opening on the right, moving through its Terminals, Processes, Variables, and Theme tabs"></webui-loop-video>
 
 Removing a project only takes it out of Task Proxy. Your files and the `.taskproxy` folder stay where they are.
 
-<webui-loop-video src="/video/loops/settings.mp4" poster="/video/loops/settings.webp" alt="Settings, with its tabs down the left and its quick settings beside them"></webui-loop-video>
+<webui-loop-video src="/video/loops/settings.mp4" poster="/video/loops/settings.webp" alt="Settings, moving through its tabs, then Tools' Settings tab with the quick settings"></webui-loop-video>
 
 </webui-page-segment>
 
