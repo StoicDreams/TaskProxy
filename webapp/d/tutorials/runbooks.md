@@ -25,7 +25,7 @@ Or let AI draft one from what happened last time:
 3. Under **What happened**, write your notes: what broke, what was checked, and what fixed it. Or, under **Start from a run's record**, click **Use …** beside one of the project's earlier runs, listed newest first.
 4. Click **Draft Runbook**, at the dialog's right.
 
-The new runbook page is added at the end of the navigation and opened. Read it through and check each step before it's needed. The same dialog is in **Tools**, on the **AI Guide** tab.
+The new runbook page is added at the end of the navigation and opened. Read it through and check each step before it's needed. The same dialog opens from **Tools**, in the **Guide** of its **AI** tab.
 
 </webui-page-segment>
 

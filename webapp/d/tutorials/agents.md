@@ -162,7 +162,7 @@ An agent's instructions, and what its tools return, are sent to the provider of 
 
 <webui-page-segment elevation="10">
 
-Not sure where to start? On the Agents page, open the [AI Guide](/tutorials/ai-guide) and choose **Suggest agents for this project**. AI reads the project's scripts, log sources, ticket plugins and CI workflows, and proposes agents with their instructions, tools, and when they run. Only those you leave checked are saved, with **Apply**, and none runs on its own until you turn it **On here**.
+Not sure where to start? On the Agents page, open the [AI Guide](/tutorials/ai-guide), in Tools' **AI** tab, and choose **Suggest agents for this project**. AI reads the project's scripts, log sources, ticket plugins and CI workflows, and proposes agents with their instructions, tools, and when they run. Only those you leave checked are saved, with **Apply**, and none runs on its own until you turn it **On here**.
 
 </webui-page-segment>
 

@@ -66,7 +66,7 @@ A trigger runs in Terminals as "Trigger: " and its name, saying what started it.
 
 <webui-page-segment elevation="10">
 
-1. On the Triggers page, open **Tools**, then its **AI Guide** tab, and choose **Suggest triggers**.
+1. On the Triggers page, open **Tools**, then its **AI** tab, and in its **Guide** choose **Suggest triggers**.
 2. AI reads the project's scripts, `package.json` scripts, CI workflows, and services, with secret values masked, and proposes triggers, such as installing packages after a pull or building styles when they change.
 3. A dialog lists them, new and changed ones checked, each with why. Uncheck any you don't want, then click **Apply**.
 

@@ -81,7 +81,7 @@ Services run only once the project is trusted, as its scripts do. In a protected
 
 <webui-page-segment elevation="10">
 
-Open **Tools**, choose the **AI Guide** tab while on Services, and choose **Suggest the project's services**. AI reads the project's compose file, `package.json` scripts, scripts, and config with ports, and proposes services with what starts them, their port, health check, and order, each saying why. Only those you leave checked are saved, when you click **Apply**.
+Open **Tools**, choose its **AI** tab while on Services, and in its **Guide** choose **Suggest the project's services**. AI reads the project's compose file, `package.json` scripts, scripts, and config with ports, and proposes services with what starts them, their port, health check, and order, each saying why. Only those you leave checked are saved, when you click **Apply**.
 
 </webui-page-segment>
 

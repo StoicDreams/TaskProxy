@@ -56,6 +56,9 @@ New to Task Proxy? Start with **Set up Task Proxy and your first project**. Each
     <webui-card name="Write with AI" avatar="sparkles" link="/tutorials/ai">
         Set up an AI provider, then draft commit messages, code reviews, pages, and scripts you check first.
     </webui-card>
+    <webui-card name="Chat with AI about your project" avatar="messages" link="/tutorials/ai-chats">
+        Have AI read your project, change its files, and run commands, asking you first, with any model.
+    </webui-card>
     <webui-card name="Get help from the AI Guide" avatar="compass" link="/tutorials/ai-guide">
         Ask about the screen you're on, and let it propose services, parts, triggers, and agents from the project's files.
     </webui-card>

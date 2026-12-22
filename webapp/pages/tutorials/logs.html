@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="2eb22ecbe0">
+	<meta name="webui-prerender" content="8e75780991">
 </head>
 
 <body>
@@ -111,7 +111,7 @@
 <li>Name the log, then choose where it is:</li>
 </ol>
 <table><thead><tr><th style="text-align: left">Where</th><th style="text-align: left">What to choose</th></tr></thead><tbody>
-<tr><td style="text-align: left"><strong>A file</strong></td><td style="text-align: left">A file in the project's folders. Click a folder to go into it, or type part of a name to search the whole project, ignored folders included. For a file outside the project, type its path, such as <code>~/logs/app.log</code>.</td></tr>
+<tr><td style="text-align: left"><strong>A file</strong></td><td style="text-align: left">A file of the project. <strong>Choose a Log File</strong> opens its files as the Files page shows them, ignored ones included: click one, or find it by name, then <strong>Choose</strong>. For a file outside the project, type its path, such as <code>~/logs/app.log</code>.</td></tr>
 <tr><td style="text-align: left"><strong>A folder's newest file</strong></td><td style="text-align: left">A folder, then which files to follow under <strong>Files followed, by name</strong>, such as <code>*.log</code>. The newest match is followed until a newer one appears.</td></tr>
 <tr><td style="text-align: left"><strong>A file on a server (SSH)</strong></td><td style="text-align: left">One of the project's servers from the <strong>Servers</strong> page, then the file's path there.</td></tr>
 <tr><td style="text-align: left"><strong>From a plugin</strong></td><td style="text-align: left">A log a plugin set up in this project offers, such as a cloud service's log stream.</td></tr>
@@ -177,7 +177,7 @@
 <h2>6. Teach it your log's format</h2>
 
 <p>When a log isn't JSON or one of the built-in formats, describe it once and its entries get fields you can search and count. Click <strong>Edit Formats</strong> to open the project's <code>.taskproxy/logs/formats.json</code> in Files, made with an example the first time. A format can name its CSV columns, or a pattern whose named parts become fields, where an entry starts so a stack trace stays with it, and which field holds the time. One format can extend another.</p>
-<p>Rather not find every log yourself? Open <strong>Tools</strong>, choose the <strong>AI Guide</strong> tab while on Logs, and choose <strong>Suggest log sources</strong>. AI reads where the project writes its logs and proposes sources, each with a format when one fits. Only those you leave checked are saved, when you click <strong>Apply</strong>. It needs the project trusted.</p>
+<p>Rather not find every log yourself? Open <strong>Tools</strong>, choose its <strong>AI</strong> tab while on Logs, and in its <strong>Guide</strong> choose <strong>Suggest log sources</strong>. AI reads where the project writes its logs and proposes sources, each with a format when one fits. Only those you leave checked are saved, when you click <strong>Apply</strong>. It needs the project trusted.</p>
 
 
 <p>Continue to Run commands on your servers</p>

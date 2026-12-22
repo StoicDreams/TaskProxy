@@ -72,7 +72,7 @@ Task Proxy's own tools come with their checks and install steps. A check or inst
 A project often says what it needs already, in its `package.json`, `.nvmrc`, `Cargo.toml`, `global.json`, `pyproject.toml`, `go.mod`, compose files, CI workflows, scripts, and README. AI can read them and propose the list.
 
 1. In Settings' **AI** tab, under **Use AI For**, turn on **Setup**, and trust the project, since its files are sent to your AI provider.
-2. On the Setup page, open **Tools**, then its **AI Guide** tab, and choose **Build the requirements from the project**.
+2. On the Setup page, open **Tools**, then its **AI** tab, and in its **Guide** choose **Build the requirements from the project**.
 3. The **Update Setup with AI** dialog lists each new or changed requirement, checked, with why and from which file. Requirements listed now that AI didn't find are offered for removal, unchecked.
 4. Uncheck anything you don't want, then click **Apply**. **Cancel** leaves everything as it was.
 

@@ -32,6 +32,8 @@ Each choice shows the steps to set it up, with a button to open each site it nee
 2. A server's models are listed once it is saved. Uncheck any you don't want to choose from. **Refresh Models** reads them again, and providers whose models are typed in, such as Azure's deployments, have **Add Model** or **Add Deployment**.
 3. Click **Test** to check the provider answers.
 
+Under each model is the exact version it last ran as, and the day, such as "Runs as claude-opus-5-5", or **Not run yet**. For Claude Code, whose models are always its newest, **Check Versions** finds them out without using any of your plan.
+
 API keys stay on your computer, encrypted, and are never shown again. **Remove Key** removes one, and **Remove Provider** asks first, then takes it out once you save.
 
 **Limits per model** sets how long to wait for each model, and the most characters sent to it at once: larger changes are cut down to fit, and larger reviews are done in parts. Leave one empty to use the limit suggested for that model, shown in it.
@@ -62,7 +64,7 @@ Add **Ollama** as a provider, and every model you pull is offered at once wherev
 
 Still on the **AI** tab:
 
-- **Use AI For:** turn on **Git commit messages**, **Code reviews**, **Pages**, **Scripts** (in Files or Terminals), **Files** (any other text file open in Files), **Importing markdown files**, **Plugins** (plugins that write drafts, such as a pull request's description), **Tasks** (suggesting which problem each solution answers when importing pages), or the **AI Guide**. Each shows its own button where it is used, and nothing is sent until you choose it there.
+- **Use AI For:** turn on **Git commit messages**, **Code reviews**, **Pages**, **Scripts** (in Files or Terminals), **Files** (any other text file open in Files), **Importing markdown files**, **Plugins** (plugins that write drafts, such as a pull request's description), **Tasks** (suggesting which problem each solution answers when importing pages), **AI Chats**, or the **AI Guide**. Each shows its own button where it is used, and nothing is sent until you choose it there.
 - **Default Models:** pick a model for everything, or one for each use, for every project or just this one. Each place starts on the most specific one set, and you can pick another for a single request.
 - **Instructions:** a tab for instructions shared by every request, and one for each use. Each shows the built-in instructions Task Proxy always sends first, then a box for every project and a box for this project. What you write adds to the built-in instructions, never replaces them, and this project's box is used in place of the global one when it has text.
 
@@ -119,8 +121,9 @@ The book button beside each **Write with AI**, **Instructions for AI**, opens th
 
 <webui-page-segment elevation="10">
 
-The same providers power two more features:
+The same providers power three more features:
 
+- [Chats](/tutorials/ai-chats) work on a project with you: they read its files, and change them and run commands once you allow it.
 - [Agents](/tutorials/agents) do a project's recurring tasks with tools you choose, and ask before changing anything.
 - The [AI Guide](/tutorials/ai-guide) answers questions about the screen you're on, and sets up a project's parts, agents, and more from its files.
 
@@ -130,7 +133,7 @@ The same providers power two more features:
 
 <webui-page-segment elevation="10">
 
-Only what you are working on, with the instructions: the included files' changes, or the whole project for a project review; the page, script, or file being edited; or the files being imported.
+Only what you are working on, with the instructions: the included files' changes, or the whole project for a project review; the page, script, or file being edited; or the files being imported. What a chat sends is on [its own page](/tutorials/ai-chats).
 
 - **Ollama** and **LM Studio** keep it on your computer.
 - The subscription tools, the API providers, and the company clouds send it to their servers.
@@ -146,5 +149,5 @@ With **Look at the project** on, Claude Code can read any file in the project, i
 </webui-page-segment>
 
 <webui-flex justify="flex-end">
-    <webui-button href="/tutorials/ai-guide" theme="primary" end-icon="chevrons-right">Continue to Get help from the AI Guide</webui-button>
+    <webui-button href="/tutorials/ai-chats" theme="primary" end-icon="chevrons-right">Continue to Chat with AI about your project</webui-button>
 </webui-flex>

@@ -138,6 +138,8 @@ Pull and push need a personal access token. Task Proxy asks for one the first ti
 
 The token is encrypted and stays on your computer. It's only ever sent to the server it's for, over https, and it's never shown to pages or page scripts. **Delete Token** removes it.
 
+When another of your projects has a token that works for this repository too, choose that project under **Use another project's token**, then **Use Its Token**, instead of making a new one. A plugin's token, such as the GitHub plugin's, is separate: pull and push don't use it.
+
 <webui-loop-video src="/video/loops/git-auth.mp4" poster="/video/loops/git-auth.webp" alt="The Auth tab of the Git Controller, for entering a personal access token at project or global level"></webui-loop-video>
 
 </webui-page-segment>

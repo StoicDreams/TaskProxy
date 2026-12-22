@@ -4,7 +4,7 @@
 
 <webui-page-segment elevation="10">
 
-The **AI Guide** sits in Tools, beside whatever you are doing, and follows the screen you're on. It does two things:
+The **AI Guide** is the first tab of Tools' **AI** tab, beside whatever you are doing, and follows the screen you're on. It does two things:
 
 - **Answers questions** about the screen shown and about Task Proxy.
 - **Sets screens up from the project's files**: on screens such as Parts and Agents, it reads the project and proposes what to add, and nothing is saved until you choose.
@@ -29,7 +29,7 @@ Until it is set up, the guide says what's missing, with **Open AI Settings**.
 
 <webui-page-segment elevation="10">
 
-With a project open, open **Tools**, the toolbox at the top right, and choose its **AI Guide** tab, the sparkles. Ctrl+Shift+I opens it from anywhere, and pressing it again closes Tools.
+With a project open, open **Tools**, the toolbox at the top right, and choose its **AI** tab, the sparkles, then **Guide**, which is always first. The tabs beside it are your [chats](/tutorials/ai-chats). Ctrl+Shift+I opens it from anywhere, and pressing it again closes Tools.
 
 Switch screens and the guide follows, offering that screen's actions. Each screen keeps its own conversation until you open another project.
 
@@ -40,7 +40,7 @@ Switch screens and the guide follows, offering that screen's actions. Each scree
 <webui-page-segment elevation="10">
 
 1. Type a question, such as "How do I run this page's scripts on another computer?"
-2. Choose **Ask**, or press Enter.
+2. Choose **Ask**. Enter starts a new line, for a longer question.
 
 Your question is sent with where you are: the screen's name and its help, the open project's name, and on one of the project's pages, the page itself, with every secret value masked.
 
@@ -70,7 +70,7 @@ Choose one, and what AI proposes shows in a dialog:
 2. Uncheck anything you don't want.
 3. Choose **Apply** to save only what is checked, or **Cancel** to leave everything as it was.
 
-Other screens have no actions: ask about them instead.
+Other screens have no actions: ask about them instead. To have AI change the project's files or run commands, [start a chat](/tutorials/ai-chats).
 
 <webui-loop-video src="/video/loops/ai-guide.mp4" poster="/video/loops/ai-guide.webp" alt="The AI Guide in Task Proxy's Tools suggesting the project's parts, the proposals shown in a dialog, one left out, and the rest applied"></webui-loop-video>
 

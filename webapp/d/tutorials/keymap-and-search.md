@@ -109,7 +109,7 @@ These are Task Proxy's own keys. On a Mac, use **Cmd** for **Ctrl**.
 | **Save** | Ctrl+S |
 | **Search** | Ctrl+Shift+F |
 | **Open Terminals** | Ctrl and the backtick key, left of 1 |
-| **AI Guide** | Ctrl+Shift+I |
+| **AI** | Ctrl+Shift+I |
 | **Move Up**, **Move Down** (a focused segment, page, or item) | Alt+Up, Alt+Down |
 | **Find**, **Replace** (in Files) | Ctrl+F, Ctrl+H |
 | **Go to Line**, **Go to Symbol** | Ctrl+G, Ctrl+Shift+O |

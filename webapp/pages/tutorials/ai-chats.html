@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-SV0Z2J11TB"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-SV0Z2J11TB');
+		}
+	</script>
+	<title>Chat with AI about Your Project: Tutorial: about 6 minutes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=771f1a64e6"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Hold chats with AI that read your project, change its files and run commands once you allow it, with the exact model behind every reply.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Chat with AI about Your Project: Tutorial: about 6 minutes">
+	<meta property="og:url" content="https://www.taskproxy.com/tutorials/ai-chats">
+	<meta property="og:description" content="Hold chats with AI that read your project, change its files and run commands once you allow it, with the exact model behind every reply.">
+
+	<meta name="twitter:title" content="Chat with AI about Your Project: Tutorial: about 6 minutes">
+	<meta name="twitter:url" content="https://www.taskproxy.com/tutorials/ai-chats">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Hold chats with AI that read your project, change its files and run commands once you allow it, with the exact model behind every reply.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/tutorials/ai-chats" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="1fafc7430f">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>What you'll do</h2>
+
+<ol>
+<li>Start a chat about a project, with the model you choose.</li>
+<li>Give it files and pictures, and tell it what you want done.</li>
+<li>Allow or deny each change it wants to make, or let it carry on by itself.</li>
+</ol>
+<p>A chat does the work, not only talk about it: it reads the project's files, changes them, and runs commands such as your tests. It works with every kind of AI provider, so set one up first. See <a href="/tutorials/ai">Write with AI</a>.</p>
+<h2>1. Turn it on</h2>
+
+<ol>
+<li>Open <strong>Settings</strong>, then its <strong>AI</strong> tab.</li>
+<li>On <strong>Use AI For</strong>, turn on <strong>AI Chats</strong>.</li>
+<li>Optionally, choose the model new chats start with on <strong>Default Models</strong>, and add your own instructions on <strong>Instructions</strong>, such as "Run the tests after each change."</li>
+</ol>
+<p>A chat reads files, changes them, and runs commands only in a project you have trusted. In any other project it only talks: it sees what you give it, and says what to change.</p>
+
+<h2>2. Start a chat</h2>
+
+<p>Open <strong>Tools</strong>, the toolbox at the top right, and choose its <strong>AI</strong> tab, the sparkles. Ctrl+Shift+I opens it from anywhere. The first tab in it is always the <a href="/tutorials/ai-guide">Guide</a>, and each chat you open is a tab beside it.</p>
+<ol>
+<li>Click <strong>New Chat</strong>.</li>
+<li>Give it a <strong>Name</strong>, or leave it empty for "Chat 1" and so on.</li>
+<li>Choose its <strong>Model</strong> and its <strong>Project</strong>. The open project is chosen for you, and any of your other projects can be instead.</li>
+<li>Choose its <strong>Permissions</strong>: <strong>Ask First</strong>, or <strong>Auto</strong>. Step 4 below says what each does.</li>
+<li>Click <strong>Start Chat</strong>.</li>
+</ol>
+
+<h2>3. Tell it what you want</h2>
+
+<ol>
+<li>Type your message, such as "The total is NaN for some items. Find out why and fix it." Enter starts a new line, so a long message is easy to write.</li>
+<li>To show it something, drop pictures or text files on the chat, or click <strong>Add Files</strong> to choose some of the project's files. Each shows by the message until you send it, with a button to take it off.</li>
+<li>Click <strong>Send</strong>.</li>
+</ol>
+<p>The reply shows as it's written. Under it is the exact model that wrote it, such as <code>claude-opus-5-5</code>, as its provider said, so you know how far to trust it.</p>
+<p>If a message can't be sent, such as with a kind of file a chat can't read, the chat says why and your message stays there to change and send again.</p>
+
+<h2>4. Decide what it may do</h2>
+
+<p>Reading and searching the project never asks. For changes and commands, choose with <strong>Permissions</strong>, for each chat, at any time, even while it answers:</p>
+<table><thead><tr><th style="text-align: left">Permissions</th><th style="text-align: left">What happens</th></tr></thead><tbody>
+<tr><td style="text-align: left"><strong>Ask First</strong></td><td style="text-align: left">Before each file it changes and each command it runs, the chat shows what it would do, with <strong>Deny</strong> and <strong>Allow</strong>. Nothing happens until you choose.</td></tr>
+<tr><td style="text-align: left"><strong>Auto</strong></td><td style="text-align: left">It carries on without asking about each step. What isn't clearly safe and part of what you asked for still asks, saying why.</td></tr>
+</tbody></table>
+<p>Commands run in <strong>Terminals</strong>, in a terminal named after the chat, so you can watch them. Claude Code runs them itself instead, with its own tools.</p>
+
+<p>Auto lowers the risk of a mistake, and doesn't remove it. Use it where a mistake can be undone, such as in a project with its work committed.</p>
+
+
+<h2>5. Run several, and stop any</h2>
+
+<p>A chat keeps working while you use other tabs, screens, and projects.</p>
+<ul>
+<li><strong>Running</strong>, on the right side, lists every chat that's answering, in any project, with its model, what it's doing, and for how long. Click one to open it. <strong>One at a Time</strong> shows only the chats or only <strong>Running</strong>, with a bar to switch between them.</li>
+<li><strong>Stop</strong> is there for each of them, and takes the place of <strong>Send</strong> while a chat answers. It ends a command the chat is running too, and the reply keeps what was written.</li>
+<li><strong>Tabs for</strong> shows the chats of <strong>This Project</strong>, or of <strong>All Projects</strong>.</li>
+</ul>
+<p>Open chats come back when Task Proxy restarts. Closing a chat's tab keeps the chat: <strong>Chats in</strong> your project, under <strong>Running</strong>, lists the closed ones to open again. Right-click a tab to <strong>Rename</strong> or <strong>Delete</strong> it. Closing Task Proxy stops every chat.</p>
+
+<h2>6. Carry on with another model</h2>
+
+<p>Choose another <strong>Model</strong> by the message at any time. Your next message goes to it with the whole chat so far, so you can start with a quick model and hand a hard problem to a stronger one.</p>
+<p>Settings' <strong>AI</strong> tab shows which exact version each model last ran as, and the day, such as "Runs as claude-opus-5-5". On the Claude Code card, <strong>Check Versions</strong> finds them out without using any of your plan.</p>
+
+<h2>What is sent</h2>
+
+<p>Your messages, what you attach, and what the chat reads in the project go to the provider of the chat's model. Ollama and LM Studio keep it on your computer; other providers send it to their servers. Chats are kept on your computer, encrypted.</p>
+<p>Every secret value Task Proxy knows is masked in what it sends.</p>
+
+<p>Claude Code works with its own tools, so what it reads in the project, such as a <code>.env</code> file, isn't masked and is sent to Anthropic. To have it masked, set <strong>Tools in chats</strong> to <strong>Task Proxy's</strong> on the Claude Code card in Settings' <strong>AI</strong> tab.</p>
+
+
+
+<p>Continue to Get help from the AI Guide</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" type="button" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Chat with AI about Your Project</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Tutorial: about 6 minutes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Connect to Your Computers</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- Connect opens /remote, one of the site's pages, which shows the computer's screen. -->
+						<app-remote-computers></app-remote-computers>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

@@ -26,7 +26,7 @@ Click **Logs** among the project's screens at the bottom of the navigation. It h
 
 | Where | What to choose |
 |:---|:---|
-| **A file** | A file in the project's folders. Click a folder to go into it, or type part of a name to search the whole project, ignored folders included. For a file outside the project, type its path, such as `~/logs/app.log`. |
+| **A file** | A file of the project. **Choose a Log File** opens its files as the Files page shows them, ignored ones included: click one, or find it by name, then **Choose**. For a file outside the project, type its path, such as `~/logs/app.log`. |
 | **A folder's newest file** | A folder, then which files to follow under **Files followed, by name**, such as `*.log`. The newest match is followed until a newer one appears. |
 | **A file on a server (SSH)** | One of the project's servers from the **Servers** page, then the file's path there. |
 | **From a plugin** | A log a plugin set up in this project offers, such as a cloud service's log stream. |
@@ -128,7 +128,7 @@ A new line of that source with the pattern, in any case, raises an alert in Task
 
 When a log isn't JSON or one of the built-in formats, describe it once and its entries get fields you can search and count. Click **Edit Formats** to open the project's `.taskproxy/logs/formats.json` in Files, made with an example the first time. A format can name its CSV columns, or a pattern whose named parts become fields, where an entry starts so a stack trace stays with it, and which field holds the time. One format can extend another.
 
-Rather not find every log yourself? Open **Tools**, choose the **AI Guide** tab while on Logs, and choose **Suggest log sources**. AI reads where the project writes its logs and proposes sources, each with a format when one fits. Only those you leave checked are saved, when you click **Apply**. It needs the project trusted.
+Rather not find every log yourself? Open **Tools**, choose its **AI** tab while on Logs, and in its **Guide** choose **Suggest log sources**. AI reads where the project writes its logs and proposes sources, each with a format when one fits. Only those you leave checked are saved, when you click **Apply**. It needs the project trusted.
 
 </webui-page-segment>
 

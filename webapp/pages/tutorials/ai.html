@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="c784d692f1">
+	<meta name="webui-prerender" content="8900fca19f">
 </head>
 
 <body>
@@ -120,6 +120,7 @@
 <li>A server's models are listed once it is saved. Uncheck any you don't want to choose from. <strong>Refresh Models</strong> reads them again, and providers whose models are typed in, such as Azure's deployments, have <strong>Add Model</strong> or <strong>Add Deployment</strong>.</li>
 <li>Click <strong>Test</strong> to check the provider answers.</li>
 </ol>
+<p>Under each model is the exact version it last ran as, and the day, such as "Runs as claude-opus-5-5", or <strong>Not run yet</strong>. For Claude Code, whose models are always its newest, <strong>Check Versions</strong> finds them out without using any of your plan.</p>
 <p>API keys stay on your computer, encrypted, and are never shown again. <strong>Remove Key</strong> removes one, and <strong>Remove Provider</strong> asks first, then takes it out once you save.</p>
 <p><strong>Limits per model</strong> sets how long to wait for each model, and the most characters sent to it at once: larger changes are cut down to fit, and larger reviews are done in parts. Leave one empty to use the limit suggested for that model, shown in it.</p>
 <h3>Free models on your computer, with Ollama</h3>
@@ -135,7 +136,7 @@
 
 <p>Still on the <strong>AI</strong> tab:</p>
 <ul>
-<li><strong>Use AI For:</strong> turn on <strong>Git commit messages</strong>, <strong>Code reviews</strong>, <strong>Pages</strong>, <strong>Scripts</strong> (in Files or Terminals), <strong>Files</strong> (any other text file open in Files), <strong>Importing markdown files</strong>, <strong>Plugins</strong> (plugins that write drafts, such as a pull request's description), <strong>Tasks</strong> (suggesting which problem each solution answers when importing pages), or the <strong>AI Guide</strong>. Each shows its own button where it is used, and nothing is sent until you choose it there.</li>
+<li><strong>Use AI For:</strong> turn on <strong>Git commit messages</strong>, <strong>Code reviews</strong>, <strong>Pages</strong>, <strong>Scripts</strong> (in Files or Terminals), <strong>Files</strong> (any other text file open in Files), <strong>Importing markdown files</strong>, <strong>Plugins</strong> (plugins that write drafts, such as a pull request's description), <strong>Tasks</strong> (suggesting which problem each solution answers when importing pages), <strong>AI Chats</strong>, or the <strong>AI Guide</strong>. Each shows its own button where it is used, and nothing is sent until you choose it there.</li>
 <li><strong>Default Models:</strong> pick a model for everything, or one for each use, for every project or just this one. Each place starts on the most specific one set, and you can pick another for a single request.</li>
 <li><strong>Instructions:</strong> a tab for instructions shared by every request, and one for each use. Each shows the built-in instructions Task Proxy always sends first, then a box for every project and a box for this project. What you write adds to the built-in instructions, never replaces them, and this project's box is used in place of the global one when it has text.</li>
 </ul>
@@ -166,15 +167,16 @@
 <p>The book button beside each <strong>Write with AI</strong>, <strong>Instructions for AI</strong>, opens the instructions for that use.</p>
 <h2>Beyond drafts</h2>
 
-<p>The same providers power two more features:</p>
+<p>The same providers power three more features:</p>
 <ul>
+<li><a href="/tutorials/ai-chats">Chats</a> work on a project with you: they read its files, and change them and run commands once you allow it.</li>
 <li><a href="/tutorials/agents">Agents</a> do a project's recurring tasks with tools you choose, and ask before changing anything.</li>
 <li>The <a href="/tutorials/ai-guide">AI Guide</a> answers questions about the screen you're on, and sets up a project's parts, agents, and more from its files.</li>
 </ul>
 
 <h2>What is sent</h2>
 
-<p>Only what you are working on, with the instructions: the included files' changes, or the whole project for a project review; the page, script, or file being edited; or the files being imported.</p>
+<p>Only what you are working on, with the instructions: the included files' changes, or the whole project for a project review; the page, script, or file being edited; or the files being imported. What a chat sends is on <a href="/tutorials/ai-chats">its own page</a>.</p>
 <ul>
 <li><strong>Ollama</strong> and <strong>LM Studio</strong> keep it on your computer.</li>
 <li>The subscription tools, the API providers, and the company clouds send it to their servers.</li>
@@ -186,7 +188,7 @@
 
 
 
-<p>Continue to Get help from the AI Guide</p>
+<p>Continue to Chat with AI about your project</p>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
 			<webui-flex justify="center" slot="header">

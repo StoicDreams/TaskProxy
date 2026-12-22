@@ -125,6 +125,11 @@
                 "url": "/tutorials/ai"
             },
             {
+                "name": "AI Chats",
+                "icon": "messages",
+                "url": "/tutorials/ai-chats"
+            },
+            {
                 "name": "AI Guide",
                 "icon": "compass",
                 "url": "/tutorials/ai-guide"
