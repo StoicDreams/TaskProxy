@@ -100,8 +100,11 @@ A fenced code block marked `pwsh`, `powershell`, `ps1`, or `ps` becomes a script
 Drops and reseeds the local database. Your data is lost.
 
 ```pwsh
+$ErrorActionPreference = 'Stop'
 $databaseName = 'acme_dev'
+if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { throw 'npm was not found. Install Node.js first.' }
 npm run db:reset -- --database $databaseName
+if ($LASTEXITCODE -ne 0) { throw "The reset failed with exit code $LASTEXITCODE." }
 ```
 ````
 

@@ -88,7 +88,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="4d199897e2">
+	<meta name="webui-prerender" content="6d742919ba">
 </head>
 
 <body>
@@ -158,8 +158,11 @@ Your browser can't play this video. The steps below cover the same thing.
 <pre><code class="language-markdown">Drops and reseeds the local database. Your data is lost.
 
 ```pwsh
+$ErrorActionPreference = 'Stop'
 $databaseName = 'acme_dev'
+if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { throw 'npm was not found. Install Node.js first.' }
 npm run db:reset -- --database $databaseName
+if ($LASTEXITCODE -ne 0) { throw "The reset failed with exit code $LASTEXITCODE." }
 ```
 </code></pre>
 <p>Give the block a title after a colon on its opening line, such as <code>pwsh:Reset the database</code>, and its run button and its terminal are named by the title. Any code block can have a title, and every code block has a copy button. Without one, the line just above the block names them.</p>
