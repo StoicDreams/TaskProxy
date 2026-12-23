@@ -363,9 +363,11 @@ test.describe('connected', () => {
     test('with the website\'s service worker, the screen still shows, and the one the app\'s frame used before is removed', async ({ page, site, api, desktop: _desktop }) => {
         // A visitor who has been to the site has its service worker, which controls every page under /, and one who
         // used Remote Connections before the viewer has the worker that served the app's files at /remote/app/.
+        // The site's is registered from the address index.html gives: one from another address is replaced while the page
+        // loads, which Chromium sometimes never finishes, leaving the frame's page waiting on it.
         await page.goto(`${site.origin}/__fixtures/blank.html`);
         await page.evaluate(async () => {
-            await navigator.serviceWorker.register('/service-worker.js');
+            await navigator.serviceWorker.register('/service-worker.min.js');
             await navigator.serviceWorker.register('/service-worker.js', { scope: '/remote/app/' });
             await navigator.serviceWorker.ready;
         });

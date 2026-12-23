@@ -21,7 +21,7 @@ Click **Databases** among the project's screens at the bottom of the navigation.
 3. Choose its server from **A saved server**, one from the project's **Servers** page, or type it in **Server**.
 4. Choose its **Port**: **The kind's own**, or **Another port** with its **Port number**.
 5. Fill in its **Database** and **User**, and for SurrealDB its **Namespace**. For SQLite, choose one of the project's database files instead.
-6. Choose its **Encryption**: **When offered**, **Required**, or **Off**. Turn on **Trust the server's own certificate** for a server that made its own.
+6. **Encryption** is always on. For a database on your own computer or a local address, choose **When offered**, **Required**, or **Off**. Turn on **Trust the server's own certificate** for a server that made its own.
 7. Under **Password from**, choose the secret variable that holds the password, or **No password**.
 8. Click **Save Connection**.
 

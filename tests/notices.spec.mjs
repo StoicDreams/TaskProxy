@@ -38,8 +38,8 @@ function project() {
     mkdirSync(join(dir, 'PowerShell'), { recursive: true });
     cpSync(join(root, 'PowerShell', 'Notices.ps1'), join(dir, 'PowerShell', 'Notices.ps1'));
     cpSync(join(root, 'tools', 'notices'), join(dir, 'tools', 'notices'), { recursive: true });
-    write(dir, 'Docs/LICENSE-MIT', 'MIT License\n\nCopyright (c) Stoic Dreams\n');
-    write(dir, 'Docs/LICENSE-APACHE', readFileSync(join(root, 'Docs', 'LICENSE-APACHE'), 'utf8'));
+    write(dir, 'LICENSE-MIT', 'MIT License\n\nCopyright (c) Stoic Dreams\n');
+    write(dir, 'LICENSE-APACHE', readFileSync(join(root, 'LICENSE-APACHE'), 'utf8'));
     write(dir, 'remote-view/Cargo.toml', crate('taskproxy-remote-view', 'MIT OR Apache-2.0', '[workspace]\n\n[dependencies]\na = { path = "../deps/a" }\nb = { path = "../deps/b" }\ng = "1.0"\n\n[dev-dependencies]\nc = { path = "../deps/c" }\n'));
     write(dir, 'remote-view/.cargo/config.toml', '[patch.crates-io]\ng = { path = "../deps/g" }\n');
     write(dir, 'deps/a/Cargo.toml', crate('a', 'MIT', '[build-dependencies]\nd = { path = "../d" }\n'));

@@ -10,6 +10,16 @@
 /** Where the app ran in a frame before the viewer, served by a service worker this page no longer registers. */
 const OLD_SCOPE = '/remote/app/';
 
+/** Where the viewer is served. */
+const VIEWER = '/remote/dist/';
+
+/**
+ * How long the frame is given to start loading the viewer before it's opened again, each time longer, so a slow
+ * network isn't cut off. A browser can leave the frame's page waiting without end on the site's service worker while a
+ * new one takes its place, and opening it again gets it through.
+ */
+const OPEN_AGAIN_MS = [5000, 10000, 20000];
+
 /** What the viewer's `connection` does: commands and events over the connection, nothing more. */
 export function connectionFor(connection) {
     return Object.freeze({
@@ -26,15 +36,35 @@ async function forgetOldWorker() {
         .map(registration => registration.unregister()));
 }
 
+/** Whether the frame is still empty: the viewer's page hasn't started to load in it. */
+function empty(frame) {
+    try {
+        return frame.contentWindow?.location.href === 'about:blank';
+    } catch {
+        return false;
+    }
+}
+
+/** Opens the viewer again while the frame stays empty, until the screen is closed or another is opened. */
+async function openUntilLoading(frame, viewer) {
+    for (const ms of OPEN_AGAIN_MS) {
+        await new Promise(resolve => setTimeout(resolve, ms));
+        if (window.__taskProxyViewer !== viewer || !empty(frame)) return;
+        frame.src = VIEWER;
+    }
+}
+
 /**
  * Opens the computer's screen in `frame` over `connection`. `remote` is where it's shown from, for the viewer:
  * `{deviceName, desktopName}`.
  */
 export async function openApp(frame, connection, remote) {
-    await forgetOldWorker().catch(() => { });
-    window.__taskProxyViewer = { connection: connectionFor(connection), remote };
+    // Not waited for: it doesn't serve the viewer, and a browser busy with its workers may not answer for a long time.
+    forgetOldWorker().catch(() => { });
+    const viewer = window.__taskProxyViewer = { connection: connectionFor(connection), remote };
     frame.hidden = false;
-    frame.src = '/remote/dist/';
+    frame.src = VIEWER;
+    openUntilLoading(frame, viewer);
 }
 
 /** Closes the screen, as when the connection ends. */

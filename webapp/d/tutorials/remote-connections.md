@@ -74,7 +74,7 @@ A browser opens the app on a page of its own, so it never moves what you see on 
 
 Task Proxy on one of your computers can use Task Proxy on another, signed in to the same account, just as a browser does. Turn on Remote Connections on both, then:
 
-1. In **Tools**, **Account**, under **Remote Connections**, **Your Computers** is a table of your other computers. On the computer you want to use, turn on **Allow** for this one.
+1. In **Tools**, **Account**, under **Remote Connections**, **Your Computers** is a table of your other computers. On the computer you want to use, turn on **Allow** for this one, check that the key code it shows matches the one this computer shows above its table, and choose **Allow**.
 2. Back on this computer, click **Connect** in that computer's row. Until it's allowed there, its row says **Not allowed there**, and connects as soon as **Allow** is turned on.
 3. Once connected, the screen button in its row shows that computer's Task Proxy here: its projects, Files, Git Controller and Terminals, working on that computer. While its screen has focus, your keys go to it, Tab included; press **Shift+Escape** to take them back.
 

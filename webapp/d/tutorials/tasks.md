@@ -39,6 +39,17 @@ When every solution of a problem is **Done** or **Cancelled**, **Publish Story**
 
 </webui-page-segment>
 
+## Write better problems and stories
+
+<webui-page-segment elevation="10">
+
+Two guides from Task Story, our web app for teams that work this way in a shared space:
+
+- [Problem statement template](https://www.taskstory.com/guides/problem-statement-template): how to describe a problem without choosing its answer, with a worked example
+- [How to record rejected solutions](https://www.taskstory.com/guides/record-rejected-solutions): what to note about a solution you drop, so nobody has to try it again
+
+</webui-page-segment>
+
 ## More you can do
 
 <webui-page-segment elevation="10">
