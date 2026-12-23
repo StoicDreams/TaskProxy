@@ -63,7 +63,7 @@ function startServer() {
             const file = fixtureFile(name);
             return file ? send(200, MIME[extname(file)] || 'application/octet-stream', readFileSync(file)) : send(404, 'text/plain', 'Not Found');
         }
-        // The remote viewer's folder is served its index.html, as IIS does for any folder.
+        // A folder is served the home page, as web.config does, so the viewer is opened by its index.html.
         const file = pathname === '/' ? null : resolveSiteFile(pathname);
         if (file) return send(200, MIME[extname(file)] || 'application/octet-stream', readFileSync(file));
         if (extname(pathname)) return send(404, 'text/plain', 'Not Found');

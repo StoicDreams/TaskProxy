@@ -168,7 +168,7 @@ test.describe('connecting', () => {
         expect(api.calls.filter(call => call.path.startsWith('user/signin'))).toEqual([]);
         await expect(remote(page)).toContainText('Task Proxy on Test Desktop');
         // The viewer is the website's: nothing the frame runs comes from the computer.
-        expect(site.requests).toContain('/remote/dist/');
+        expect(site.requests).toContain('/remote/dist/index.html');
         await expect.poll(() => desktop.evaluate(() => window.desktop.log)).toEqual(expect.arrayContaining(['remote_screen_open', 'remote_screen_frame']));
         expect(await desktop.evaluate(() => window.desktop.log)).not.toContain('remote_app_file');
         expect(await page.evaluate(() => window.__taskProxyViewer.remote)).toEqual({ deviceName: 'Chrome on Linux', desktopName: 'Test Desktop' });

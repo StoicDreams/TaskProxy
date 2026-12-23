@@ -1,4 +1,4 @@
-// Shows the computer's Task Proxy in a frame: the remote viewer, which this website serves (/remote/dist/, built from
+// Shows the computer's Task Proxy in a frame: the remote viewer, which this website serves (/remote/dist/index.html, built from
 // remote-view/), draws the screens the computer sends and sends back what's done here. Nothing the frame runs comes
 // from the computer: only drawing, over the connection.
 //
@@ -10,8 +10,8 @@
 /** Where the app ran in a frame before the viewer, served by a service worker this page no longer registers. */
 const OLD_SCOPE = '/remote/app/';
 
-/** Where the viewer is served. */
-const VIEWER = '/remote/dist/';
+/** Where the viewer is served: its file, since the site serves its home page for the folder. */
+const VIEWER = '/remote/dist/index.html';
 
 /**
  * How long the frame is given to start loading the viewer before it's opened again, each time longer, so a slow

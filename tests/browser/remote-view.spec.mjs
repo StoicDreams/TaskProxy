@@ -47,7 +47,7 @@ async function openViewer(page, frames, { frames: version = 1 } = {}) {
             listen() { },
         };
     }, [frames, version]);
-    await page.goto('http://127.0.0.1:1426/remote/dist/');
+    await page.goto('http://127.0.0.1:1426/remote/dist/index.html');
 }
 
 const sent = page => page.evaluate(() => window.__sent);
