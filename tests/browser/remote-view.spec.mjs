@@ -107,3 +107,24 @@ test('a computer from before frames had their version said is asked to update', 
     await expect(page.locator('#status')).toHaveText('Task Proxy on this computer is older than this page can show. Update it there, then connect again.');
     expect((await sent(page)).some(s => s.cmd === 'remote_screen_frame')).toBe(false);
 });
+
+test.describe('on a touch screen', () => {
+    test.use({ viewport: { width: 380, height: 700 }, hasTouch: true, isMobile: true });
+
+    test('a finger dragged scrolls the computer\'s screen without pressing anything, and a tap clicks', async ({ page }) => {
+        await openViewer(page, [{ frame: frame() }]);
+        await expect.poll(async () => (await sent(page)).filter(s => s.cmd === 'remote_screen_frame').length).toBe(2);
+        const client = await page.context().newCDPSession(page);
+        const touch = (type, x, y) => client.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+        await touch('touchStart', 100, 400);
+        for (let y = 380; y >= 200; y -= 20) await touch('touchMove', 100, y);
+        await touch('touchEnd');
+        // (Once a flick has run out, the last thing said is that nothing is pointed at)
+        await expect.poll(async () => (await events(page)).at(-1)?.t).toBe('leave');
+        const scrolled = await events(page);
+        expect(scrolled.filter(e => e.t === 'wheel').reduce((sum, e) => sum + e.dy, 0)).toBeLessThan(-150);
+        expect(scrolled.some(e => e.t === 'button')).toBe(false);
+        await page.touchscreen.tap(120, 80);
+        await expect.poll(async () => (await events(page)).filter(e => e.t === 'button').map(e => [e.b, e.down, Math.round(e.x), Math.round(e.y)])).toEqual([[0, true, 120, 80], [0, false, 120, 80]]);
+    });
+});

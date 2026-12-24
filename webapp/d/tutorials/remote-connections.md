@@ -46,6 +46,8 @@ Task Proxy keeps the sign-in in your system's keychain, so you only do this once
 
 A browser signed in to your account connects straight away: nobody has to approve it on the computer. If it can't connect, you're taken back to the table, where an alert under that computer says why.
 
+On a phone, your computer's Task Proxy fills the screen and shows one thing at a time: the page, or Tools. The logo in the corner opens the start menu, with your projects and the rest of the buttons. Drag a finger to scroll and tap to click. Hold a finger still and lift it for a right click, or hold it then move it to drag.
+
 Reloading the page connects again. **Disconnect**, or leaving the page, closes the connection, and the page then says **Not Connected**.
 
 </webui-page-segment>

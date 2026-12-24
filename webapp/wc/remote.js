@@ -60,6 +60,11 @@
         },
         connected() {
             const t = this;
+            t._phone ??= window.matchMedia?.('(max-width: 600px), (max-height: 480px)');
+            t._fill = () => t.fill();
+            t._phone?.addEventListener('change', t._fill);
+            window.visualViewport?.addEventListener('resize', t._fill);
+            window.visualViewport?.addEventListener('scroll', t._fill);
             t.addDataset('subscribe', 'session-user-role:render');
             t.start();
         },
@@ -75,6 +80,9 @@
             const ending = t._session && t._session.status !== 'idle';
             setTimeout(() => {
                 if (t.isConnected) return;
+                t._phone?.removeEventListener('change', t._fill);
+                window.visualViewport?.removeEventListener('resize', t._fill);
+                window.visualViewport?.removeEventListener('scroll', t._fill);
                 t._unwatch?.();
                 t._unwatch = null;
                 clearTimeout(t._delay);
@@ -166,6 +174,28 @@
             const t = this;
             for (const [key, view] of Object.entries(t._views)) view.hidden = key !== name;
             t.toggleAttribute('connected', name === 'connected');
+            t.fill();
+        },
+        /**
+         * On a phone the computer's screen has the whole window while connected, over the site's header and footer: as a
+         * popover, which nothing in the page holds or covers, and which showing never loads its frame again. It keeps to
+         * the part of the window the phone's keyboard leaves in sight.
+         */
+        fill() {
+            const t = this;
+            const view = t._views.connected;
+            const fills = !!(t._phone?.matches && view.showPopover && t.isConnected && t.hasAttribute('connected'));
+            if (fills !== view.hasAttribute('popover')) {
+                if (fills) {
+                    view.setAttribute('popover', 'manual');
+                    view.showPopover();
+                } else {
+                    view.removeAttribute('popover');
+                }
+            }
+            const seen = fills ? window.visualViewport : null;
+            view.style.top = seen ? `${seen.offsetTop}px` : '';
+            view.style.height = seen ? `${seen.height}px` : '';
         },
         /**
          * A connection failed: back to the page Connect was clicked on, with the Account panel open, where the list
@@ -253,6 +283,28 @@ gap:var(--padding, 1em);
 .connected {
 height:100%;
 gap:0.5em;
+}
+.connected[popover] {
+position:fixed;
+inset:0;
+box-sizing:border-box;
+width:100%;
+max-width:none;
+height:100dvh;
+max-height:none;
+margin:0;
+padding:0;
+border:none;
+gap:0;
+overflow:hidden;
+background-color:var(--color-background, #1e1e1e);
+color:var(--color-background-offset, #fff);
+}
+.connected[popover] .bar {
+padding:0.25em 0.5em;
+}
+.connected[popover] iframe {
+border-radius:0;
 }
 .bar {
 display:flex;

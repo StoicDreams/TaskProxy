@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { connectionOf, inputSender, screenGone, keyEvent, mismatch, mods, openable, wheelDelta } from '../../../remote-view/viewer.js';
+import { connectionOf, inputSender, screenGone, keyEvent, mismatch, mods, openable, touchGestures, wheelDelta } from '../../../remote-view/viewer.js';
 
 // The remote viewer (remote-view/): its input, as it sends it to the computer's screen (the app's
 // native/src/remote_screens.rs reads it), and whether a computer's screen can be shown here.
@@ -26,6 +26,116 @@ describe('remote viewer', () => {
         expect(openable('javascript:alert(1)')).toBe(false);
         expect(openable('file:///etc/passwd')).toBe(false);
         expect(openable('not a link')).toBe(false);
+    });
+
+    /** Fingers with a clock the test turns: `pass(ms)` goes on that long, drawing a frame each 16 ms. */
+    function fingers() {
+        const sent = [];
+        let now = 0;
+        let ids = 0;
+        const due = new Map();
+        const after = (fn, ms) => { due.set(++ids, { fn, at: now + ms }); return ids; };
+        const drop = id => due.delete(id);
+        const touch = touchGestures(e => sent.push(e), { now: () => now, after, cancel: drop, frame: fn => after(fn, 16), unframe: drop });
+        const pass = ms => {
+            const end = now + ms;
+            for (;;) {
+                const next = [...due].filter(([, d]) => d.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
+                if (!next) break;
+                due.delete(next[0]);
+                now = next[1].at;
+                next[1].fn();
+            }
+            now = end;
+        };
+        const said = () => sent.map(e => e.t === 'button' ? `${e.b === 2 ? 'right' : 'left'} ${e.down ? 'down' : 'up'} ${e.x},${e.y}` : e.t === 'move' ? `move ${e.x},${e.y}` : e.t);
+        return { touch, sent, pass, said };
+    }
+
+    test('a tap clicks where the finger was, though it moved a little', () => {
+        const { touch, pass, said } = fingers();
+        touch.down(1, { x: 50, y: 60 });
+        expect(said()).toEqual([]);
+        pass(80);
+        touch.move(1, { x: 53, y: 62 });
+        touch.up(1, { x: 53, y: 62 });
+        pass(2000);
+        expect(said()).toEqual(['move 50,60', 'left down 50,60', 'left up 50,60']);
+    });
+
+    test('a drag scrolls what was under the finger with it, pressing nothing, and a flick goes on then stops', () => {
+        const { touch, sent, pass, said } = fingers();
+        touch.down(1, { x: 50, y: 300 });
+        for (let y = 290; y >= 200; y -= 10) {
+            pass(10);
+            touch.move(1, { x: 50, y });
+        }
+        const total = () => sent.filter(e => e.t === 'wheel').reduce((sum, e) => sum + e.dy, 0);
+        expect(total()).toBe(-100);
+        expect(sent.filter(e => e.t === 'wheel').every(e => e.x === 50 && e.y === 300)).toBe(true);
+        touch.up(1, { x: 50, y: 200 });
+        pass(10000);
+        expect(total()).toBeLessThan(-150);
+        expect(said().at(-1)).toBe('leave');
+        expect(said().some(e => e.includes('down'))).toBe(false);
+        const settled = sent.length;
+        pass(1000);
+        expect(sent.length).toBe(settled);
+    });
+
+    test('a drag held still before it\'s let go doesn\'t go on, and a finger down stops a flick without a tap', () => {
+        const { touch, sent, pass, said } = fingers();
+        const drag = () => {
+            touch.down(1, { x: 50, y: 300 });
+            pass(10);
+            touch.move(1, { x: 50, y: 250 });
+            pass(10);
+            touch.move(1, { x: 50, y: 200 });
+        };
+        drag();
+        pass(300);
+        touch.up(1, { x: 50, y: 200 });
+        const still = sent.length;
+        pass(1000);
+        expect(sent.length).toBe(still);
+        drag();
+        touch.up(1, { x: 50, y: 200 });
+        pass(50);
+        touch.down(2, { x: 50, y: 300 });
+        const stopped = sent.length;
+        pass(100);
+        touch.up(2, { x: 50, y: 300 });
+        pass(1000);
+        expect(sent.length).toBeLessThanOrEqual(stopped + 1);
+        expect(said().some(e => e.includes('down'))).toBe(false);
+    });
+
+    test('a finger held still is a right click, and one held then moved drags', () => {
+        const held = fingers();
+        held.touch.down(1, { x: 50, y: 60 });
+        held.pass(600);
+        held.touch.up(1, { x: 50, y: 60 });
+        expect(held.said()).toEqual(['move 50,60', 'right down 50,60', 'right up 50,60']);
+        const dragged = fingers();
+        dragged.touch.down(1, { x: 50, y: 60 });
+        dragged.pass(600);
+        dragged.touch.move(1, { x: 90, y: 60 });
+        dragged.touch.up(1, { x: 95, y: 60 });
+        expect(dragged.said()).toEqual(['move 50,60', 'left down 50,60', 'move 90,60', 'left up 95,60', 'leave']);
+    });
+
+    test('a second finger does nothing, and a touch the browser takes over clicks nothing and lets go of what it held', () => {
+        const { touch, pass, said } = fingers();
+        touch.down(1, { x: 50, y: 60 });
+        touch.down(2, { x: 150, y: 60 });
+        touch.up(2, { x: 150, y: 60 });
+        touch.cancel(1, { x: 50, y: 60 });
+        expect(said()).toEqual(['leave']);
+        touch.down(3, { x: 50, y: 60 });
+        pass(600);
+        touch.move(3, { x: 90, y: 60 });
+        touch.cancel(3, { x: 90, y: 60 });
+        expect(said().slice(1)).toEqual(['move 50,60', 'left down 50,60', 'move 90,60', 'left up 90,60', 'leave']);
     });
 
     test('input goes one request at a time, in order, with moves between other events kept only at their end', async () => {

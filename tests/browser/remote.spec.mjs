@@ -82,6 +82,30 @@ const opened = desktop => desktop.evaluate(() => window.desktop.log.filter(cmd =
 /** This browser's own key, as the site keeps it. */
 const ownKey = page => page.evaluate(async () => (await import('/remote/store.js')).identity().then(own => own.publicKey));
 
+test.describe('on a phone', () => {
+    test('the computer\'s screen has the whole window over the site, its frame loaded once, until it\'s disconnected or the window is wide', async ({ page, desktop, site, api }) => {
+        await connectAndOpen(page, site, api);
+        const frame = remote(page).locator('iframe#app');
+        await frame.evaluate(iframe => { iframe.__loads = 0; iframe.addEventListener('load', () => { iframe.__loads += 1; }); });
+        await expect(page.locator('header webui-myfi-info')).toBeVisible();
+        await page.setViewportSize({ width: 380, height: 700 });
+        // At each corner and edge of the window it's the remote page, not the site's header, footer or buttons
+        const over = () => page.evaluate(() => [[5, 5], [375, 5], [5, 695], [375, 695], [190, 350]].map(([x, y]) => document.elementFromPoint(x, y)?.localName));
+        await expect.poll(over).toEqual(Array(5).fill('app-remote'));
+        await expect.poll(() => frame.evaluate(iframe => iframe.getBoundingClientRect().height > 600 && iframe.getBoundingClientRect().width === 380)).toBe(true);
+        await expect(remote(page).getByRole('button', { name: 'Disconnect' })).toBeInViewport();
+        await page.setViewportSize({ width: 1300, height: 900 });
+        await expect.poll(() => page.evaluate(() => document.elementFromPoint(5, 5)?.localName)).not.toBe('app-remote');
+        expect(await frame.evaluate(iframe => iframe.__loads)).toBe(0);
+        expect(await opened(desktop)).toBe(1);
+        await page.setViewportSize({ width: 380, height: 700 });
+        await expect.poll(over).toEqual(Array(5).fill('app-remote'));
+        await remote(page).getByRole('button', { name: 'Disconnect' }).click();
+        await expect(remote(page).getByRole('heading', { name: 'Not Connected' })).toBeVisible();
+        await expect.poll(() => page.evaluate(() => document.elementFromPoint(190, 5)?.localName)).not.toBe('app-remote');
+    });
+});
+
 test.describe('keys, signatures and frames', () => {
     test('a public key is 87 base64url characters, a signature 86, and a fixed key gives its known code', async ({ page, site }) => {
         await page.goto(`${site.origin}/__fixtures/blank.html`);

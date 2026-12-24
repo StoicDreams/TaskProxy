@@ -8,6 +8,7 @@
 //   answers when there's something new (or after a while with nothing).
 // - remote_screen_input sends what's done, one request at a time so it arrives in order: pointer moves, buttons, the
 //   wheel, keys, typed and pasted text, and the size.
+// - A finger is sent as what it means (`touchGestures`): the computer's screen knows a mouse, not touches.
 // - Links open and copied text goes on the clipboard here, in the browser.
 
 const screen = globalThis.document?.getElementById('screen');
@@ -114,6 +115,114 @@ export function inputSender(send) {
     };
 }
 
+/** How far a finger moves before it's scrolling rather than tapping, in points. */
+const TAP_SLOP = 10;
+/** How long a finger is held still before it's a hold, in ms. */
+const HOLD_MS = 500;
+/** A flick's speed left each ms, and the slowest that goes on, in points per ms. */
+const FLICK_KEEPS = 0.996;
+const FLICK_LEAST = 0.05;
+
+/**
+ * Fingers on the screen as the mouse the computer knows, sent through `send`: a tap clicks where it was, a drag scrolls
+ * (going on after a flick), a finger held still then let go is a right click, and one held then dragged drags what's
+ * under it, as a splitter, a slider or text to select. Only the first finger counts. `timers` is the clock, for tests:
+ * `{now, after(fn, ms), cancel(id), frame(fn), unframe(id)}`.
+ */
+export function touchGestures(send, timers) {
+    let finger = null;
+    let coasting = null;
+    const stop = () => {
+        if (coasting !== null) timers.unframe(coasting);
+        coasting = null;
+    };
+    const click = (at, b) => {
+        send({ t: 'move', ...at, m: 0 });
+        send({ t: 'button', b, down: true, ...at, m: 0 });
+        send({ t: 'button', b, down: false, ...at, m: 0 });
+    };
+    const coast = (at, vx, vy) => {
+        let last = timers.now();
+        const step = () => {
+            const now = timers.now();
+            const ms = Math.min(now - last, 50);
+            last = now;
+            send({ t: 'wheel', dx: vx * ms, dy: vy * ms, ...at, m: 0 });
+            const keeps = FLICK_KEEPS ** ms;
+            vx *= keeps;
+            vy *= keeps;
+            if (Math.hypot(vx, vy) >= FLICK_LEAST) coasting = timers.frame(step);
+            else end();
+        };
+        coasting = timers.frame(step);
+    };
+    // Nothing stays hovered once the finger is gone
+    const end = () => {
+        coasting = null;
+        send({ t: 'leave' });
+    };
+    return {
+        down(id, at) {
+            if (finger) return;
+            // A finger down stops a flick, and only that: it isn't also a tap
+            const stopped = coasting !== null;
+            stop();
+            finger = { id, start: at, last: at, does: stopped ? 'stopped' : 'waits', at: timers.now(), vx: 0, vy: 0 };
+            if (!stopped) {
+                finger.hold = timers.after(() => { if (finger?.does === 'waits') finger.does = 'held'; }, HOLD_MS);
+            }
+        },
+        move(id, at) {
+            if (finger?.id !== id) return;
+            const moved = Math.hypot(at.x - finger.start.x, at.y - finger.start.y) >= TAP_SLOP;
+            if (moved && (finger.does === 'waits' || finger.does === 'stopped')) {
+                timers.cancel(finger.hold);
+                finger.does = 'scrolls';
+                // Scrolled is what was under the finger when it came down
+                send({ t: 'move', ...finger.start, m: 0 });
+            } else if (moved && finger.does === 'held') {
+                finger.does = 'drags';
+                send({ t: 'move', ...finger.start, m: 0 });
+                send({ t: 'button', b: 0, down: true, ...finger.start, m: 0 });
+            }
+            if (finger.does === 'scrolls') {
+                const [dx, dy] = [at.x - finger.last.x, at.y - finger.last.y];
+                const now = timers.now();
+                const ms = Math.max(now - finger.at, 1);
+                // The latest moves count most, so a finger slowed before it's lifted doesn't flick
+                finger.vx = finger.vx * 0.4 + (dx / ms) * 0.6;
+                finger.vy = finger.vy * 0.4 + (dy / ms) * 0.6;
+                finger.at = now;
+                finger.last = at;
+                if (dx || dy) send({ t: 'wheel', dx, dy, ...finger.start, m: 0 });
+            } else if (finger.does === 'drags') {
+                send({ t: 'move', ...at, m: 0 });
+            }
+        },
+        up(id, at) {
+            if (finger?.id !== id) return;
+            const { does, start, hold, vx, vy, at: moved } = finger;
+            finger = null;
+            timers.cancel(hold);
+            if (does === 'waits') click(start, 0);
+            else if (does === 'held') click(start, 2);
+            else if (does === 'drags') send({ t: 'button', b: 0, down: false, ...at, m: 0 });
+            else if (does === 'scrolls' && timers.now() - moved < 80 && Math.hypot(vx, vy) >= 0.3) return coast(start, vx, vy);
+            // (A right click's menu stays under where the finger was)
+            if (does === 'drags' || does === 'scrolls') end();
+        },
+        /** The browser took the finger over (a call came in, the page lost it): nothing is clicked. */
+        cancel(id, at) {
+            if (finger?.id !== id) return;
+            const { does, hold } = finger;
+            finger = null;
+            timers.cancel(hold);
+            if (does === 'drags') send({ t: 'button', b: 0, down: false, ...at, m: 0 });
+            end();
+        },
+    };
+}
+
 class Mismatch extends Error { }
 
 async function start() {
@@ -161,6 +270,8 @@ async function start() {
     let touch = false;
     const acted = state => {
         screen.style.cursor = state.cursor;
+        // A text field tapped takes focus only once the computer has drawn it so: the keyboard comes up then
+        if (touch && state.keyboard && !keyboard) keys.focus({ preventScroll: true });
         keyboard = state.keyboard;
         if (!keyboard && touch && document.activeElement === keys) keys.blur();
         if (state.ime) {
@@ -174,19 +285,30 @@ async function start() {
         const r = screen.getBoundingClientRect();
         return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
-    screen.addEventListener('pointermove', e => send({ t: 'move', ...point(e), m: mods(e) }));
+    const gestures = touchGestures(send, {
+        now: () => performance.now(),
+        after: (fn, ms) => setTimeout(() => { fn(); navigator.vibrate?.(10); }, ms),
+        cancel: clearTimeout.bind(window),
+        frame: requestAnimationFrame.bind(window),
+        unframe: cancelAnimationFrame.bind(window),
+    });
+    const finger = e => e.pointerType === 'touch';
+    screen.addEventListener('pointermove', e => finger(e) ? gestures.move(e.pointerId, point(e)) : send({ t: 'move', ...point(e), m: mods(e) }));
+    screen.addEventListener('pointercancel', e => finger(e) && gestures.cancel(e.pointerId, point(e)));
     screen.addEventListener('pointerdown', e => {
         screen.setPointerCapture(e.pointerId);
+        if (finger(e)) return gestures.down(e.pointerId, point(e));
         send({ t: 'button', b: e.button, down: true, ...point(e), m: mods(e) });
     });
     screen.addEventListener('pointerup', e => {
-        send({ t: 'button', b: e.button, down: false, ...point(e), m: mods(e) });
+        if (finger(e)) gestures.up(e.pointerId, point(e));
+        else send({ t: 'button', b: e.button, down: false, ...point(e), m: mods(e) });
         // Typing goes through the hidden field, which takes every way text comes (keys, input methods, dictation). On
         // a touch screen it has focus only while a text field does, so the phone's keyboard shows only then.
-        touch = e.pointerType === 'touch';
+        touch = finger(e);
         setTimeout(() => (keyboard || !touch) ? keys.focus({ preventScroll: true }) : screen.focus({ preventScroll: true }), 0);
     });
-    screen.addEventListener('pointerleave', e => e.buttons || send({ t: 'leave' }));
+    screen.addEventListener('pointerleave', e => e.buttons || finger(e) || send({ t: 'leave' }));
     screen.addEventListener('contextmenu', e => e.preventDefault());
     screen.addEventListener('wheel', e => {
         e.preventDefault();
