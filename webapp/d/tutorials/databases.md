@@ -27,6 +27,8 @@ Click **Databases** among the project's screens at the bottom of the navigation.
 
 Each person sets the password variable in **Variables** on their own computer, so everyone uses their own sign-in and no password is committed.
 
+Already set up the same database in another project? Choose it under **Import from another project**, at the top of **New Connection**, to fill everything in, then save. If this project has no value for its password's variable, that can be copied too.
+
 Click the connection's **Test** button to check it. It says under the button how many tables it found, or why it couldn't connect.
 
 <webui-loop-video src="/video/loops/databases.mp4" poster="/video/loops/databases.webp" alt="A connection named Orders added on Task Proxy's Databases page, saved, and tested, finding its two tables"></webui-loop-video>
