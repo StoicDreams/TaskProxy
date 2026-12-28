@@ -485,7 +485,7 @@ Every node has a `type`. An unknown type is drawn as a placeholder. Themes are `
 | `empty` | `text` |
 | `reorder` | `items`, each `{"id", "children"}`, and `action`. New in 0.1.2. |
 
-An **action** is `{"id", "label", "params", "confirm", "icon", "host"}`. With `confirm`, the user is asked first. As a form's `submit`, a host action takes its fields of the same name from the form, new in 0.1.3.
+An **action** is `{"id", "label", "params", "confirm", "confirmForm", "icon", "host"}`. With `confirm`, the user is asked first. As a form's `submit`, a host action takes its fields of the same name from the form, new in 0.1.3, and `confirmForm` is asked in place of `confirm`, with each field's `{name}` replaced by its value as typed, such as `Start Release on {ref}?`, new in 0.1.8.
 
 A **reorder** list shows each item with a drag handle. The user drags items, or moves them with Alt+Up and Alt+Down, and Task Proxy then runs `action` with `form.order`, the ids in their new order. Older hosts show a placeholder, so check `hostInfo` and draw something else for them.
 

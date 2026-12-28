@@ -87,7 +87,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/tabs.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="fa4cbd08df">
+	<meta name="webui-prerender" content="365d633bd6">
 </head>
 
 <body>
@@ -484,7 +484,7 @@ git clone https://github.com/StoicDreams/TaskProxyPlugins</p>
 <tr><td style="text-align: left"><code>empty</code></td><td style="text-align: left"><code>text</code></td></tr>
 <tr><td style="text-align: left"><code>reorder</code></td><td style="text-align: left"><code>items</code>, each <code>{"id", "children"}</code>, and <code>action</code>. New in 0.1.2.</td></tr>
 </tbody></table>
-<p>An <strong>action</strong> is <code>{"id", "label", "params", "confirm", "icon", "host"}</code>. With <code>confirm</code>, the user is asked first. As a form's <code>submit</code>, a host action takes its fields of the same name from the form, new in 0.1.3.</p>
+<p>An <strong>action</strong> is <code>{"id", "label", "params", "confirm", "confirmForm", "icon", "host"}</code>. With <code>confirm</code>, the user is asked first. As a form's <code>submit</code>, a host action takes its fields of the same name from the form, new in 0.1.3, and <code>confirmForm</code> is asked in place of <code>confirm</code>, with each field's <code>{name}</code> replaced by its value as typed, such as <code>Start Release on {ref}?</code>, new in 0.1.8.</p>
 <p>A <strong>reorder</strong> list shows each item with a drag handle. The user drags items, or moves them with Alt+Up and Alt+Down, and Task Proxy then runs <code>action</code> with <code>form.order</code>, the ids in their new order. Older hosts show a placeholder, so check <code>hostInfo</code> and draw something else for them.</p>
 <p>A <strong>field</strong> is <code>{"name", "label", "kind", "value", "options", "required", "placeholder", "help", "suggest"}</code>:</p>
 <ul>
