@@ -76,6 +76,15 @@ fn js_error(what: &str, err: impl std::fmt::Display) -> JsValue {
     JsValue::from_str(&format!("{what}: {err}"))
 }
 
+/// What `get` gives, asked once more after `set_up` when it gives nothing: the computer sends a frame once, so one not
+/// drawn would leave the screen as it was until something else changed.
+fn got_or_again<T>(get: impl Fn() -> Option<T>, set_up: impl FnOnce()) -> Option<T> {
+    get().or_else(|| {
+        set_up();
+        get()
+    })
+}
+
 #[wasm_bindgen]
 impl Viewer {
     /// A viewer drawing on `canvas`, whose size in pixels is its `width` and `height`.
@@ -150,13 +159,11 @@ impl Viewer {
     }
 
     fn render(&mut self) {
-        let frame = match self.surface.get_current_texture() {
-            wgpu::CurrentSurfaceTexture::Success(frame) | wgpu::CurrentSurfaceTexture::Suboptimal(frame) => frame,
-            _ => {
-                self.surface.configure(&self.device, &self.config);
-                return;
-            }
+        let texture = || match self.surface.get_current_texture() {
+            wgpu::CurrentSurfaceTexture::Success(frame) | wgpu::CurrentSurfaceTexture::Suboptimal(frame) => Some(frame),
+            _ => None,
         };
+        let Some(frame) = got_or_again(texture, || self.surface.configure(&self.device, &self.config)) else { return };
         let view = frame.texture.create_view(&wgpu::TextureViewDescriptor { format: Some(self.view_format), ..Default::default() });
         let mut encoder = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("frame") });
         {
@@ -180,6 +187,14 @@ impl Viewer {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_canvas_not_ready_is_set_up_and_drawn_on() {
+        let ready = std::cell::Cell::new(false);
+        assert_eq!(got_or_again(|| ready.get().then_some(1), || ready.set(true)), Some(1));
+        assert_eq!(got_or_again(|| Some(2), || panic!("ready already")), Some(2));
+        assert_eq!(got_or_again(|| None::<u8>, || {}), None);
+    }
 
     #[test]
     fn each_cursor_is_a_css_one() {
