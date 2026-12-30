@@ -32,6 +32,8 @@ The top of the Git Controller shows where you are: the remote, the branch you're
 
 Every changed file is listed on the left, marked **Add**, **Modify**, or **Delete**, with its size after its folder, and how much it grew or shrank since the last commit, so a file that suddenly got large stands out. Click a file to see its changes on the right, with the old version beside the new one. Use the up and down arrow keys to move through the list. Check **Show Full File** to see the whole file rather than only the changed parts, and click **Open in Files** to edit it in [Files](/tutorials/files).
 
+To see what a pull would bring in before you pull, open the **History** tab. **Incoming** lists those commits, and **History** the ones already on your branch. Choose a commit, then a file, to compare it before and after that commit.
+
 Lots of files? Type part of a path in **Filter files** to narrow the list.
 
 A project with more than one repository has a **Repo** dropdown to choose between them. Each repo in it shows its changed files, the commits it is behind and ahead, and the result of CI for its last push, which keeps updating while a run is going. CI results come from GitHub Actions, GitLab CI/CD, and Azure Pipelines. **Refresh**, at the right of that row, reads the changes again.
