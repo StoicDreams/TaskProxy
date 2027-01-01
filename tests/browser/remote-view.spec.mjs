@@ -56,7 +56,7 @@ const events = async page => (await sent(page)).filter(s => s.cmd === 'remote_sc
 test('the viewer opens a screen its size, draws each frame, and asks for the next after the last it had', async ({ page }) => {
     await openViewer(page, [{ frame: frame({ cursor: 1 }) }, { frame: frame({ quads: 3, cursor: 2 }) }]);
     await expect.poll(async () => (await sent(page)).filter(s => s.cmd === 'remote_screen_frame').map(s => s.args)).toEqual([
-        { id: 7, since: 0 }, { id: 7, since: 1 }, { id: 7, since: 2 },
+        { id: 7, since: 0, packed: true }, { id: 7, since: 1, packed: true }, { id: 7, since: 2, packed: true },
     ]);
     const open = (await sent(page)).find(s => s.cmd === 'remote_screen_open').args;
     expect(open).toEqual({ width: 1500, height: 1000, pixelsPerPoint: 1 });

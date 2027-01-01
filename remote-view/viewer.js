@@ -27,6 +27,18 @@ function base64ToBytes(text) {
     return bytes;
 }
 
+/** Whether this browser can open the frames a computer compresses, which it's asked to when it can. */
+export const UNPACKS = 'DecompressionStream' in globalThis;
+
+/** The bytes of the frame in the computer's answer, unpacked when it compressed them; null when it brought none. */
+export async function frameBytes(answer) {
+    if (!answer.frame) return null;
+    const bytes = base64ToBytes(answer.frame);
+    if (!answer.packed) return bytes;
+    const opened = new Response(bytes).body.pipeThrough(new DecompressionStream('deflate'));
+    return new Uint8Array(await new Response(opened).arrayBuffer());
+}
+
 /**
  * Why a computer's screen can't be shown here, or null when it can: the version of the frames it sends, which
  * `remote_screen_open` says (`frames`), against the one this viewer reads (`frameVersion`, from the wasm). The commands
@@ -88,14 +100,17 @@ export function keyEvent(e) {
 
 /**
  * Sends events to the computer in order: one request at a time, with what waits sent together after it. `send`
- * sends a batch and resolves when it's taken.
+ * sends a batch and resolves when it's taken. Once `ordered()` (the computer takes requests in the order they're sent),
+ * a press or a key goes at once, without waiting for the answer before it, which can be behind a large frame on its way.
  */
-export function inputSender(send) {
+export function inputSender(send, ordered = () => false) {
     let waiting = [];
-    let sending = false;
+    let sending = 0;
+    const urgent = e => !['move', 'wheel', 'leave', 'size'].includes(e.t);
     const flush = async () => {
-        if (sending || !waiting.length) return;
-        sending = true;
+        if (!waiting.length) return;
+        if (sending && !(sending < MOST_SENDING && ordered() && waiting.some(urgent))) return;
+        sending++;
         const batch = waiting;
         waiting = [];
         try {
@@ -103,7 +118,7 @@ export function inputSender(send) {
         } catch {
             // A screen gone is opened again by the frame loop
         }
-        sending = false;
+        sending--;
         flush();
     };
     return event => {
@@ -114,6 +129,9 @@ export function inputSender(send) {
         queueMicrotask(flush);
     };
 }
+
+/** The most requests of input on their way to the computer at once. */
+const MOST_SENDING = 32;
 
 /** How far a finger moves before it's scrolling rather than tapping, in points. */
 const TAP_SLOP = 10;
@@ -254,7 +272,8 @@ async function start() {
         const { width, height, ppp } = size();
         await connection.request('remote_screen_input', { id, input: { size: [width, height], ppp, events } });
     };
-    const send = inputSender(batch => sendBatch(batch));
+    let ordered = false;
+    const send = inputSender(batch => sendBatch(batch), () => ordered);
     const open = async () => {
         const { width, height, ppp } = size();
         const opened = await connection.request('remote_screen_open', { width, height, pixelsPerPoint: ppp });
@@ -264,6 +283,7 @@ async function start() {
             throw new Mismatch(problem);
         }
         id = opened.id;
+        ordered = opened.ordered === true;
         seq = 0;
     };
     let keyboard = false;
@@ -357,8 +377,9 @@ async function start() {
     for (;;) {
         try {
             if (id === null) await open();
-            const answer = await connection.request('remote_screen_frame', { id, since: seq });
-            if (answer.frame) acted(viewer.frame(base64ToBytes(answer.frame)));
+            const answer = await connection.request('remote_screen_frame', { id, since: seq, packed: UNPACKS });
+            const bytes = await frameBytes(answer);
+            if (bytes) acted(viewer.frame(bytes));
             for (const ask of answer.asks || []) {
                 if (ask.openUrl && openable(ask.openUrl)) window.open(ask.openUrl, '_blank', 'noopener');
                 if (ask.copyText != null) navigator.clipboard?.writeText(ask.copyText).catch(() => { });

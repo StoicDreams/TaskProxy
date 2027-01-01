@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { connectionOf, inputSender, screenGone, keyEvent, mismatch, mods, openable, touchGestures, wheelDelta } from '../../../remote-view/viewer.js';
+import { deflateSync } from 'node:zlib';
+import { connectionOf, frameBytes, inputSender, screenGone, keyEvent, mismatch, mods, openable, touchGestures, wheelDelta } from '../../../remote-view/viewer.js';
 
 // The remote viewer (remote-view/): its input, as it sends it to the computer's screen (the app's
 // native/src/remote_screens.rs reads it), and whether a computer's screen can be shown here.
@@ -157,6 +158,34 @@ describe('remote viewer', () => {
         await expect.poll(() => batches.length).toBe(2);
         expect(batches[1]).toEqual([{ t: 'move', x: 3, y: 3 }, { t: 'button', b: 0, down: true, x: 3, y: 3 }, { t: 'move', x: 4, y: 4 }]);
         release();
+    });
+
+    test('a tap goes at once to a computer that takes input in order, and waits for the answer before it elsewhere', async () => {
+        for (const ordered of [true, false]) {
+            const batches = [];
+            const send = inputSender(batch => { batches.push(batch); return new Promise(() => { }); }, () => ordered);
+            const press = down => ({ t: 'button', b: 0, down, x: 1, y: 1 });
+            send({ t: 'wheel', dx: 0, dy: 5 });
+            await expect.poll(() => batches.length).toBe(1);
+            // Scrolling waits for the answer before it either way, so it isn't sent move by move
+            send({ t: 'wheel', dx: 0, dy: 6 });
+            await Promise.resolve();
+            expect(batches.length).toBe(1);
+            send(press(true));
+            send(press(false));
+            await new Promise(resolve => setTimeout(resolve, 0));
+            // In order: what waited goes before the tap
+            expect(batches.slice(1).flat()).toEqual(ordered ? [{ t: 'wheel', dx: 0, dy: 6 }, press(true), press(false)] : []);
+        }
+    });
+
+    test('a frame the computer compressed is opened, and one it didn\'t is read as it is', async () => {
+        const bytes = Uint8Array.from({ length: 5000 }, (_, i) => i % 7);
+        const text = b => Buffer.from(b).toString('base64');
+        expect(await frameBytes({ frame: text(deflateSync(bytes)), packed: true })).toEqual(bytes);
+        expect(await frameBytes({ frame: text(bytes), packed: false })).toEqual(bytes);
+        expect(await frameBytes({ frame: text(bytes) })).toEqual(bytes);
+        expect(await frameBytes({ frame: null })).toBeNull();
     });
 
     test('a screen shows only when its frames are the version this viewer reads, and says which side to update', () => {
