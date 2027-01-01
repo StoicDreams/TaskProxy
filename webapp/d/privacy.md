@@ -2,7 +2,7 @@
 
 <webui-quote theme="primary">
 
-Last updated December 6, 2026. This notice covers www.taskproxy.com and the Task Proxy app, both made by Stoic Dreams LLC. The app works on your own computer: your projects, pages, scripts, and secrets stay there, and nothing is sent anywhere unless a feature you use needs it. The website collects only what is described below.
+Last updated December 31, 2026. This notice covers www.taskproxy.com and the Task Proxy app, both made by Stoic Dreams LLC. The app works on your own computer: your projects, pages, scripts, and secrets stay there, and nothing is sent anywhere unless a feature you use needs it. The website collects only what is described below.
 
 </webui-quote>
 
@@ -12,14 +12,14 @@ Last updated December 6, 2026. This notice covers www.taskproxy.com and the Task
 
 <webui-page-segment>
 
-- **Analytics:** www.taskproxy.com uses Google Analytics to understand how the site is used. It uses cookies to collect the pages you visit, how you got here, your browser, and your general location. You can opt out with [Google's opt-out browser add-on](https://tools.google.com/dlpage/gaoptout). The site shows no ads.
+- **Ads and analytics:** www.taskproxy.com shows no ads and uses no outside analytics service.
 - **Browser storage:** the site keeps your settings, such as its theme, in your browser's storage.
 - **Your Stoic Dreams account:** signing in is optional, and needed only for Remote Connections. Signing in goes through Stoic Dreams' account service (api.myfi.ws), which keeps your session in a secure cookie. What that service keeps about your account is covered by Stoic Dreams' privacy notice at [www.stoicdreams.com](https://www.stoicdreams.com/privacy).
 - **Remote Connections:** when you connect to your computer's Task Proxy from the site, your browser makes a key that stays in it, our service passes the first signed messages between your browser and your computer, and everything after that goes directly between them, encrypted. What you see and do there stays between your browser and your computer.
 - **Feedback and email:** what you send us with the feedback form or by email is kept so we can answer it.
 - **Servers:** like any website, the servers that host it, and cdn.myfi.ws, which serves its files, see your network address and keep logs for security, which are not linked to accounts.
 
-We don't sell or rent your information. We share it only with the service providers that run the site for us (hosting and Google Analytics), when the law requires it, or as part of a transfer of our business under this same notice.
+We don't sell or rent your information. We share it only with the service providers that run the site for us, such as hosting, when the law requires it, or as part of a transfer of our business under this same notice.
 
 </webui-page-segment>
 
@@ -56,7 +56,7 @@ Task Proxy has no analytics, advertising, or tracking, and it doesn't report how
 <webui-page-segment>
 
 - In the app, every feature that sends something, other than loading icons and parts of its screens, is one you choose to use or turn on, and you can stop using it at any time.
-- On the website, you can block or delete its cookies and storage in your browser's settings, and opt out of Google Analytics with the link above.
+- On the website, you can block or delete its cookies and storage in your browser's settings.
 - To see, correct, or delete what Stoic Dreams holds about your account, or your feedback, email [support@stoicdreams.com](mailto:support@stoicdreams.com) from your account's address. We answer within 30 days, and won't treat you differently for asking.
 
 </webui-page-segment>
@@ -65,7 +65,7 @@ Task Proxy has no analytics, advertising, or tracking, and it doesn't report how
 
 <webui-page-segment>
 
-Stoic Dreams LLC is based in the United States, and information it receives is processed there. If you are in the European Economic Area, the United Kingdom, or a place with similar laws, we use your information to provide what you ask for, for our legitimate interests in running and securing the site, to meet legal obligations, and, for analytics where the law requires it, with your consent, which you can withdraw at any time. You can also object to our use of your information, ask us to limit it, ask for a copy, and complain to your local data protection authority.
+Stoic Dreams LLC is based in the United States, and information it receives is processed there. If you are in the European Economic Area, the United Kingdom, or a place with similar laws, we use your information to provide what you ask for, for our legitimate interests in running and securing the site, and to meet legal obligations. Where we ask for your consent, you can withdraw it at any time. You can also object to our use of your information, ask us to limit it, ask for a copy, and complain to your local data protection authority.
 
 </webui-page-segment>
 
