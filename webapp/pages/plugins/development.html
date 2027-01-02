@@ -79,7 +79,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/tabs.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="5c3e6e96b1">
+	<meta name="webui-prerender" content="8f7ba61565">
 </head>
 
 <body>
@@ -166,7 +166,7 @@ git clone https://github.com/StoicDreams/TaskProxyPlugins</p>
 </ul>
 <h3>Task Proxy releases</h3>
 <table><thead><tr><th style="text-align: left">Task Proxy</th><th style="text-align: left">Spec versions</th></tr></thead><tbody>
-<tr><td style="text-align: left">Later releases of the native app</td><td style="text-align: left">0.1.7</td></tr>
+<tr><td style="text-align: left">Later releases of the native app</td><td style="text-align: left">0.1.9</td></tr>
 <tr><td style="text-align: left">The native app's first release</td><td style="text-align: left">0.1.4</td></tr>
 <tr><td style="text-align: left">0.1.123 to the last release before the native app</td><td style="text-align: left">0.1.3</td></tr>
 <tr><td style="text-align: left">0.1.122</td><td style="text-align: left">0.1.2. Checks <code>spec</code>, and offers the newest catalog version it can run.</td></tr>
@@ -181,6 +181,7 @@ git clone https://github.com/StoicDreams/TaskProxyPlugins</p>
 <tr><td style="text-align: left">GitHub</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.4, with pull requests from Git Across Repos where Task Proxy supports 0.1.5</td></tr>
 <tr><td style="text-align: left">Azure DevOps</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.4, with pull requests from Git Across Repos where Task Proxy supports 0.1.5, and work items for commits and time (<code>tickets</code>) where it supports 0.1.6</td></tr>
 <tr><td style="text-align: left">GitLab</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.7: its <strong>Server</strong> setting, for your own GitLab, is a server variable</td></tr>
+<tr><td style="text-align: left">Task Story</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.9: the project's items, the user's account, and syncing in the background</td></tr>
 <tr><td style="text-align: left">TeamDynamix</td><td style="text-align: left">0.1.0 and later</td><td style="text-align: left">0.1.7: its <strong>Server</strong> setting, the organization's own TeamDynamix, is a server variable, with <strong>Start Timer</strong>, tickets for commits and time, and comments for agents</td></tr>
 </tbody></table>
 
@@ -240,6 +241,68 @@ git clone https://github.com/StoicDreams/TaskProxyPlugins</p>
 
 <p>Each tab is one version of the spec, newest first. A released version's tab is the whole spec as of that version, and a draft's tab lists what it adds to the one before it. Rules marked <strong>MUST</strong> are enforced: Task Proxy refuses a plugin that breaks one. JSON names are camelCase, and both sides ignore fields they don't know.</p>
 
+
+<p>0.1.9 (Draft)</p>
+
+<h3>Spec 0.1.9 (Draft)</h3>
+<p>This patch lets a plugin sync the open project's problems, solutions and tasks with a service, as Task Story's does. It may still change before it is marked released.</p>
+<h3>New permissions</h3>
+<table><thead><tr><th style="text-align: left">Key</th><th style="text-align: left">Value</th><th style="text-align: left">Allows</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>tasks</code></td><td style="text-align: left"><code>read</code>, <code>write</code>, or both</td><td style="text-align: left">The <code>tasksRead</code> and <code>tasksWrite</code> host calls.</td></tr>
+<tr><td style="text-align: left"><code>account</code></td><td style="text-align: left">Service names, such as <code>task-story</code></td><td style="text-align: left">The <code>accountRequest</code> host call to those services.</td></tr>
+</tbody></table>
+<h3>The project's items: <code>tasksRead</code> and <code>tasksWrite</code></h3>
+<p><strong><code>tasksRead</code></strong> answers with the open project's items as they are now:</p>
+<ul>
+<li><strong><code>items</code>:</strong> each <code>{"id", "kind", "name", "tags", "fields", "created", "updated", "version", "problem"}</code>. <code>kind</code> is <code>problem</code>, <code>solution</code>, <code>task</code>, or <code>story</code>. <code>tags</code> holds its status (<code>status:planned</code>) and what it belongs to (<code>problem:slow-start</code>, made from that problem's name) with the rest. <code>fields</code> is its markdown by field name, those with any. <code>problem</code> is only a story's: the id of the problem it tells of.</li>
+<li><strong><code>gone</code>:</strong> the items the user deleted or published in Task Proxy since the plugin last took them in, each <code>{"id", "kind", "name", "how", "tags", "fields"}</code>, <code>how</code> being <code>deleted</code> or <code>published</code>. <code>tags</code> and <code>fields</code> are those a published one had then. They are kept for a plugin from its first <code>tasksRead</code> in the project.</li>
+<li><strong><code>unreadable</code>:</strong> the ids of items whose files can't be read now, as in the middle of a merge.</li>
+</ul>
+<p>An item that is in none of the three is only missing: another branch may be checked out. A plugin <strong>MUST NOT</strong> delete anything of the user's for that without asking.</p>
+<p><strong><code>tasksWrite</code></strong> makes <code>changes</code>, in order. Each has an <code>op</code>:</p>
+<table><thead><tr><th style="text-align: left"><code>op</code></th><th style="text-align: left">Fields</th><th style="text-align: left">Does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>save</code></td><td style="text-align: left"><code>id</code>, <code>kind</code>, <code>name</code>, <code>tags</code>, <code>fields</code>, <code>version?</code>, <code>created?</code>, <code>updated?</code></td><td style="text-align: left">Saves a problem, solution or task: a new one without <code>version</code>. <code>tags</code> replaces its tags; <code>fields</code> not given stay as they are. A new name moves the tag of the items that belong to it.</td></tr>
+<tr><td style="text-align: left"><code>delete</code></td><td style="text-align: left"><code>id</code>, <code>version</code></td><td style="text-align: left">Deletes it. What belongs to it goes first.</td></tr>
+<tr><td style="text-align: left"><code>story</code></td><td style="text-align: left"><code>problem</code>, <code>name</code>, <code>tags</code>, <code>fields</code>, <code>updated?</code>, <code>versions</code></td><td style="text-align: left">Keeps a story published elsewhere, in place of the problem with that id, its solutions and their tasks. <code>versions</code> has the version read of each. Nothing when the problem's story is here already.</td></tr>
+<tr><td style="text-align: left"><code>taken</code></td><td style="text-align: left"><code>ids</code></td><td style="text-align: left">The plugin has taken in that these are gone, so <code>gone</code> lists them no longer.</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Answer:</strong> a list with one entry for each change: <code>{"id", "version"}</code> (<code>null</code> once it's gone), <code>{"id", "changed": true}</code> when the item isn't the version given any more, or <code>{"id", "error"}</code> with why it's refused. One refused doesn't stop the others.</li>
+<li><strong>Never over a change:</strong> a version that isn't the item's any more is never written over. Read again, and decide again.</li>
+<li><strong>Links:</strong> every solution belongs to a problem and every task to a solution. A change that would leave one without is refused.</li>
+<li><strong>Tasks are private:</strong> a task is kept on the user's computer, not in the project's folder. A plugin <strong>MUST NOT</strong> show or send one to anyone but the user.</li>
+<li><strong>Its project:</strong> both answer for the project the call began in, and are refused once another is open.</li>
+</ul>
+<h3>The user's account: <code>accountRequest</code></h3>
+<p>Sends a request to a service as the user, signed in by Task Proxy. The plugin never sees the sign-in.</p>
+<ul>
+<li><strong><code>service</code>:</strong> one the manifest's <code>permissions.account</code> lists. There is one: <code>task-story</code>, for Task Story's sync addresses.</li>
+<li><strong><code>method</code>, <code>path</code>:</strong> one of the service's own addresses, such as <code>GET</code> and <code>sync</code>. Any other is refused.</li>
+<li><strong><code>query</code>:</strong> an object of strings. <strong><code>body</code>:</strong> any JSON.</li>
+<li><strong>Answer:</strong> <code>{"status", "body"}</code>, as <code>http</code> answers. A response with any status is answered with <code>ok</code>, except when the user isn't signed in: that is an error saying where to sign in.</li>
+</ul>
+<h3>The <code>sync</code> contribution</h3>
+<p>Task Proxy calls the <code>sync</code> export, with <code>{"asked": boolean}</code>, in a project set up for the plugin:</p>
+<ul>
+<li>when the project opens</li>
+<li>a few seconds after its items change, but for changes the plugin made itself</li>
+<li>every two minutes while it stays open</li>
+<li>when the user clicks <strong>Sync Now</strong>, or an action of the plugin answers with <code>"sync": true</code> (<code>asked</code> is true then, so the plugin tries again what was refused before)</li>
+</ul>
+<p>It is never called twice at once for a project.</p>
+<p><strong>Result:</strong> how it went, shown at the top of the Tasks page.</p>
+<table><thead><tr><th style="text-align: left">Field</th><th style="text-align: left">Type</th><th style="text-align: left">Meaning</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>state</code></td><td style="text-align: left">string</td><td style="text-align: left"><code>synced</code>, <code>paused</code> (it will be tried again), <code>attention</code> (something needs the user), or <code>setup</code> (the user hasn't said yet what to sync with).</td></tr>
+<tr><td style="text-align: left"><code>text</code></td><td style="text-align: left">string</td><td style="text-align: left">A short sentence about it.</td></tr>
+<tr><td style="text-align: left"><code>page</code>, <code>params</code></td><td style="text-align: left">string, object</td><td style="text-align: left">One of the plugin's pages to open about it. Optional.</td></tr>
+<tr><td style="text-align: left"><code>more</code></td><td style="text-align: left">boolean</td><td style="text-align: left">There's more to do than one call takes: Task Proxy calls again at once.</td></tr>
+</tbody></table>
+<p>While a plugin's page is shown, it is drawn again after each sync.</p>
+<p>An error is shown as <code>paused</code>, with its message.</p>
+<ul>
+<li><strong>Nothing before the user agrees:</strong> a plugin <strong>MUST</strong> answer <code>setup</code>, changing nothing on either side, until the user chose what to sync with and saw what it would change.</li>
+<li><strong>Little when nothing changed:</strong> it is called often, so a plugin <strong>SHOULD</strong> find out with one small request that nothing did.</li>
+</ul>
 
 <p>0.1.7 (Draft)</p>
 

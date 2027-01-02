@@ -235,6 +235,11 @@
                         "url": "/plugins/issue-tracking/jira"
                     },
                     {
+                        "name": "Task Story",
+                        "icon": "book-open",
+                        "url": "/plugins/issue-tracking/task-story"
+                    },
+                    {
                         "name": "TeamDynamix",
                         "icon": "life-ring",
                         "url": "/plugins/issue-tracking/teamdynamix"

@@ -39,7 +39,7 @@ New to Task Proxy? Start with **Set up Task Proxy and your first project**. Each
         Write a runbook or onboarding guide with steps your team can run in a click.
     </webui-card>
     <webui-card name="Plan work on the Tasks page" avatar="kanban" link="/tutorials/tasks">
-        Keep features, problems, solutions, and tasks in one list, put them in order, and publish solved problems as stories.
+        Keep problems, solutions, and tasks in one list, put them in order, and publish solved problems as stories.
     </webui-card>
     <webui-card name="Use variables, secrets, and environments" avatar="brackets-curly" link="/tutorials/variables-and-environments">
         Keep tokens out of your repository, and switch a whole set of values at once.

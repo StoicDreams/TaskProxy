@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+	</script>
+	<title>Task Story Plugin: Your project's problems, solutions, and tasks, in step with Task Story</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+	<link href="Logo.svg?v=f0af75d5c9" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=48f470bda8">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=7715725473" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=771f1a64e6"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#FF2E46" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Set up the Task Story plugin to keep a project's problems, solutions, and tasks the same in Task Proxy and on TaskStory.com, by itself.">
+
+	<meta property="og:image" content="https://www.taskproxy.com/Logo.png">
+	<meta property="og:title" content="Task Story Plugin: Your project's problems, solutions, and tasks, in step with Task Story">
+	<meta property="og:url" content="https://www.taskproxy.com/plugins/issue-tracking/task-story">
+	<meta property="og:description" content="Set up the Task Story plugin to keep a project's problems, solutions, and tasks the same in Task Proxy and on TaskStory.com, by itself.">
+
+	<meta name="twitter:title" content="Task Story Plugin: Your project's problems, solutions, and tasks, in step with Task Story">
+	<meta name="twitter:url" content="https://www.taskproxy.com/plugins/issue-tracking/task-story">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Set up the Task Story plugin to keep a project's problems, solutions, and tasks the same in Task Proxy and on TaskStory.com, by itself.">
+	<meta name="twitter:image" content="https://www.taskproxy.com/Logo.png">
+	<link rel="canonical" href="https://www.taskproxy.com/plugins/issue-tracking/task-story" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/loop-video.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/myfi-info.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="9af8998217">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Task Story inside Task Proxy</h2>
+
+<p>Task Proxy's <strong>Tasks</strong> page and <a href="https://www.taskstory.com" target="_blank" rel="noopener">Task Story</a> work the same way: define a problem, propose solutions, track the work in tasks, and publish the story once it's solved. The Task Story plugin keeps the two in step, so you can plan from a phone or with your team on Task Story, and have it all beside your code in Task Proxy.</p>
+<p>What you add, change, finish, delete, or publish in either shows in both. Your tasks stay private to you in both.</p>
+<h2>Set it up</h2>
+
+<p>You need a Task Story name, chosen the first time you open <a href="https://www.taskstory.com" target="_blank" rel="noopener">Task Story</a>.</p>
+<ol>
+<li>In Task Proxy, sign in to Stoic Dreams in <strong>Settings</strong>, on the <strong>Account</strong> tab. Task Story uses the same account.</li>
+<li>Open <strong>Tools</strong>, the toolbox at the top right, choose its <strong>Plugins</strong> tab, and install <strong>Task Story</strong>.</li>
+<li>With your project open, turn Task Story on for it in the same panel. It shows only in projects where you do.</li>
+<li>Open <strong>Task Story</strong> from the menu, choose what to sync with (your own space, a team's, or one project in either), and click <strong>See What Would Change</strong>.</li>
+<li>Look over what each side would get. Nothing has changed yet. Click <strong>Start Syncing</strong>.</li>
+</ol>
+<p>Items with the same type and name on both sides are kept as one, rather than added twice.</p>
+<h2>Syncing by itself</h2>
+
+<p>Once started, the project syncs when you open it, a few seconds after an item changes, and every two minutes while it's open. The top of the <strong>Tasks</strong> page says how it goes, with <strong>Sync Now</strong> to sync at once.</p>
+<ul>
+<li><strong>Different parts changed on each side</strong> are all kept: a new summary here and a new status there both go across.</li>
+<li><strong>The same part changed on both sides</strong> waits for you. An alert and the Task Story page show both versions, and you choose which to keep.</li>
+<li><strong>Deleted on one side</strong> is deleted on the other, unless it changed there since. Then you're asked.</li>
+<li><strong>Published as a story</strong> in either place, a problem becomes a story in both.</li>
+</ul>
+
+<h2>Branches and teammates</h2>
+
+<p>Problems and solutions are files in your repository, so they come and go with its branches. A file that's missing, or older than the last one synced, never deletes or changes anything in Task Story. It's listed on the Task Story page, where you can bring it back.</p>
+<p>In a team's space, each problem and solution has an owner, and only they can change it. What you change in a teammate's stays in your project, listed with its owner's name.</p>
+
+<h2>What it can reach</h2>
+
+<ul>
+<li><strong>Tasks:</strong> the open project's problems, solutions, stories, and your tasks, to read and change.</li>
+<li><strong>Account:</strong> Task Story, as you. Task Proxy sends its requests, so the plugin never sees your sign-in.</li>
+<li><strong>Websites and git:</strong> nothing.</li>
+</ul>
+<p><strong>Disconnect</strong>, on the Task Story page, stops syncing. Both sides keep everything they have. The order of items, quick tags, and pictures in your text aren't synced.</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Task Proxy Logo" text="Task" text2="Proxy"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" type="button" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Task Story Plugin</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Your project's problems, solutions, and tasks, in step with Task Story</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<webui-myfi-info sign-in-label="Sign In">
+				<template slot="panel-content">
+					<webui-flex column gap="0.5rem" class="account-remote">
+						<strong>Connect to Your Computers</strong>
+						<p class="ma-0">Use Task Proxy on your computer from this browser: its projects, pages, scripts, and Git Controller.</p>
+						<!-- Connect opens /remote, one of the site's pages, which shows the computer's screen. -->
+						<app-remote-computers></app-remote-computers>
+					</webui-flex>
+				</template>
+			</webui-myfi-info>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2016" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Task Proxy</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

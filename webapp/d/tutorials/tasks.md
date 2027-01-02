@@ -6,12 +6,11 @@
 
 Ideas in one document, planned work in another, and finished work waiting for a check in a third: moving an item means cutting and pasting, and nothing links an idea to the work that answered it. **Tasks**, among a project's screens at the bottom of the navigation, keeps all of it in one list.
 
-- **Features** say what the software does.
 - **Problems** say what's wrong or missing, from the user's side: who has it, and how to see it.
 - **Solutions** answer a problem, with what was found and how it's tested.
 - **Tasks** are small pieces of your own work.
 
-Each item is a small markdown file in the project's `.taskproxy/data/` folder, committed with it, so your team gets the same list from git, and a pull request shows exactly what changed.
+Each problem, solution, and story is a small markdown file in the project's `.taskproxy/data/` folder, committed with it, so your team gets the same list from git, and a pull request shows exactly what changed. Your tasks are private to you: Task Proxy keeps them encrypted on your computer, never in the project.
 
 </webui-page-segment>
 
@@ -19,11 +18,11 @@ Each item is a small markdown file in the project's `.taskproxy/data/` folder, c
 
 <webui-page-segment elevation="10">
 
-Toggles above the list choose what it shows, a click each: types, statuses such as **Planned** and **In Progress**, and quick tags such as **bug** and **blocked**. **Show only items tagged** narrows it to one problem or feature and everything linked to it. Your choices are kept for the project.
+Toggles above the list choose what it shows, a click each: types, statuses such as **Planned** and **In Progress**, and quick tags such as **bug** and **blocked**. **Show only items tagged** narrows it to one problem and everything linked to it. Your choices are kept for the project.
 
-The list is in priority order. Drag an item up or down to change it; only that item's file changes.
+The list is in priority order. Drag an item up or down to change it; only that item changes.
 
-Choose an item to open it beside the list. **Details** shows everything written about it, and each other tab is one field, with the question it answers. Status and quick tags are a click away, and **Link to an Item** links it to its problem or feature from a list, with nothing to type.
+Choose an item to open it beside the list. **Details** shows everything written about it, and each other tab is one field, with the question it answers. Status and quick tags are a click away, and **Link to an Item** links it to its problem from a list, with nothing to type.
 
 <webui-loop-video src="/video/loops/tasks.mp4" poster="/video/loops/tasks.webp" alt="The Tasks page showing only problems, one opened beside the list, set In Progress, its Who field written and saved, then a task dragged to the top of the list"></webui-loop-video>
 
@@ -57,6 +56,7 @@ Two guides from Task Story, our web app for teams that work this way in a shared
 - **New Item** gets the toggles' tags, so a solution added while showing one problem is linked to it.
 - **Import Pages** turns a project's existing ideas, tasks and review pages into items, with AI suggesting which problem each solution answers if you've set it up. The pages are kept.
 - **This Computer** keeps your own items, in no project, and syncs them with your other computers when you turn it on, directly between them. **Every Project** lists every project's items together.
+- **[Task Story](/plugins/issue-tracking/task-story)** can hold the same items: its plugin keeps a project in step with your space or a team's by itself, so you can plan from a phone too.
 - If someone changes an item's file while you edit it, saving shows both versions for you to choose.
 
 </webui-page-segment>

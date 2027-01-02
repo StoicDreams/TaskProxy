@@ -68,8 +68,8 @@ Want to learn more? The [tutorials](/tutorials) walk through each task step by s
 - **Files & Terminals:** Browse, search and edit every file of your project. Open a PowerShell script to get an input for each of its parameters, and run it in a live terminal.
 - **Logs, Servers, Services, and Databases:** Follow and search logs, run commands on servers, start everything the project needs in order, and query databases from a page, with a project VPN to reach what's private.
 - **Setup, Dependencies, Triggers, and Runbooks:** Get a new computer ready in a click, keep packages up to date, run scripts on a schedule or after a pull, and walk through incidents step by step.
-- **Tasks, Parts, and Agents:** Plan problems, solutions, and tasks in the repository, see each part of your app with its errors and commits, and hand recurring work to AI agents you approve.
-- **Plugins:** Tickets, pull requests, and pipelines from GitHub, GitLab, Azure DevOps, Jira, and TeamDynamix, with commits linked to tickets and time tracked, and team notifications to Slack, Teams, or Discord.
+- **Tasks, Parts, and Agents:** Plan problems and solutions in the repository, with your own tasks private to you, see each part of your app with its errors and commits, and hand recurring work to AI agents you approve.
+- **Plugins:** Tickets, pull requests, and pipelines from GitHub, GitLab, Azure DevOps, Jira, and TeamDynamix, problems and solutions in step with Task Story, commits linked to tickets and time tracked, and team notifications to Slack, Teams, or Discord.
 - **Favorite Scripts:** Keep the scripts you run most in a row at the bottom of the app, each one click away from any project.
 - **Write with AI:** Draft commit messages, code reviews, pages, and scripts with Claude, a local model through Ollama or LM Studio, or your own API key, and check every draft before it is used.
 - **Remote Connections:** Open your computer's Task Proxy from a browser anywhere, signed in to your account, at the level you choose.

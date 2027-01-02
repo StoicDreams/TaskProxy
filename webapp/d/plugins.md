@@ -74,6 +74,9 @@ What you say was done goes with the time as a comment. The same tickets show in 
     <webui-card name="Jira" avatar="ticket" link="/plugins/issue-tracking/jira">
         Your Jira Cloud issues, each one with its parents through Views you design, new issues, a branch for each issue, and issues for your commits and time.
     </webui-card>
+    <webui-card name="Task Story" avatar="book-open" link="/plugins/issue-tracking/task-story">
+        A project's problems, solutions, and tasks kept in step with Task Story by themselves, with your tasks still private to you.
+    </webui-card>
     <webui-card name="TeamDynamix" avatar="life-ring" link="/plugins/issue-tracking/teamdynamix">
         The tickets you're responsible for on your organization's TeamDynamix, with their feed, status and comments, and tickets for your commits and time.
     </webui-card>

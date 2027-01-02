@@ -79,7 +79,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="ccfa01d684">
+	<meta name="webui-prerender" content="5e82637381">
 </head>
 
 <body>
@@ -90,18 +90,17 @@
 
 <p>Ideas in one document, planned work in another, and finished work waiting for a check in a third: moving an item means cutting and pasting, and nothing links an idea to the work that answered it. <strong>Tasks</strong>, among a project's screens at the bottom of the navigation, keeps all of it in one list.</p>
 <ul>
-<li><strong>Features</strong> say what the software does.</li>
 <li><strong>Problems</strong> say what's wrong or missing, from the user's side: who has it, and how to see it.</li>
 <li><strong>Solutions</strong> answer a problem, with what was found and how it's tested.</li>
 <li><strong>Tasks</strong> are small pieces of your own work.</li>
 </ul>
-<p>Each item is a small markdown file in the project's <code>.taskproxy/data/</code> folder, committed with it, so your team gets the same list from git, and a pull request shows exactly what changed.</p>
+<p>Each problem, solution, and story is a small markdown file in the project's <code>.taskproxy/data/</code> folder, committed with it, so your team gets the same list from git, and a pull request shows exactly what changed. Your tasks are private to you: Task Proxy keeps them encrypted on your computer, never in the project.</p>
 
 <h2>1. Show what you need</h2>
 
-<p>Toggles above the list choose what it shows, a click each: types, statuses such as <strong>Planned</strong> and <strong>In Progress</strong>, and quick tags such as <strong>bug</strong> and <strong>blocked</strong>. <strong>Show only items tagged</strong> narrows it to one problem or feature and everything linked to it. Your choices are kept for the project.</p>
-<p>The list is in priority order. Drag an item up or down to change it; only that item's file changes.</p>
-<p>Choose an item to open it beside the list. <strong>Details</strong> shows everything written about it, and each other tab is one field, with the question it answers. Status and quick tags are a click away, and <strong>Link to an Item</strong> links it to its problem or feature from a list, with nothing to type.</p>
+<p>Toggles above the list choose what it shows, a click each: types, statuses such as <strong>Planned</strong> and <strong>In Progress</strong>, and quick tags such as <strong>bug</strong> and <strong>blocked</strong>. <strong>Show only items tagged</strong> narrows it to one problem and everything linked to it. Your choices are kept for the project.</p>
+<p>The list is in priority order. Drag an item up or down to change it; only that item changes.</p>
+<p>Choose an item to open it beside the list. <strong>Details</strong> shows everything written about it, and each other tab is one field, with the question it answers. Status and quick tags are a click away, and <strong>Link to an Item</strong> links it to its problem from a list, with nothing to type.</p>
 <h2>2. Publish a solved problem as a story</h2>
 
 <p>When every solution of a problem is <strong>Done</strong> or <strong>Cancelled</strong>, <strong>Publish Story</strong> appears on the problem. It shows the story first: the problem, the solutions <strong>Implemented</strong> and the ones <strong>Dropped</strong>. Publishing keeps that one story, listed on the <strong>Stories</strong> tab and searchable, and removes the problem and its solutions from the list. Git keeps their history.</p>
@@ -119,6 +118,7 @@
 <li><strong>New Item</strong> gets the toggles' tags, so a solution added while showing one problem is linked to it.</li>
 <li><strong>Import Pages</strong> turns a project's existing ideas, tasks and review pages into items, with AI suggesting which problem each solution answers if you've set it up. The pages are kept.</li>
 <li><strong>This Computer</strong> keeps your own items, in no project, and syncs them with your other computers when you turn it on, directly between them. <strong>Every Project</strong> lists every project's items together.</li>
+<li><strong><a href="/plugins/issue-tracking/task-story">Task Story</a></strong> can hold the same items: its plugin keeps a project in step with your space or a team's by itself, so you can plan from a phone too.</li>
 <li>If someone changes an item's file while you edit it, saving shows both versions for you to choose.</li>
 </ul>
 

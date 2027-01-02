@@ -98,7 +98,7 @@ The plugin spec is versioned on its own, apart from Task Proxy and from each plu
 
 | Task Proxy | Spec versions |
 |:---|:---|
-| Later releases of the native app | 0.1.7 |
+| Later releases of the native app | 0.1.9 |
 | The native app's first release | 0.1.4 |
 | 0.1.123 to the last release before the native app | 0.1.3 |
 | 0.1.122 | 0.1.2. Checks `spec`, and offers the newest catalog version it can run. |
@@ -115,6 +115,7 @@ The plugin spec is versioned on its own, apart from Task Proxy and from each plu
 | GitHub | 0.1.0 and later | 0.1.4, with pull requests from Git Across Repos where Task Proxy supports 0.1.5 |
 | Azure DevOps | 0.1.0 and later | 0.1.4, with pull requests from Git Across Repos where Task Proxy supports 0.1.5, and work items for commits and time (`tickets`) where it supports 0.1.6 |
 | GitLab | 0.1.0 and later | 0.1.7: its **Server** setting, for your own GitLab, is a server variable |
+| Task Story | 0.1.0 and later | 0.1.9: the project's items, the user's account, and syncing in the background |
 | TeamDynamix | 0.1.0 and later | 0.1.7: its **Server** setting, the organization's own TeamDynamix, is a server variable, with **Start Timer**, tickets for commits and time, and comments for agents |
 
 </webui-page-segment>
@@ -182,6 +183,82 @@ Each tab is one version of the spec, newest first. A released version's tab is t
 </webui-page-segment>
 
 <webui-tabs vertical theme="info" transition-timing="200" pad="0">
+<webui-button slot="tabs" hash="spec-0-1-9">0.1.9 (Draft)</webui-button>
+<webui-page-segment slot="content" style="--theme-color: var(--color-background); --theme-color-offset: var(--color-background-offset);">
+
+### Spec 0.1.9 (Draft)
+
+This patch lets a plugin sync the open project's problems, solutions and tasks with a service, as Task Story's does. It may still change before it is marked released.
+
+### New permissions
+
+| Key | Value | Allows |
+|:---|:---|:---|
+| `tasks` | `read`, `write`, or both | The `tasksRead` and `tasksWrite` host calls. |
+| `account` | Service names, such as `task-story` | The `accountRequest` host call to those services. |
+
+### The project's items: `tasksRead` and `tasksWrite`
+
+**`tasksRead`** answers with the open project's items as they are now:
+
+- **`items`:** each `{"id", "kind", "name", "tags", "fields", "created", "updated", "version", "problem"}`. `kind` is `problem`, `solution`, `task`, or `story`. `tags` holds its status (`status:planned`) and what it belongs to (`problem:slow-start`, made from that problem's name) with the rest. `fields` is its markdown by field name, those with any. `problem` is only a story's: the id of the problem it tells of.
+- **`gone`:** the items the user deleted or published in Task Proxy since the plugin last took them in, each `{"id", "kind", "name", "how", "tags", "fields"}`, `how` being `deleted` or `published`. `tags` and `fields` are those a published one had then. They are kept for a plugin from its first `tasksRead` in the project.
+- **`unreadable`:** the ids of items whose files can't be read now, as in the middle of a merge.
+
+An item that is in none of the three is only missing: another branch may be checked out. A plugin **MUST NOT** delete anything of the user's for that without asking.
+
+**`tasksWrite`** makes `changes`, in order. Each has an `op`:
+
+| `op` | Fields | Does |
+|:---|:---|:---|
+| `save` | `id`, `kind`, `name`, `tags`, `fields`, `version?`, `created?`, `updated?` | Saves a problem, solution or task: a new one without `version`. `tags` replaces its tags; `fields` not given stay as they are. A new name moves the tag of the items that belong to it. |
+| `delete` | `id`, `version` | Deletes it. What belongs to it goes first. |
+| `story` | `problem`, `name`, `tags`, `fields`, `updated?`, `versions` | Keeps a story published elsewhere, in place of the problem with that id, its solutions and their tasks. `versions` has the version read of each. Nothing when the problem's story is here already. |
+| `taken` | `ids` | The plugin has taken in that these are gone, so `gone` lists them no longer. |
+
+- **Answer:** a list with one entry for each change: `{"id", "version"}` (`null` once it's gone), `{"id", "changed": true}` when the item isn't the version given any more, or `{"id", "error"}` with why it's refused. One refused doesn't stop the others.
+- **Never over a change:** a version that isn't the item's any more is never written over. Read again, and decide again.
+- **Links:** every solution belongs to a problem and every task to a solution. A change that would leave one without is refused.
+- **Tasks are private:** a task is kept on the user's computer, not in the project's folder. A plugin **MUST NOT** show or send one to anyone but the user.
+- **Its project:** both answer for the project the call began in, and are refused once another is open.
+
+### The user's account: `accountRequest`
+
+Sends a request to a service as the user, signed in by Task Proxy. The plugin never sees the sign-in.
+
+- **`service`:** one the manifest's `permissions.account` lists. There is one: `task-story`, for Task Story's sync addresses.
+- **`method`, `path`:** one of the service's own addresses, such as `GET` and `sync`. Any other is refused.
+- **`query`:** an object of strings. **`body`:** any JSON.
+- **Answer:** `{"status", "body"}`, as `http` answers. A response with any status is answered with `ok`, except when the user isn't signed in: that is an error saying where to sign in.
+
+### The `sync` contribution
+
+Task Proxy calls the `sync` export, with `{"asked": boolean}`, in a project set up for the plugin:
+
+- when the project opens
+- a few seconds after its items change, but for changes the plugin made itself
+- every two minutes while it stays open
+- when the user clicks **Sync Now**, or an action of the plugin answers with `"sync": true` (`asked` is true then, so the plugin tries again what was refused before)
+
+It is never called twice at once for a project.
+
+**Result:** how it went, shown at the top of the Tasks page.
+
+| Field | Type | Meaning |
+|:---|:---|:---|
+| `state` | string | `synced`, `paused` (it will be tried again), `attention` (something needs the user), or `setup` (the user hasn't said yet what to sync with). |
+| `text` | string | A short sentence about it. |
+| `page`, `params` | string, object | One of the plugin's pages to open about it. Optional. |
+| `more` | boolean | There's more to do than one call takes: Task Proxy calls again at once. |
+
+While a plugin's page is shown, it is drawn again after each sync.
+
+An error is shown as `paused`, with its message.
+
+- **Nothing before the user agrees:** a plugin **MUST** answer `setup`, changing nothing on either side, until the user chose what to sync with and saw what it would change.
+- **Little when nothing changed:** it is called often, so a plugin **SHOULD** find out with one small request that nothing did.
+
+</webui-page-segment>
 <webui-button slot="tabs" hash="spec-0-1-7">0.1.7 (Draft)</webui-button>
 <webui-page-segment slot="content" style="--theme-color: var(--color-background); --theme-color-offset: var(--color-background-offset);">
 

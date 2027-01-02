@@ -37,7 +37,7 @@ Everything personal stays on your computer, encrypted.
 | The project's navigation, in `Navigation.json` | Each environment's values |
 | Variable names, types, and default values, in `Variables.json` | Global variables and secrets, such as tokens |
 | The project's icon, in `Project.json` | Your list of projects and app settings, such as your theme |
-| Tasks: problems, solutions, tasks, and stories, in `data/` | Your favorite scripts, and items you keep to yourself on the Tasks page |
+| Problems, solutions, and stories, in `data/` | Your favorite scripts, your tasks, and items you keep to yourself on the Tasks page |
 | Agents, in `agents/`, and parts, in `parts.json` | AI providers and their API keys, and agents' notes |
 | Servers, services, and database connections, in `servers.json`, `services.json`, and `databases.json` | The VPN profile and its sign-in, and port forwards |
 | Log sources, formats, and reports, in `logs/` | Log indexes, read from your sources |
