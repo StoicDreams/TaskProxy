@@ -1055,7 +1055,7 @@ dependencies = [
 
 [[package]]
 name = "webapp"
-version = "0.1.109"
+version = "0.1.110"
 dependencies = [
  "webui",
 ]
