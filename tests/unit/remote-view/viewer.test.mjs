@@ -53,7 +53,7 @@ describe('remote viewer', () => {
         return { touch, sent, pass, said };
     }
 
-    test('a tap clicks where the finger was, though it moved a little', () => {
+    test('a tap clicks where the finger was, though it moved a little, and leaves nothing hovered', () => {
         const { touch, pass, said } = fingers();
         touch.down(1, { x: 50, y: 60 });
         expect(said()).toEqual([]);
@@ -61,7 +61,7 @@ describe('remote viewer', () => {
         touch.move(1, { x: 53, y: 62 });
         touch.up(1, { x: 53, y: 62 });
         pass(2000);
-        expect(said()).toEqual(['move 50,60', 'left down 50,60', 'left up 50,60']);
+        expect(said()).toEqual(['move 50,60', 'left down 50,60', 'left up 50,60', 'leave']);
     });
 
     test('a drag scrolls what was under the finger with it, pressing nothing, and a flick goes on then stops', () => {

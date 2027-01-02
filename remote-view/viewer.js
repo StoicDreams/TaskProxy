@@ -226,8 +226,9 @@ export function touchGestures(send, timers) {
             else if (does === 'held') click(start, 2);
             else if (does === 'drags') send({ t: 'button', b: 0, down: false, ...at, m: 0 });
             else if (does === 'scrolls' && timers.now() - moved < 80 && Math.hypot(vx, vy) >= 0.3) return coast(start, vx, vy);
-            // (A right click's menu stays under where the finger was)
-            if (does === 'drags' || does === 'scrolls') end();
+            // (A right click's menu stays under where the finger was. A tap leaves too: 2027-01-01, what was tapped
+            // stayed hovered, its tooltip over the bar)
+            if (does !== 'held' && does !== 'stopped') end();
         },
         /** The browser took the finger over (a call came in, the page lost it): nothing is clicked. */
         cancel(id, at) {
