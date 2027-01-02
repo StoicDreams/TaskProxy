@@ -77,7 +77,7 @@ To keep your changes, click **Save**, above the file at the right, or press **Ct
 
 <webui-page-segment elevation="10">
 
-Click **Search Every File** above the tree, or press **Ctrl+Shift+F**. Task Proxy's **Search** opens on **All Files**, with whatever you had selected in the editor ready to search for.
+Click **Search Every File** above the tree, or press **Ctrl+Shift+F**. Task Proxy's **Search** opens with **All Files** on, and with whatever you had selected in the editor ready to search for.
 
 Results show as you type, grouped by file. Click one, and the file opens with the match chosen and every other match in it marked.
 

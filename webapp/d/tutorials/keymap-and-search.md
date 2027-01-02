@@ -8,7 +8,7 @@
 
 Search opens over the page. Drag it by its header and size it from its corner, and it opens where you left it next time.
 
-<webui-loop-video src="/video/loops/search-everywhere.mp4" poster="/video/loops/search-everywhere.webp" alt="Search finding deploy across the project's pages, then in every file, then on the page shown"></webui-loop-video>
+<webui-loop-video src="/video/loops/search-everywhere.mp4" poster="/video/loops/search-everywhere.webp" alt="Search finding deploy across the project's pages and files, then in its pages, then on the page shown"></webui-loop-video>
 
 </webui-page-segment>
 
@@ -26,7 +26,7 @@ Turn on as many of these as you like:
 | **All Files** | Every file in the project, except what `.gitignore` leaves out, `.git`, files that aren't text, and files over 5 MB |
 | **Pending Changes** | The changed lines in the Git Controller's chosen repository |
 
-Your choices are kept for each project. A choice that doesn't apply where you are, such as **This File** while a page shows, comes back when it does.
+**This Page**, **All Pages**, and **All Files** are on to start with. Your choices are kept for each project, and pressing **Ctrl+Shift+F** turns **All Pages** and **All Files** back on as Search opens. A choice that doesn't apply where you are, such as **This File** while a page shows, comes back when it does.
 
 </webui-page-segment>
 
