@@ -165,6 +165,8 @@ Install with your package manager.
 <!-- /tabs -->
 ```
 
+Start with `<!-- tabs: side -->` in place of `<!-- tabs -->` for vertical tabs, down the left side.
+
 **Call out what matters.** A quote whose first line is `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, or `[!CAUTION]` shows as a callout, the way GitHub shows them, in pages and in Files' preview.
 
 ```markdown
